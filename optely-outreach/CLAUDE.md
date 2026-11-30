@@ -82,7 +82,7 @@ supabase/
 
 Känsla: Linear / Attio / Superhuman. Snabbt, tyst, tangentbordsstyrt. Varje vy har ett jobb.
 
-- **Mörkt först.** Bakgrund nära svart (slate-950-ton), ytor i två nivåer ovanpå, tunna 1px-kanter i stället för skuggor.
+- **Ren vit design.** Vit sida, ljusgrå sidomeny, vita kort med tunna 1px-kanter i stället för skuggor. Mörk text (#111827). Alla färger ligger som tokens i `app/globals.css`.
 - **En accentfärg** (Optely-grön) reserverad för primära handlingar och "möte bokat". Statusfärger: grön = varm, blå = följ upp, gul = varning, röd = stopp.
 - **Typografi**: Inter (eller Geist) för UI, monospace för siffror och tidsstämplar. Tabulära siffror i alla tabeller och KPI:er.
 - **Täthet**: kompakta tabeller (32–36px rader), generöst luft runt sektioner.

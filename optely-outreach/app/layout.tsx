@@ -24,13 +24,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090b",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="sv-FI" className={`dark ${geistSans.variable} ${geistMono.variable} h-full`}>
+    <html lang="sv-FI" className={`${geistSans.variable} ${geistMono.variable} h-full`}>
       <body className="min-h-full font-sans">
         <TooltipProvider>{children}</TooltipProvider>
         <Toaster position="bottom-right" />
