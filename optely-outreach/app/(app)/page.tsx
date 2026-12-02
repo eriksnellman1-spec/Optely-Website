@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, BarChart3 } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 
 import { OfferBadge } from "@/components/offer/offer-badge";
+import { ActionNow } from "@/components/overview/action-now";
 import { PartnerEmails } from "@/components/overview/partner-emails";
+import { WeeklyFunnel } from "@/components/overview/weekly-funnel";
 import { TodoPanel } from "@/components/ringpass/todo-panel";
 import { TodayFollowups } from "@/components/today/followups";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -10,6 +12,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { formatDate, isoWeek, startOfTomorrowHelsinki } from "@/lib/format";
 import { OFFER_LABEL, offersFor } from "@/lib/offer";
 import { getOfferFilter } from "@/lib/offer-server";
+import { loadActionCounts, loadPartnerWeeks } from "@/lib/queries/dashboard";
 import { loadFollowups } from "@/lib/queries/followups";
 import { loadPartnerEmails } from "@/lib/queries/partner-emails";
 import { CHANNEL_NAME, loadWeeklyStats, per100 } from "@/lib/queries/stats";
@@ -19,43 +22,22 @@ import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Översikt" };
 
-function Metric({ label, value, previous }: { label: string; value: number; previous: number }) {
-  const diff = value - previous;
-  const Icon = diff > 0 ? ArrowUpRight : diff < 0 ? ArrowDownRight : ArrowRight;
-  return (
-    <div className="rounded-md border border-border bg-background/40 p-3">
-      <div className="text-xs text-muted-foreground">{label}</div>
-      <div className="mt-1 font-mono text-2xl tabular-nums">{value}</div>
-      <div
-        className={cn(
-          "mt-1 flex items-center gap-1 text-xs",
-          diff > 0 ? "text-status-green" : diff < 0 ? "text-status-red" : "text-subtle",
-        )}
-      >
-        <Icon className="size-3.5" />
-        <span className="font-mono tabular-nums">
-          {diff > 0 ? "+" : ""}
-          {diff}
-        </span>
-        <span className="text-subtle">mot förra veckan ({previous})</span>
-      </div>
-    </div>
-  );
-}
-
 export default async function OverviewPage({ searchParams }: PageProps<"/">) {
   const filter = await getOfferFilter(searchParams);
   const supabase = await createClient();
   const tomorrow = startOfTomorrowHelsinki();
   const stats = await loadWeeklyStats(supabase, filter, 4);
   const [thisWeek, lastWeek] = stats.weeks;
-  const [followups, todo, partnerEmails] = await Promise.all([
+  const withPartners = filter !== "sba";
+  const [actions, followups, todo, partnerEmails, partnerWeeks] = await Promise.all([
+    loadActionCounts(supabase, tomorrow, filter),
     loadFollowups(supabase, tomorrow, filter),
     loadTodo(supabase, tomorrow, filter),
-    filter === "sba" ? Promise.resolve(null) : loadPartnerEmails(supabase, thisWeek, lastWeek),
+    withPartners ? loadPartnerEmails(supabase, thisWeek, lastWeek) : Promise.resolve(null),
+    withPartners ? loadPartnerWeeks(supabase, stats.weeks) : Promise.resolve(null),
   ]);
   const offers = offersFor(filter);
-  const hasData = stats.rows.length > 0;
+  const hasData = stats.rows.length > 0 || Boolean(partnerWeeks?.some((w) => w.contacted || w.replies || w.booked));
 
   return (
     <div className="space-y-5">
@@ -64,14 +46,19 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
         description={
           <>
             Vecka <span className="font-mono">{isoWeek(thisWeek)}</span> (från {formatDate(thisWeek)}) ·{" "}
-            {OFFER_LABEL[filter] === "Alla" ? "Optely och SBA" : OFFER_LABEL[filter]} · bara mätning, inga mål
+            {OFFER_LABEL[filter] === "Alla" ? "Optely och SBA" : OFFER_LABEL[filter]} · det som behöver göras överst, siffrorna under
           </>
         }
       />
 
-      <TodayFollowups data={followups} />
-      <TodoPanel data={todo} />
-      {partnerEmails && <PartnerEmails data={partnerEmails} />}
+      <ActionNow data={actions} />
+
+      <div id="svar" className="scroll-mt-20 space-y-5">
+        <TodayFollowups data={followups} />
+        <TodoPanel data={todo} />
+      </div>
+
+      <h2 className="pt-2 text-sm font-medium text-muted-foreground">Statistik vecka för vecka</h2>
 
       {!hasData ? (
         <EmptyState
@@ -81,24 +68,24 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
         />
       ) : (
         <>
-          <div className={cn("grid gap-4", offers.length > 1 && "lg:grid-cols-2")}>
-            {offers.map((o) => {
-              const now = stats.get(thisWeek, o, "alla");
-              const prev = stats.get(lastWeek, o, "alla");
-              return (
-                <section key={o} aria-label={OFFER_LABEL[o]} className="rounded-lg border border-border bg-surface p-4">
-                  <h2 className="mb-3 flex items-center gap-2 text-sm font-medium">
-                    <OfferBadge offer={o} /> Denna vecka
-                  </h2>
-                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                    <Metric label="Kontaktade" value={now.contacted} previous={prev.contacted} />
-                    <Metric label="Svar" value={now.replies} previous={prev.replies} />
-                    <Metric label="Bokade möten" value={now.booked} previous={prev.booked} />
-                    <Metric label="Avtal" value={now.won} previous={prev.won} />
-                  </div>
-                </section>
-              );
-            })}
+          <div className="grid gap-4 xl:grid-cols-2">
+            {offers.map((o) => (
+              <WeeklyFunnel
+                key={o}
+                title={`${OFFER_LABEL[o]} · alla kanaler`}
+                badge={o}
+                rows={stats.weeks.map((w) => {
+                  const r = stats.get(w, o, "alla");
+                  return { week: w, contacted: r.contacted, replies: r.replies, booked: r.booked, won: r.won };
+                })}
+              />
+            ))}
+            {partnerWeeks && (
+              <WeeklyFunnel
+                title="Partner · mejlade byråer"
+                rows={partnerWeeks.map((w) => ({ ...w, won: null }))}
+              />
+            )}
           </div>
 
           <section aria-label="Bokade per 100" className="rounded-lg border border-border bg-surface">
@@ -160,6 +147,8 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
           </section>
         </>
       )}
+
+      {partnerEmails && <PartnerEmails data={partnerEmails} />}
     </div>
   );
 }
