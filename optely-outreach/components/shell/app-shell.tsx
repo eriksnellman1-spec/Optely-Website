@@ -36,7 +36,7 @@ const CLASSIFICATION: Record<string, string> = {
   unsubscribe: "Avregistrering",
 };
 
-/** Håller siffrorna aktuella och visar en toast när ett svar eller partnertips kommer in. */
+/** Håller sidan aktuell i realtid (svar, partnermejl, mejl, möten, samtal) och visar en toast vid nya svar. */
 function useTasksRealtime() {
   const router = useRouter();
   useEffect(() => {
@@ -68,6 +68,17 @@ function useTasksRealtime() {
         }
         refresh();
       })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "partner_emails" }, (payload) => {
+        const row = payload.new as { direction?: unknown; from_address?: unknown } | null;
+        if (row?.direction === "received") {
+          toast("Nytt partnersvar", { description: typeof row.from_address === "string" ? row.from_address : undefined });
+        }
+        refresh();
+      })
+      .on("postgres_changes", { event: "UPDATE", schema: "public", table: "partner_emails" }, refresh)
+      .on("postgres_changes", { event: "*", schema: "public", table: "emails" }, refresh)
+      .on("postgres_changes", { event: "*", schema: "public", table: "meetings" }, refresh)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "calls" }, refresh)
       .subscribe();
     return () => {
       clearTimeout(timer);

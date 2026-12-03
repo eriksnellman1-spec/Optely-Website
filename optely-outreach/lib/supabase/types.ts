@@ -1366,9 +1366,17 @@ export type Database = {
         Args: { p_after?: string }
         Returns: string
       }
+      coldmail_export: {
+        Args: { p_offer?: string; p_limit?: number }
+        Returns: Json
+      }
       is_call_day: {
         Args: { p_day: string }
         Returns: boolean
+      }
+      log_coldmail_event: {
+        Args: { p: Json }
+        Returns: Json
       }
       next_channel_date: {
         Args: { p_channel: string; p_after?: string }
