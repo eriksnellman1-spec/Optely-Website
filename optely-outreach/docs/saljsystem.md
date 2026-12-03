@@ -179,7 +179,7 @@ Det här finns i appen sedan fas A–C och ändras inte förrän en egen omgång
 | 2026-12-02 | Försenat | Samtal blir aldrig försenade. Bara mejl- och mötessteg kan bli gula. Samtal fördelas på ringtider (nästa PR). |
 | 2026-12-02 | Ringtider (nästa PR) | Veckoschema + enstaka tider, 5 min per samtal, alla samtalstyper med tydlig typetikett (sekvens och uppföljning först, sedan kalla). Ej hunna går tillbaka i kön i prioordning till nästa ringtid. Visas grupperat på Idag. Sparas i `settings.call_slots` (ingen migration). |
 | 2026-12-03 | Idag på en skärm | Idag (`/ringpass`) visar bara dagens siffror (ringda, svarade, bokade) + veckans (kontaktade, bokade, kunder) och dagens program: ringtiderna med samtal, möten i dag och svar att behandla. Ingen scroll på datorn; på mobilen staplas allt. Själva ringpasset (kort, manus, utfall, uppföljningssamtal) ligger på `/ringpass/pass` och öppnas med "Starta ringpass" eller ett klick på ett samtal. |
-| 2026-12-03 | Veckoplanen tas bort | Bara ringtiderna styr ringdagar. En ringdag är en dag med minst en ringtid (veckoschema minus strukna, plus enstaka). Då släpps nya bolag in och dit läggs nya försök ("nästa ringdag"). Inga ringtider alls ⇒ måndag–fredag. Mejl går på vardagar. Topbaren visar dagens ringtider. Ersätter raden 2026-11-02 om veckoplanen. SQL 0016. |
+| 2026-12-03 | Veckoplanen tas bort | Bara ringtiderna styr ringdagar. En ringdag är en dag med minst en ringtid (veckoschema minus strukna, plus enstaka). Då släpps nya bolag in och dit läggs nya försök ("nästa ringdag"). Inga ringtider ⇒ inga ringdagar, inget nytt släpps in (SQL 0017). Mejl går på vardagar. Topbaren visar dagens ringtider. Ersätter raden 2026-11-02 om veckoplanen. SQL 0016. |
 
 ## Implementationsnoter
 
