@@ -49,6 +49,6 @@ export async function saveCallSlots(config: CallSlotConfig): Promise<ActionResul
   const { error } = await supabase.from("settings").upsert({ key: "call_slots", value }, { onConflict: "key" });
   if (error) return { ok: false, error: "Kunde inte spara ringtiderna." };
   revalidatePath("/settings");
-  revalidatePath("/ringpass");
+  revalidatePath("/ringpass", "layout");
   return { ok: true, data: undefined };
 }

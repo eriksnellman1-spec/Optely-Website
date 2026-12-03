@@ -47,12 +47,21 @@ const dayLabel = (g: SlotGroup) =>
   g.isToday ? "I dag" : `${WEEKDAY_LABEL[weekdayOf(g.date)]} ${formatDate(g.date + "T12:00:00Z")}`;
 
 /** Överst på Idag: samtalen fördelade på ringtiderna. */
-export function SlotPlan({ groups, unplaced, hasSlots }: { groups: SlotGroup[]; unplaced: PlannedCall[]; hasSlots: boolean }) {
+export function SlotPlan({
+  groups,
+  unplaced,
+  hasSlots,
+  className,
+}: {
+  groups: SlotGroup[];
+  unplaced: PlannedCall[];
+  hasSlots: boolean;
+  className?: string;
+}) {
   const total = groups.reduce((n, g) => n + g.calls.length, 0) + unplaced.length;
-  if (total === 0) return null;
 
   return (
-    <section aria-label="Ringtider" className="rounded-lg border border-border bg-surface">
+    <section aria-label="Ringtider" className={cn("flex min-h-0 flex-col rounded-lg border border-border bg-surface", className)}>
       <header className="flex items-center gap-2 border-b border-border px-4 py-2.5">
         <Clock className="size-4 text-muted-foreground" />
         <h2 className="text-sm font-medium">Ringtider</h2>
@@ -62,16 +71,25 @@ export function SlotPlan({ groups, unplaced, hasSlots }: { groups: SlotGroup[]; 
         </Link>
       </header>
 
-      {!hasSlots ? (
-        <p className="px-4 py-3 text-sm text-muted-foreground">
-          Inga ringtider inlagda. Lägg in när du kan ringa under{" "}
-          <Link href="/settings" className="underline underline-offset-2">
-            Inställningar
-          </Link>{" "}
-          så fördelas samtalen på tiderna.
-        </p>
+      {total === 0 ? (
+        <p className="px-4 py-3 text-sm text-muted-foreground">Inga samtal i kö just nu.</p>
+      ) : !hasSlots ? (
+        <div className="min-h-0 flex-1 overflow-y-auto">
+          <p className="px-4 py-3 text-sm text-muted-foreground">
+            Inga ringtider inlagda. Lägg in när du kan ringa under{" "}
+            <Link href="/settings" className="underline underline-offset-2">
+              Inställningar
+            </Link>{" "}
+            så fördelas samtalen på tiderna.
+          </p>
+          <ul className="pb-2">
+            {unplaced.map((c) => (
+              <Row key={c.key} call={c} />
+            ))}
+          </ul>
+        </div>
       ) : (
-        <div className="divide-y divide-border">
+        <div className="min-h-0 flex-1 divide-y divide-border overflow-y-auto">
           {groups
             .filter((g) => g.calls.length > 0)
             .map((g) => (

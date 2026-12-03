@@ -160,7 +160,7 @@ export async function markSmsSent(id: string): Promise<ActionResult> {
     .eq("id", id)
     .eq("status", "pending");
   if (error) return { ok: false, error: "Kunde inte markera SMS:et." };
-  revalidatePath("/ringpass");
+  revalidatePath("/ringpass", "layout");
   return { ok: true, data: undefined };
 }
 
@@ -168,7 +168,7 @@ export async function cancelSms(id: string): Promise<ActionResult> {
   const supabase = await createClient();
   const { error } = await supabase.from("sms_messages").update({ status: "cancelled" }).eq("id", id).eq("status", "pending");
   if (error) return { ok: false, error: "Kunde inte stryka SMS:et." };
-  revalidatePath("/ringpass");
+  revalidatePath("/ringpass", "layout");
   return { ok: true, data: undefined };
 }
 
@@ -179,7 +179,7 @@ export async function markCalendarAdded(meetingId: string): Promise<ActionResult
     .update({ calendar_added_at: new Date().toISOString() })
     .eq("id", meetingId);
   if (error) return { ok: false, error: "Kunde inte markera kalenderhändelsen." };
-  revalidatePath("/ringpass");
+  revalidatePath("/ringpass", "layout");
   return { ok: true, data: undefined };
 }
 

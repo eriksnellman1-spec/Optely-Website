@@ -1,194 +1,105 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CalendarClock, MessageSquareReply, Phone } from "lucide-react";
 
-import { FollowupCalls, type FollowupCall } from "@/components/ringpass/followup-calls";
-import { RingpassView, type QueueItem, type TimelineEvent } from "@/components/ringpass/ringpass-view";
+import { OfferBadge } from "@/components/offer/offer-badge";
 import { SlotPlan } from "@/components/ringpass/slot-plan";
-import { PageHeader } from "@/components/ui/page-header";
+import { Button } from "@/components/ui/button";
 import { type PlannedCall, distributeCalls, parseCallSlots } from "@/lib/call-slots";
-import { TIME_ZONE, startOfTomorrowHelsinki } from "@/lib/format";
+import { TIME_ZONE, formatTime, startOfTomorrowHelsinki } from "@/lib/format";
+import { offersFor } from "@/lib/offer";
 import { getOfferFilter } from "@/lib/offer-server";
+import { loadFollowups } from "@/lib/queries/followups";
+import { loadWeeklyStats } from "@/lib/queries/stats";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = { title: "Idag" };
 
-const CALL_OUTCOME: Record<string, string> = {
-  no_answer: "Ej svar",
-  voicemail: "Röstmeddelande",
-  callback: "Ring senare",
-  interested: "Intresserad",
-  not_interested: "Inte intresserad",
-  meeting_booked: "Bokat",
-  wrong_person: "Fel person",
-  send_info: "Skicka info",
-  not_now: "Nej, inte nu",
-  no_need: "Nej, inget behov",
-  do_not_call: "Ring ej",
-};
+function Num({ label, value, sub }: { label: string; value: number; sub: string }) {
+  return (
+    <div className="rounded-md border border-border bg-surface px-3 py-2">
+      <div className="truncate text-[11px] text-muted-foreground">{label}</div>
+      <div className="font-mono text-xl tabular-nums">{value}</div>
+      <div className="text-[10px] tracking-wide text-subtle uppercase">{sub}</div>
+    </div>
+  );
+}
 
-export default async function RingpassPage({ searchParams }: PageProps<"/ringpass">) {
-  const { task } = await searchParams;
+function Column({
+  title,
+  icon: Icon,
+  count,
+  children,
+  className,
+}: {
+  title: string;
+  icon: typeof Phone;
+  count: number;
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <section aria-label={title} className={cn("flex min-h-0 flex-col rounded-lg border border-border bg-surface", className)}>
+      <header className="flex items-center gap-2 border-b border-border px-4 py-2.5">
+        <Icon className="size-4 text-muted-foreground" />
+        <h2 className="text-sm font-medium">{title}</h2>
+        <span className="font-mono text-xs text-subtle">{count}</span>
+      </header>
+      <div className="min-h-0 flex-1 overflow-y-auto">{children}</div>
+    </section>
+  );
+}
+
+/** Idag: dagens viktigaste siffror och dagens program på en skärm (beslut 2026-12-03). */
+export default async function TodayPage({ searchParams }: PageProps<"/ringpass">) {
   const offer = await getOfferFilter(searchParams);
   const supabase = await createClient();
   const tomorrow = startOfTomorrowHelsinki();
-
-  let queueQuery = supabase.from("ringpass_queue").select("*").order("priority").order("due_at").limit(200);
-  if (offer !== "all") queueQuery = queueQuery.eq("offer", offer);
-  let followupQuery = supabase.from("followup_calls").select("*").order("due_date");
-  if (offer !== "all") followupQuery = followupQuery.eq("offer", offer);
-  const [queueRes, followupRes, slotsRes] = await Promise.all([
-    queueQuery,
-    followupQuery,
-    supabase.from("settings").select("value").eq("key", "call_slots").maybeSingle(),
-  ]);
-  const followups: FollowupCall[] = (followupRes.data ?? []).flatMap((f) =>
-    f.ref_id && (f.kind === "partner" || f.kind === "deal")
-      ? [
-          {
-            kind: f.kind,
-            refId: f.ref_id,
-            name: f.name ?? "",
-            contactName: f.contact_name || null,
-            phone: f.phone,
-            title: f.title,
-            source: f.source ?? "",
-            context: f.context,
-            due: f.due_date,
-            overdue: Boolean(f.overdue),
-            offer: f.offer === "sba" ? "sba" : "optely",
-          },
-        ]
-      : [],
-  );
-  if (queueRes.error) throw new Error("Kunde inte läsa Ringpassets kö.");
-
-  const queue = queueRes.data.filter((q): q is typeof q & { task_id: string; company_id: string } =>
-    Boolean(q.task_id && q.company_id),
-  );
-  const companyIds = [...new Set(queue.map((q) => q.company_id))];
-  const none = Promise.resolve({ data: [], error: null });
-
   const startOfToday = new Date(new Date(tomorrow).getTime() - 86_400_000).toISOString();
+
+  let queueQuery = supabase
+    .from("ringpass_queue")
+    .select("task_id, task_type, title, reply_id, attempt, company_name, first_name, last_name, offer")
+    .order("priority")
+    .order("due_at")
+    .limit(300);
+  if (offer !== "all") queueQuery = queueQuery.eq("offer", offer);
+  let followupQuery = supabase.from("followup_calls").select("kind, ref_id, name, title, offer").order("due_date");
+  if (offer !== "all") followupQuery = followupQuery.eq("offer", offer);
   let todayQuery = supabase
     .from("activities")
-    .select("channel, type, outcome, offer")
+    .select("channel, type, outcome")
     .in("channel", ["samtal", "möte"])
     .gte("occurred_at", startOfToday)
     .lt("occurred_at", tomorrow);
   if (offer !== "all") todayQuery = todayQuery.eq("offer", offer);
 
-  const [upcomingRes, scriptsRes, infoRes, callsRes, emailsRes, repliesRes, dealsRes, todayRes] =
-    await Promise.all([
-      supabase
-        .from("tasks")
-        .select("id, company:companies(offer)")
-        .eq("status", "open")
-        .in("type", ["call", "follow_up"])
-        .gte("due_at", tomorrow)
-        .limit(1000),
-      supabase
-        .from("context_entries")
-        .select("id, kind, title, content, offer")
-        .in("kind", ["script", "objection"])
-        .eq("is_active", true)
-        .order("sort_order"),
-      supabase.from("context_entries").select("content").eq("slug", "mejl-skicka-info").maybeSingle(),
-      companyIds.length
-        ? supabase
-            .from("calls")
-            .select("company_id, outcome, notes, called_at")
-            .in("company_id", companyIds)
-            .order("called_at", { ascending: false })
-            .limit(300)
-        : none,
-      companyIds.length
-        ? supabase
-            .from("emails")
-            .select("company_id, subject, status, sent_at, queued_at, created_at")
-            .in("company_id", companyIds)
-            .in("status", ["queued", "sent", "replied", "bounced"])
-            .order("created_at", { ascending: false })
-            .limit(300)
-        : none,
-      companyIds.length
-        ? supabase
-            .from("replies")
-            .select("company_id, body, received_at")
-            .in("company_id", companyIds)
-            .order("received_at", { ascending: false })
-            .limit(300)
-        : none,
-      companyIds.length
-        ? supabase
-            .from("deals")
-            .select("company_id, stage, next_action, next_action_at")
-            .in("company_id", companyIds)
-            .not("stage", "in", "(kund,forlorad)")
-        : Promise.resolve({ data: [] as { company_id: string; stage: string; next_action: string | null; next_action_at: string | null }[], error: null }),
-      todayQuery,
-    ]);
+  const [queueRes, followupRes, slotsRes, todayRes, stats, followups] = await Promise.all([
+    queueQuery,
+    followupQuery,
+    supabase.from("settings").select("value").eq("key", "call_slots").maybeSingle(),
+    todayQuery,
+    loadWeeklyStats(supabase, offer, 1),
+    loadFollowups(supabase, tomorrow, offer),
+  ]);
+  if (queueRes.error) throw new Error("Kunde inte läsa dagens samtal.");
 
+  // Siffror: i dag + denna vecka.
   const todayRows = todayRes.data ?? [];
-  const today = {
-    called: todayRows.filter((a) => a.channel === "samtal").length,
-    answered: todayRows.filter((a) => a.channel === "samtal" && !["no_answer", "voicemail"].includes(a.outcome ?? "")).length,
-    booked: todayRows.filter((a) => a.channel === "möte" && a.type === "bokat").length,
-  };
+  const called = todayRows.filter((a) => a.channel === "samtal").length;
+  const answered = todayRows.filter((a) => a.channel === "samtal" && !["no_answer", "voicemail"].includes(a.outcome ?? "")).length;
+  const bookedToday = todayRows.filter((a) => a.channel === "möte" && a.type === "bokat").length;
+  const week = offersFor(offer).reduce(
+    (s, o) => {
+      const r = stats.get(stats.weeks[0], o, "alla");
+      return { contacted: s.contacted + r.contacted, booked: s.booked + r.booked, won: s.won + r.won };
+    },
+    { contacted: 0, booked: 0, won: 0 },
+  );
 
-  const timeline: Record<string, TimelineEvent[]> = {};
-  const push = (companyId: string, e: TimelineEvent) => (timeline[companyId] ??= []).push(e);
-  for (const c of callsRes.data ?? []) {
-    push(c.company_id, { at: c.called_at, kind: "call", text: CALL_OUTCOME[c.outcome] ?? c.outcome, detail: c.notes });
-  }
-  for (const e of emailsRes.data ?? []) {
-    push(e.company_id, {
-      at: e.sent_at ?? e.queued_at ?? e.created_at,
-      kind: "email",
-      text: e.subject,
-      detail: e.status === "bounced" ? "Studsade" : e.status === "queued" ? "Köat för utskick" : null,
-    });
-  }
-  for (const r of repliesRes.data ?? []) {
-    push(r.company_id, { at: r.received_at, kind: "reply", text: "Svar", detail: r.body.slice(0, 200) });
-  }
-  for (const id of Object.keys(timeline)) {
-    timeline[id] = timeline[id].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
-  }
-
-  const items: QueueItem[] = queue.map((q) => ({
-    taskId: q.task_id,
-    taskType: q.task_type === "follow_up" ? "follow_up" : "call",
-    title: q.title ?? "",
-    description: q.description,
-    priority: q.priority ?? 2,
-    dueAt: q.due_at ?? new Date().toISOString(),
-    isReply: Boolean(q.reply_id) || (q.title ?? "").startsWith("Svar:"),
-    attempt: q.attempt,
-    companyId: q.company_id,
-    companyName: q.company_name ?? "",
-    city: q.city,
-    industry: q.industry,
-    employees: q.employees,
-    website: q.website,
-    companyStatus: q.company_status,
-    companyNotes: q.company_notes,
-    partnerName: q.partner_name,
-    previousCalls: q.previous_calls ?? 0,
-    contactId: q.contact_id,
-    contactName: [q.first_name, q.last_name].filter(Boolean).join(" ") || null,
-    firstName: q.first_name,
-    role: q.role,
-    phone: q.phone,
-    email: q.email,
-    offer: q.offer,
-    lastName: q.last_name,
-    deal: (() => {
-      const d = (dealsRes.data ?? []).find((x) => x.company_id === q.company_id && x.stage !== "kund" && x.stage !== "forlorad");
-      return d ? { stage: d.stage, nextAction: d.next_action, nextActionAt: d.next_action_at } : null;
-    })(),
-  }));
-  // Fördela dagens samtal på ringtiderna: svar, sedan sekvens/uppföljning, sist kalla.
-  const slotConfig = parseCallSlots(slotsRes.data?.value);
-  const nowParts = Object.fromEntries(
+  // Samtalen fördelade på ringtiderna.
+  const parts = Object.fromEntries(
     new Intl.DateTimeFormat("en-CA", {
       timeZone: TIME_ZONE,
       year: "numeric",
@@ -201,61 +112,121 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
       .formatToParts(new Date())
       .map((p) => [p.type, p.value]),
   );
-  const todayIso = `${nowParts.year}-${nowParts.month}-${nowParts.day}`;
-  const nowMinutes = (Number(nowParts.hour) % 24) * 60 + Number(nowParts.minute);
+  const todayIso = `${parts.year}-${parts.month}-${parts.day}`;
+  const nowMinutes = (Number(parts.hour) % 24) * 60 + Number(parts.minute);
+  const slotConfig = parseCallSlots(slotsRes.data?.value);
   const planned: PlannedCall[] = [
-    ...followups.map((f) => ({
-      key: `${f.kind}-${f.refId}`,
-      name: f.name,
-      kind: f.kind === "partner" ? ("partnersekvens" as const) : ("uppfoljning" as const),
-      detail: f.title,
-      href: null,
-    })),
-    ...items.map((q) => ({
-      key: `task-${q.taskId}`,
-      name: q.companyName,
-      kind: q.isReply ? ("svar" as const) : q.taskType === "follow_up" ? ("uppfoljning" as const) : ("kall" as const),
-      detail: q.isReply ? q.contactName : q.attempt && q.attempt > 1 ? `försök ${q.attempt}` : q.contactName,
-      href: `/ringpass?task=${q.taskId}`,
-    })),
+    ...(followupRes.data ?? []).flatMap((f) =>
+      f.ref_id && (f.kind === "partner" || f.kind === "deal")
+        ? [
+            {
+              key: `${f.kind}-${f.ref_id}`,
+              name: f.name ?? "",
+              kind: f.kind === "partner" ? ("partnersekvens" as const) : ("uppfoljning" as const),
+              detail: f.title,
+              href: "/ringpass/pass#uppfoljning",
+            },
+          ]
+        : [],
+    ),
+    ...queueRes.data.flatMap((q) => {
+      if (!q.task_id) return [];
+      const isReply = Boolean(q.reply_id) || (q.title ?? "").startsWith("Svar:");
+      const contact = [q.first_name, q.last_name].filter(Boolean).join(" ") || null;
+      return [
+        {
+          key: `task-${q.task_id}`,
+          name: q.company_name ?? "",
+          kind: isReply ? ("svar" as const) : q.task_type === "follow_up" ? ("uppfoljning" as const) : ("kall" as const),
+          detail: !isReply && q.attempt && q.attempt > 1 ? `försök ${q.attempt}` : contact,
+          href: `/ringpass/pass?task=${q.task_id}`,
+        },
+      ];
+    }),
   ];
-  const slotPlan = distributeCalls(slotConfig, planned, todayIso, nowMinutes);
+  const plan = distributeCalls(slotConfig, planned, todayIso, nowMinutes);
   const hasSlots = slotConfig.weekly.length > 0 || slotConfig.extra.length > 0;
 
-  const upcoming = (upcomingRes.data ?? []).filter((t) => offer === "all" || t.company?.offer === offer).length;
+  const meetings = followups.meetings.filter((m) => m.isToday);
+  const replies = [
+    ...followups.notices.map((n) => ({
+      key: `n-${n.task_id}`,
+      name: n.company_name ?? "",
+      label: n.kind === "reply" ? "Svar" : `Tips från ${n.partner_name ?? "partner"}`,
+      offer: n.offer,
+    })),
+    ...followups.partners
+      .filter((p) => p.step === "reply")
+      .map((p) => ({ key: `p-${p.partnerId}`, name: p.name, label: "Partnersvar", offer: "optely" as const })),
+  ];
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title="Idag"
-        description={
-          <>
-            <span className="font-mono tabular-nums">{items.length}</span> samtal i dag
-            {followups.length > 0 && (
-              <>
-                {" · "}
-                <span className="font-mono tabular-nums">{followups.length}</span> uppföljningar
-              </>
+    <div className="flex flex-col gap-4 lg:h-[calc(100dvh-9.5rem)] lg:min-h-[30rem]">
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-lg font-semibold tracking-tight">Idag</h1>
+        <span className="text-sm text-muted-foreground">
+          <span className="font-mono tabular-nums">{planned.length}</span> samtal i kö
+        </span>
+        <Button size="sm" className="ml-auto" asChild>
+          <Link href="/ringpass/pass">
+            <Phone /> Starta ringpass
+          </Link>
+        </Button>
+      </div>
+
+      <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
+        <Num label="Ringda" value={called} sub="i dag" />
+        <Num label="Svarade" value={answered} sub="i dag" />
+        <Num label="Bokade möten" value={bookedToday} sub="i dag" />
+        <Num label="Kontaktade" value={week.contacted} sub="denna vecka" />
+        <Num label="Bokade möten" value={week.booked} sub="denna vecka" />
+        <Num label="Kunder" value={week.won} sub="denna vecka" />
+      </div>
+
+      <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <SlotPlan groups={plan.groups} unplaced={plan.unplaced} hasSlots={hasSlots} className="max-lg:max-h-[70dvh]" />
+
+        <div className="grid min-h-0 gap-4 lg:grid-rows-2">
+          <Column title="Möten i dag" icon={CalendarClock} count={meetings.length}>
+            {meetings.length === 0 ? (
+              <p className="px-4 py-3 text-sm text-subtle">Inga möten i dag.</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {meetings.map((m) => (
+                  <li key={m.id} className="flex items-center gap-3 px-4 py-2 text-sm">
+                    <span className="w-12 shrink-0 font-mono tabular-nums">{formatTime(m.starts_at)}</span>
+                    <span className="min-w-0 flex-1 truncate">
+                      <span className="font-medium">{m.companyName}</span>
+                      {m.contactName && <span className="text-muted-foreground"> · {m.contactName}</span>}
+                    </span>
+                    <OfferBadge offer={m.offer} />
+                  </li>
+                ))}
+              </ul>
             )}
-            {upcoming > 0 && (
-              <>
-                {" · "}
-                <span className="font-mono tabular-nums">{upcoming}</span> kommande
-              </>
+          </Column>
+
+          <Column title="Svar att behandla" icon={MessageSquareReply} count={replies.length}>
+            {replies.length === 0 ? (
+              <p className="px-4 py-3 text-sm text-subtle">Inga nya svar.</p>
+            ) : (
+              <ul className="divide-y divide-border">
+                {replies.map((r) => (
+                  <li key={r.key}>
+                    <Link href="/#svar" className="flex items-center gap-3 px-4 py-2 text-sm hover:bg-surface-2">
+                      <span className="min-w-0 flex-1 truncate">
+                        <span className="font-medium">{r.name}</span>
+                        <span className="text-muted-foreground"> · {r.label}</span>
+                      </span>
+                      <OfferBadge offer={r.offer} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             )}
-          </>
-        }
-      />
-      <SlotPlan groups={slotPlan.groups} unplaced={slotPlan.unplaced} hasSlots={hasSlots} />
-      <FollowupCalls items={followups} />
-      <RingpassView
-        queue={items}
-        timeline={timeline}
-        scripts={scriptsRes.data ?? []}
-        sendInfoTemplate={infoRes.data?.content ?? ""}
-        today={today}
-        initialTaskId={typeof task === "string" ? task : null}
-      />
+          </Column>
+        </div>
+      </div>
     </div>
   );
 }

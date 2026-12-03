@@ -98,7 +98,7 @@ export function TodayFollowups({ data }: { data: FollowupData }) {
                 </div>
                 {n.task_type === "call" ? (
                   <Button size="sm" asChild>
-                    <Link href={`/ringpass?task=${n.task_id}`}>
+                    <Link href={`/ringpass/pass?task=${n.task_id}`}>
                       <Phone /> Ring nu
                     </Link>
                   </Button>
