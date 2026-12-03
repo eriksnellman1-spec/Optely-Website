@@ -1,17 +1,14 @@
 import type { Metadata } from "next";
 
 import { CallSlotsForm } from "@/components/settings/call-slots-form";
-import { NewPerDayForm, WeekPlanForm } from "@/components/settings/settings-forms";
+import { NewPerDayForm } from "@/components/settings/settings-forms";
 import { PageHeader } from "@/components/ui/page-header";
-import type { WeekPlanInput } from "@/lib/actions/settings";
 import { parseCallSlots } from "@/lib/call-slots";
 import { TIME_ZONE, formatDateTime } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 
 export const metadata: Metadata = { title: "Inställningar" };
-
-const DAYS: (keyof WeekPlanInput)[] = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
 
 function obj(v: Json | null | undefined): Record<string, Json | undefined> {
   return v && typeof v === "object" && !Array.isArray(v) ? v : {};
@@ -30,7 +27,7 @@ function Card({ title, description, children }: { title: string; description: st
 export default async function SettingsPage() {
   const supabase = await createClient();
   const [settingsRes, eventsRes] = await Promise.all([
-    supabase.from("settings").select("key, value").in("key", ["week_plan", "ringpass", "call_slots"]),
+    supabase.from("settings").select("key, value").in("key", ["ringpass", "call_slots"]),
     supabase
       .from("webhook_events")
       .select("id, source, event_type, received_at, processed_at, error")
@@ -39,14 +36,7 @@ export default async function SettingsPage() {
   ]);
   if (settingsRes.error) throw new Error("Kunde inte läsa inställningarna.");
 
-  const plan = obj(settingsRes.data.find((s) => s.key === "week_plan")?.value);
   const ringpass = obj(settingsRes.data.find((s) => s.key === "ringpass")?.value);
-  const weekPlan = Object.fromEntries(
-    DAYS.map((d) => {
-      const day = obj(plan[d]);
-      return [d, typeof day.channel === "string" ? day.channel : "off"];
-    }),
-  ) as WeekPlanInput;
   const newPerDay = typeof ringpass.new_per_day === "number" ? ringpass.new_per_day : 15;
   const events = eventsRes.data ?? [];
   const callSlots = parseCallSlots(settingsRes.data.find((s) => s.key === "call_slots")?.value);
@@ -54,15 +44,11 @@ export default async function SettingsPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Inställningar" description="Veckoplan, ringtider, ringpass och logg över inkommande händelser." />
-
-      <Card title="Veckoplan" description="Vilken kanal som gäller per veckodag. Ringdagar styr när nya försök läggs i Idag.">
-        <WeekPlanForm initial={weekPlan} />
-      </Card>
+      <PageHeader title="Inställningar" description="Ringtider, ringpass och logg över inkommande händelser." />
 
       <Card
         title="Ringtider"
-        description="När du kan ringa. Alla samtal i kö fördelas på tiderna i prioordning; det som inte hinns med flyttas till nästa ringtid."
+        description="När du kan ringa. Alla samtal i kö fördelas på tiderna i prioordning; det som inte hinns med flyttas till nästa ringtid. Bara dagar med ringtider är ringdagar: då släpps nya bolag in och dit läggs nya försök."
       >
         <CallSlotsForm initial={callSlots} today={today} />
       </Card>

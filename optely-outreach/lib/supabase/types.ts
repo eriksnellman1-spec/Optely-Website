@@ -1366,6 +1366,10 @@ export type Database = {
         Args: { p_after?: string }
         Returns: string
       }
+      is_call_day: {
+        Args: { p_day: string }
+        Returns: boolean
+      }
       next_channel_date: {
         Args: { p_channel: string; p_after?: string }
         Returns: string

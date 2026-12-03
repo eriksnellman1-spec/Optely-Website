@@ -42,7 +42,7 @@ export function Topbar({
 
       <div className="max-md:hidden h-4 w-px bg-border md:block" />
 
-      <div className="flex min-w-0 items-center gap-2 text-sm max-md:hidden" title="Dagens kanal enligt veckoplanen">
+      <div className="flex min-w-0 items-center gap-2 text-sm max-md:hidden" title="Dagens ringtider">
         {todayPlan ? (
           <>
             <StatusDot tone={CHANNEL_TONE[todayPlan.channel] ?? "neutral"} />
@@ -50,7 +50,7 @@ export function Topbar({
             <span className="truncate">{todayPlan.label}</span>
           </>
         ) : (
-          <span className="truncate text-subtle">Ingen veckoplan</span>
+          <span className="truncate text-subtle">Inga ringtider</span>
         )}
       </div>
 
