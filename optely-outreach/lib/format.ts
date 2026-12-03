@@ -18,7 +18,6 @@ const timeFmt = new Intl.DateTimeFormat("fi-FI", {
 });
 
 const weekdayFmt = new Intl.DateTimeFormat(LOCALE, { timeZone: TIME_ZONE, weekday: "long" });
-const weekdayKeyFmt = new Intl.DateTimeFormat("en-US", { timeZone: TIME_ZONE, weekday: "long" });
 
 const eurFmt = new Intl.NumberFormat(LOCALE, {
   style: "currency",
@@ -47,11 +46,6 @@ export function formatDateTime(d: DateInput): string {
 /** lördag */
 export function formatWeekday(d: DateInput = new Date()): string {
   return weekdayFmt.format(toDate(d));
-}
-
-/** "saturday" – nyckel i settings.week_plan */
-export function weekdayKey(d: DateInput = new Date()): string {
-  return weekdayKeyFmt.format(toDate(d)).toLowerCase();
 }
 
 /** 1 250 € */

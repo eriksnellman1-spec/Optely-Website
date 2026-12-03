@@ -1,7 +1,8 @@
 import { redirect } from "next/navigation";
 
 import { AppShell } from "@/components/shell/app-shell";
-import { formatDate, formatWeekday } from "@/lib/format";
+import { parseCallSlots } from "@/lib/call-slots";
+import { TIME_ZONE, formatDate, formatWeekday } from "@/lib/format";
 import { getOfferFilter } from "@/lib/offer-server";
 import { getSetting, todaysPlan } from "@/lib/settings";
 import { createClient } from "@/lib/supabase/server";
@@ -10,7 +11,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const supabase = await createClient();
 
   const offer = await getOfferFilter();
-  const [{ data: claims }, openCalls, notices, weekPlan] = await Promise.all([
+  const [{ data: claims }, openCalls, notices, callSlots] = await Promise.all([
     supabase.auth.getClaims(),
     // Samma urval som Ringpassets kö: öppna samtal/uppföljningar som förfaller i dag.
     offer === "all"
@@ -19,7 +20,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     offer === "all"
       ? supabase.from("notices").select("task_id", { count: "exact", head: true })
       : supabase.from("notices").select("task_id", { count: "exact", head: true }).eq("offer", offer),
-    getSetting(supabase, "week_plan"),
+    getSetting(supabase, "call_slots"),
   ]);
 
   // proxy.ts skyddar redan, men dubbelkolla på servern.
@@ -37,7 +38,10 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         offer,
         dateLabel: formatDate(now),
         weekdayLabel: formatWeekday(now),
-        todayPlan: todaysPlan(weekPlan, now),
+        todayPlan: todaysPlan(
+          parseCallSlots(callSlots),
+          new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(now),
+        ),
       }}
     >
       {children}

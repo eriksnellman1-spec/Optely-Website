@@ -105,7 +105,7 @@ högst upp styr all data (sparas i `?offer=` och cookien `or_offer`).
 | Manus och sekvenser | `/scripts` | Samtalsmanus, invändningar, e-postsekvens per erbjudande |
 | Partner | `/partners` | Bara Optely; uppföljningssekvens med nästa steg per partner (`partner_next_step`), svar att hantera, Logga samtal, Hoppa över, Gmail-tråd |
 | Lördagsanalys | `/strategy` | 4 veckor per erbjudande och kanal + "Vad ska ändras" (`weekly_reviews`) |
-| Inställningar | `/settings` | Veckoplan, nya bolag per ringdag, senaste `webhook_events` |
+| Inställningar | `/settings` | Ringtider, nya bolag per ringdag, senaste `webhook_events` |
 | Outreach (Mer) | `/outreach` | Mejl per status |
 
 **Ringpasset** (`/ringpass`): `j`/`k` byter samtal, `1`–`5` utfall (`6`–`8` under Mer), `s` hoppa över,

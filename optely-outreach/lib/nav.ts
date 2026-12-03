@@ -38,7 +38,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/scripts", label: "Manus och sekvenser", icon: FileText, key: "m", description: "Samtalsmanus, invändningar, e-post" },
   { href: "/partners", label: "Partner", icon: Handshake, key: "a", description: "Partnernätverket (Optely)", optelyOnly: true },
   { href: "/strategy", label: "Lördagsanalys", icon: CalendarCheck, key: "l", description: "Veckans siffror och vad som ska ändras" },
-  { href: "/settings", label: "Inställningar", icon: Settings, key: "s", description: "Veckoplan, ringpass och logg" },
+  { href: "/settings", label: "Inställningar", icon: Settings, key: "s", description: "Ringtider, ringpass och logg" },
   { href: "/outreach", label: "Outreach", icon: Send, key: "o", description: "Mejl per status", more: true },
   { href: "/brain", label: "Företagshjärnan", icon: Brain, key: "b", description: "Profil, erbjudande, mallar", more: true },
 ];
