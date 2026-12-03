@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 
+import { CallSlotsForm } from "@/components/settings/call-slots-form";
 import { NewPerDayForm, WeekPlanForm } from "@/components/settings/settings-forms";
 import { PageHeader } from "@/components/ui/page-header";
 import type { WeekPlanInput } from "@/lib/actions/settings";
-import { formatDateTime } from "@/lib/format";
+import { parseCallSlots } from "@/lib/call-slots";
+import { TIME_ZONE, formatDateTime } from "@/lib/format";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 
@@ -28,7 +30,7 @@ function Card({ title, description, children }: { title: string; description: st
 export default async function SettingsPage() {
   const supabase = await createClient();
   const [settingsRes, eventsRes] = await Promise.all([
-    supabase.from("settings").select("key, value").in("key", ["week_plan", "ringpass"]),
+    supabase.from("settings").select("key, value").in("key", ["week_plan", "ringpass", "call_slots"]),
     supabase
       .from("webhook_events")
       .select("id, source, event_type, received_at, processed_at, error")
@@ -47,13 +49,22 @@ export default async function SettingsPage() {
   ) as WeekPlanInput;
   const newPerDay = typeof ringpass.new_per_day === "number" ? ringpass.new_per_day : 15;
   const events = eventsRes.data ?? [];
+  const callSlots = parseCallSlots(settingsRes.data.find((s) => s.key === "call_slots")?.value);
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(new Date());
 
   return (
     <div className="space-y-5">
-      <PageHeader title="Inställningar" description="Veckoplan, ringpass och logg över inkommande händelser." />
+      <PageHeader title="Inställningar" description="Veckoplan, ringtider, ringpass och logg över inkommande händelser." />
 
       <Card title="Veckoplan" description="Vilken kanal som gäller per veckodag. Ringdagar styr när nya försök läggs i Idag.">
         <WeekPlanForm initial={weekPlan} />
+      </Card>
+
+      <Card
+        title="Ringtider"
+        description="När du kan ringa. Alla samtal i kö fördelas på tiderna i prioordning; det som inte hinns med flyttas till nästa ringtid."
+      >
+        <CallSlotsForm initial={callSlots} today={today} />
       </Card>
 
       <Card title="Ringpass" description="Hur många nya bolag (första försöket) som släpps in per ringdag. Återuppringningar och svar räknas inte.">

@@ -177,7 +177,8 @@ Det här finns i appen sedan fas A–C och ändras inte förrän en egen omgång
 | 2026-12-02 | Svarssynk från inkorgen | Ja (ersätter "SKIT I DEN" 2026-11-22), men bara som signal att ett svar finns att behandla – texten behövs inte. Gmail nu, Smartlead i steg 2. |
 | 2026-12-02 | Ny sekvens | Mejl dag 1 → samtal dag 3 → mejl dag 6 → samtal dag 9 + påminnelse om sms (utan text) → sista mejl dag 14 → ny kontakt +3 mån. Gäller partner nu (0015) och bolag i steg 2 med Smartlead. Partner utan telefon hoppar över samtalen. |
 | 2026-12-02 | Försenat | Samtal blir aldrig försenade. Bara mejl- och mötessteg kan bli gula. Samtal fördelas på ringtider (nästa PR). |
-| 2026-12-02 | Ringtider (nästa PR) | Veckoschema + enstaka tider, 5 min per samtal, alla samtalstyper med tydlig typetikett (sekvens och uppföljning först, sedan kalla). Ej hunna går tillbaka i kön i prioordning till nästa ringtid. Visas grupperat på Idag. |
+| 2026-12-02 | Ringtider (nästa PR) | Veckoschema + enstaka tider, 5 min per samtal, alla samtalstyper med tydlig typetikett (sekvens och uppföljning först, sedan kalla). Ej hunna går tillbaka i kön i prioordning till nästa ringtid. Visas grupperat på Idag. Sparas i `settings.call_slots` (ingen migration). |
+| 2026-12-03 | Idag på en skärm | Idag (`/ringpass`) visar bara dagens siffror (ringda, svarade, bokade) + veckans (kontaktade, bokade, kunder) och dagens program: ringtiderna med samtal, möten i dag och svar att behandla. Ingen scroll på datorn; på mobilen staplas allt. Själva ringpasset (kort, manus, utfall, uppföljningssamtal) ligger på `/ringpass/pass` och öppnas med "Starta ringpass" eller ett klick på ett samtal. |
 
 ## Implementationsnoter
 
