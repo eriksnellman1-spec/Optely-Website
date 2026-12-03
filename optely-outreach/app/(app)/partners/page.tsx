@@ -33,8 +33,9 @@ export default async function PartnersPage({ searchParams }: { searchParams: Sea
   }
 
   const supabase = await createClient();
-  const [partnersRes, dueRes, referredRes] = await Promise.all([
-    supabase.from("partners").select("*").order("name"),
+  const [partnersRes, archivedRes, dueRes, referredRes] = await Promise.all([
+    supabase.from("partners").select("*").is("archived_at", null).order("name"),
+    supabase.from("partners").select("id", { count: "exact", head: true }).not("archived_at", "is", null),
     supabase.from("partner_next_step").select("*"),
     supabase.from("companies").select("partner_id").not("partner_id", "is", null),
   ]);
@@ -58,8 +59,9 @@ export default async function PartnersPage({ searchParams }: { searchParams: Sea
         title="Partner"
         description={
           <>
-            <span className="font-mono tabular-nums">{partners.length}</span> partner ·{" "}
-            <span className="font-mono tabular-nums">{toHandle}</span> att följa upp i dag · bara Optely
+            <span className="font-mono tabular-nums">{partners.length}</span> som svarat ·{" "}
+            <span className="font-mono tabular-nums">{toHandle}</span> att följa upp i dag ·{" "}
+            <span className="font-mono tabular-nums">{archivedRes.count ?? 0}</span> i Smartlead utan svar · bara Optely
           </>
         }
         actions={
@@ -79,8 +81,8 @@ export default async function PartnersPage({ searchParams }: { searchParams: Sea
       {partners.length === 0 ? (
         <EmptyState
           icon={Handshake}
-          title="Inga partner än"
-          description="Bokföringsbyråer, IT-byråer och reklam-/webbyråer som kan tipsa om kunder. Importera partnerlistan som CSV."
+          title="Inga svar från partner än"
+          description="Utskicken till byråerna sköts i Smartlead. En partner dyker upp här när den svarar, i Smartlead eller på ett mejl från din Gmail. Importerade partner används bara för att känna igen svaren."
           action={
             <Button asChild>
               <Link href="/partners/import">
