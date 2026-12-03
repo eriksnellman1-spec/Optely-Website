@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 
 const KIND_CLS: Record<CallKind, string> = {
   svar: "bg-status-green/15 text-status-green",
+  sekvens: "bg-status-blue/15 text-status-blue",
   partnersekvens: "bg-brand/15 text-brand",
   uppfoljning: "bg-status-blue/15 text-status-blue",
   kall: "bg-surface-2 text-muted-foreground",

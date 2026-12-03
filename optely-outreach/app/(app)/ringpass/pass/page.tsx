@@ -159,6 +159,7 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
     dueAt: q.due_at ?? new Date().toISOString(),
     isReply: Boolean(q.reply_id) || (q.title ?? "").startsWith("Svar:"),
     attempt: q.attempt,
+    coldmailStep: q.coldmail_step,
     companyId: q.company_id,
     companyName: q.company_name ?? "",
     city: q.city,

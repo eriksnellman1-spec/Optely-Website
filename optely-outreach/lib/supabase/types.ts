@@ -962,6 +962,7 @@ export type Database = {
         Row: {
           attempt: number | null
           company_id: string | null
+          coldmail_step: number | null
           completed_at: string | null
           contact_id: string | null
           created_at: string
@@ -979,6 +980,7 @@ export type Database = {
         Insert: {
           attempt?: number | null
           company_id?: string | null
+          coldmail_step?: number | null
           completed_at?: string | null
           contact_id?: string | null
           created_at?: string
@@ -996,6 +998,7 @@ export type Database = {
         Update: {
           attempt?: number | null
           company_id?: string | null
+          coldmail_step?: number | null
           completed_at?: string | null
           contact_id?: string | null
           created_at?: string
@@ -1273,6 +1276,7 @@ export type Database = {
           attempt: number | null
           call_attempt: number | null
           city: string | null
+          coldmail_step: number | null
           company_id: string | null
           company_name: string | null
           company_notes: string | null
