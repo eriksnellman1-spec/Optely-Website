@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { FollowupCalls, type FollowupCall } from "@/components/ringpass/followup-calls";
 import { RingpassView, type QueueItem, type TimelineEvent } from "@/components/ringpass/ringpass-view";
+import { SlotPlan } from "@/components/ringpass/slot-plan";
 import { PageHeader } from "@/components/ui/page-header";
-import { startOfTomorrowHelsinki } from "@/lib/format";
+import { type PlannedCall, distributeCalls, parseCallSlots } from "@/lib/call-slots";
+import { TIME_ZONE, startOfTomorrowHelsinki } from "@/lib/format";
 import { getOfferFilter } from "@/lib/offer-server";
 import { createClient } from "@/lib/supabase/server";
 
@@ -33,7 +35,11 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
   if (offer !== "all") queueQuery = queueQuery.eq("offer", offer);
   let followupQuery = supabase.from("followup_calls").select("*").order("due_date");
   if (offer !== "all") followupQuery = followupQuery.eq("offer", offer);
-  const [queueRes, followupRes] = await Promise.all([queueQuery, followupQuery]);
+  const [queueRes, followupRes, slotsRes] = await Promise.all([
+    queueQuery,
+    followupQuery,
+    supabase.from("settings").select("value").eq("key", "call_slots").maybeSingle(),
+  ]);
   const followups: FollowupCall[] = (followupRes.data ?? []).flatMap((f) =>
     f.ref_id && (f.kind === "partner" || f.kind === "deal")
       ? [
@@ -180,6 +186,42 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
       return d ? { stage: d.stage, nextAction: d.next_action, nextActionAt: d.next_action_at } : null;
     })(),
   }));
+  // Fördela dagens samtal på ringtiderna: svar, sedan sekvens/uppföljning, sist kalla.
+  const slotConfig = parseCallSlots(slotsRes.data?.value);
+  const nowParts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: TIME_ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    })
+      .formatToParts(new Date())
+      .map((p) => [p.type, p.value]),
+  );
+  const todayIso = `${nowParts.year}-${nowParts.month}-${nowParts.day}`;
+  const nowMinutes = (Number(nowParts.hour) % 24) * 60 + Number(nowParts.minute);
+  const planned: PlannedCall[] = [
+    ...followups.map((f) => ({
+      key: `${f.kind}-${f.refId}`,
+      name: f.name,
+      kind: f.kind === "partner" ? ("partnersekvens" as const) : ("uppfoljning" as const),
+      detail: f.title,
+      href: null,
+    })),
+    ...items.map((q) => ({
+      key: `task-${q.taskId}`,
+      name: q.companyName,
+      kind: q.isReply ? ("svar" as const) : q.taskType === "follow_up" ? ("uppfoljning" as const) : ("kall" as const),
+      detail: q.isReply ? q.contactName : q.attempt && q.attempt > 1 ? `försök ${q.attempt}` : q.contactName,
+      href: `/ringpass?task=${q.taskId}`,
+    })),
+  ];
+  const slotPlan = distributeCalls(slotConfig, planned, todayIso, nowMinutes);
+  const hasSlots = slotConfig.weekly.length > 0 || slotConfig.extra.length > 0;
+
   const upcoming = (upcomingRes.data ?? []).filter((t) => offer === "all" || t.company?.offer === offer).length;
 
   return (
@@ -204,6 +246,7 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
           </>
         }
       />
+      <SlotPlan groups={slotPlan.groups} unplaced={slotPlan.unplaced} hasSlots={hasSlots} />
       <FollowupCalls items={followups} />
       <RingpassView
         queue={items}
