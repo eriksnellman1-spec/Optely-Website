@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 
 import { OfferBadge } from "@/components/offer/offer-badge";
+import { ColdmailExport } from "@/components/outreach/coldmail-export";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { formatRelative } from "@/lib/format";
@@ -49,8 +50,10 @@ export default async function OutreachPage({ searchParams }: { searchParams: Sea
     <div className="space-y-5">
       <PageHeader
         title="Outreach"
-        description="Mejl per status. Utskick via Smartlead kopplas in senare – i dag köas mejlen för manuellt utskick."
+        description="Mejl per status. Kall e-post skickas från Smartlead och syns här när den gått iväg."
       />
+
+      <ColdmailExport offer={offer} />
 
       <nav aria-label="Status" className="flex flex-wrap gap-1.5">
         {GROUPS.map((g) => (
