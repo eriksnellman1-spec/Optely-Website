@@ -711,6 +711,7 @@ export type Database = {
       }
       partners: {
         Row: {
+          archived_at: string | null
           became_partner_at: string | null
           checkin_interval_days: number
           city: string | null
@@ -732,6 +733,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          archived_at?: string | null
           became_partner_at?: string | null
           checkin_interval_days?: number
           city?: string | null
@@ -753,6 +755,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          archived_at?: string | null
           became_partner_at?: string | null
           checkin_interval_days?: number
           city?: string | null
