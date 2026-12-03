@@ -711,6 +711,7 @@ export type Database = {
       }
       partners: {
         Row: {
+          became_partner_at: string | null
           checkin_interval_days: number
           city: string | null
           contact_name: string | null
@@ -731,6 +732,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          became_partner_at?: string | null
           checkin_interval_days?: number
           city?: string | null
           contact_name?: string | null
@@ -751,6 +753,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          became_partner_at?: string | null
           checkin_interval_days?: number
           city?: string | null
           contact_name?: string | null
@@ -1398,6 +1401,10 @@ export type Database = {
       partner_step_done: {
         Args: { p_partner: string; p_channel: string; p_at: string }
         Returns: undefined
+      }
+      partner_next_seq_step: {
+        Args: { p_has_phone: boolean; p_step: string }
+        Returns: string
       }
       partner_step_offset: {
         Args: { p_step: string }

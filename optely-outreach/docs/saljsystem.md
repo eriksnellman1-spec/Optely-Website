@@ -173,6 +173,11 @@ Det här finns i appen sedan fas A–C och ändras inte förrän en egen omgång
 | 2026-11-22 | Markera partnermejl för hand | Knappen "Mejl skickat" på mejlsteg gör steget klart direkt (check-in, kanal mejl, `manual`). Synkas samma mejl från Gmail inom 3 dagar räknas det inte igen. |
 | 2026-11-23 | Uppföljningssamtal på Idag | Partnersekvensens samtalssteg och affärer vars nästa steg har kanal Samtal visas i rutan "Uppföljningssamtal" överst på Idag när dagen kommer, med etikett för källan (Partnersekvens / Pipeline · steg) och bakgrund. Utfall: Inget svar (nästa ringdag), Pratade – fortsätt (partner → nästa mejlsteg; affär → nytt nästa steg med kanal), Möte bokat, Inte nu (datum), Nej. Därefter tillbaka till sin kanal. Bolag i den kalla ringkön visas där i stället. |
 | 2026-11-23 | Kanal på nästa steg | Affärens nästa steg har kanal (Samtal, Mejl, Möte) och redigeras på Pipeline-kortet. Befintliga steg som börjar med "Ring" fick Samtal. |
+| 2026-12-02 | Översikt som dashboard | Översikt blir dashboarden. Överst "Behöver åtgärdas nu": svar att behandla, samtal i dag, försenade steg och möten i dag (klickbara). Under: statistik vecka för vecka per erbjudande och för partner (kontaktade → svar → bokade → kunder, möten per 100) och tabellen per kanal. Inga "positiva svar" separat. |
+| 2026-12-02 | Svarssynk från inkorgen | Ja (ersätter "SKIT I DEN" 2026-11-22), men bara som signal att ett svar finns att behandla – texten behövs inte. Gmail nu, Smartlead i steg 2. |
+| 2026-12-02 | Ny sekvens | Mejl dag 1 → samtal dag 3 → mejl dag 6 → samtal dag 9 + påminnelse om sms (utan text) → sista mejl dag 14 → ny kontakt +3 mån. Gäller partner nu (0015) och bolag i steg 2 med Smartlead. Partner utan telefon hoppar över samtalen. |
+| 2026-12-02 | Försenat | Samtal blir aldrig försenade. Bara mejl- och mötessteg kan bli gula. Samtal fördelas på ringtider (nästa PR). |
+| 2026-12-02 | Ringtider (nästa PR) | Veckoschema + enstaka tider, 5 min per samtal, alla samtalstyper med tydlig typetikett (sekvens och uppföljning först, sedan kalla). Ej hunna går tillbaka i kön i prioordning till nästa ringtid. Visas grupperat på Idag. |
 
 ## Implementationsnoter
 
