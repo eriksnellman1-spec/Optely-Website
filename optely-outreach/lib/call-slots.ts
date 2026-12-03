@@ -91,14 +91,15 @@ export function slotsForDate(c: CallSlotConfig, date: string): DaySlot[] {
   return [...weekly, ...extra].sort((a, b) => a.start.localeCompare(b.start));
 }
 
-export type CallKind = "svar" | "partnersekvens" | "uppfoljning" | "kall";
+export type CallKind = "svar" | "sekvens" | "partnersekvens" | "uppfoljning" | "kall";
 export const CALL_KIND_LABEL: Record<CallKind, string> = {
   svar: "Svar",
+  sekvens: "Sekvens",
   partnersekvens: "Partnersekvens",
   uppfoljning: "Uppföljning",
   kall: "Kall",
 };
-const KIND_ORDER: Record<CallKind, number> = { svar: 0, partnersekvens: 1, uppfoljning: 1, kall: 2 };
+const KIND_ORDER: Record<CallKind, number> = { svar: 0, sekvens: 1, partnersekvens: 1, uppfoljning: 1, kall: 2 };
 
 export type PlannedCall = { key: string; name: string; kind: CallKind; detail: string | null; href: string | null };
 export type SlotGroup = DaySlot & { capacity: number; calls: PlannedCall[]; isToday: boolean; isNow: boolean };

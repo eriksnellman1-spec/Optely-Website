@@ -59,6 +59,8 @@ export type QueueItem = {
   dueAt: string;
   isReply: boolean;
   attempt: number | null;
+  /** Samtalet följer Smartlead-mejl nr N (1 eller 2). */
+  coldmailStep: number | null;
   companyId: string;
   companyName: string;
   city: string | null;
@@ -403,7 +405,9 @@ export function RingpassView({
                         ? "Svar – boka behovssamtal"
                         : q.partnerName
                           ? `Tips från ${q.partnerName}`
-                          : q.attempt
+                          : q.coldmailStep
+                            ? `Efter mejl ${q.coldmailStep}${q.coldmailStep === 2 ? " + sms" : ""}`
+                            : q.attempt
                             ? `Försök ${q.attempt} av ${MAX_ATTEMPTS}`
                             : q.taskType === "follow_up"
                               ? "Uppföljning"
@@ -617,7 +621,9 @@ export function RingpassView({
                     const b = ALL_OUTCOMES.find((x) => x.outcome === hovered);
                     if (!b) return "Peka på ett utfall för att se vad som händer sedan.";
                     if (b.outcome === "no_answer")
-                      return `${b.label}: ${noAnswerHint(selected.companyStatus === "in_sequence" ? selected.attempt : null)}`;
+                      return selected.coldmailStep
+                        ? `${b.label}: Nytt försök nästa ringdag, tills Smartlead skickar nästa mejl.`
+                        : `${b.label}: ${noAnswerHint(selected.companyStatus === "in_sequence" ? selected.attempt : null)}`;
                     return `${b.label}: ${b.next}`;
                   })()}
                 </p>

@@ -60,7 +60,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
 
   let queueQuery = supabase
     .from("ringpass_queue")
-    .select("task_id, task_type, title, reply_id, attempt, company_name, first_name, last_name, offer")
+    .select("task_id, task_type, title, reply_id, attempt, coldmail_step, company_name, first_name, last_name, offer")
     .order("priority")
     .order("due_at")
     .limit(300);
@@ -137,8 +137,18 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
         {
           key: `task-${q.task_id}`,
           name: q.company_name ?? "",
-          kind: isReply ? ("svar" as const) : q.task_type === "follow_up" ? ("uppfoljning" as const) : ("kall" as const),
-          detail: !isReply && q.attempt && q.attempt > 1 ? `försök ${q.attempt}` : contact,
+          kind: isReply
+            ? ("svar" as const)
+            : q.coldmail_step
+              ? ("sekvens" as const)
+              : q.task_type === "follow_up"
+                ? ("uppfoljning" as const)
+                : ("kall" as const),
+          detail: q.coldmail_step
+            ? `efter mejl ${q.coldmail_step}${q.coldmail_step === 2 ? " + sms" : ""}`
+            : !isReply && q.attempt && q.attempt > 1
+              ? `försök ${q.attempt}`
+              : contact,
           href: `/ringpass/pass?task=${q.task_id}`,
         },
       ];
