@@ -112,6 +112,7 @@ export type Database = {
           call_attempt: number
           city: string | null
           coldmail_exported_at: string | null
+          dormant_exported_at: string | null
           created_at: string
           do_not_contact: boolean
           domain: string | null
@@ -143,6 +144,7 @@ export type Database = {
           call_attempt?: number
           city?: string | null
           coldmail_exported_at?: string | null
+          dormant_exported_at?: string | null
           created_at?: string
           do_not_contact?: boolean
           domain?: string | null
@@ -174,6 +176,7 @@ export type Database = {
           call_attempt?: number
           city?: string | null
           coldmail_exported_at?: string | null
+          dormant_exported_at?: string | null
           created_at?: string
           do_not_contact?: boolean
           domain?: string | null
@@ -1106,6 +1109,25 @@ export type Database = {
       }
     }
     Views: {
+      dormant_due: {
+        Row: {
+          company_id: string | null
+          name: string | null
+          offer: Database["public"]["Enums"]["offer"] | null
+          city: string | null
+          business_id: string | null
+          website: string | null
+          first_contact_at: string | null
+          last_step3_at: string | null
+          due_at: string | null
+          contact_id: string | null
+          email: string | null
+          first_name: string | null
+          last_name: string | null
+          phone: string | null
+        }
+        Relationships: []
+      }
       activities: {
         Row: {
           channel: string | null
@@ -1375,6 +1397,10 @@ export type Database = {
       next_call_slot: {
         Args: { p_after?: string }
         Returns: string
+      }
+      dormant_export: {
+        Args: { p_offer?: string }
+        Returns: Json
       }
       coldmail_export: {
         Args: { p_offer?: string; p_limit?: number }
