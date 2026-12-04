@@ -30,21 +30,83 @@ export type CallCardData = {
   previousCalls: number;
 };
 
-const fill = (s: string, d: CallCardData) =>
-  s
-    .replaceAll("{{förnamn}}", d.firstName ?? "…")
-    .replaceAll("{förnamn}", d.firstName ?? "…")
-    .replaceAll("{{bolag}}", d.companyName)
-    .replaceAll("{bolag}", d.companyName);
-
 const hrefFor = (url: string) => (/^https?:\/\//i.test(url) ? url : `https://${url}`);
+
+/** Manuset för bolagets erbjudande (Optely eller SBA) med invändningar att fälla ut. */
+export function ScriptBlock({
+  scripts,
+  offer,
+  firstName,
+  companyName,
+  className,
+}: {
+  scripts: ScriptEntry[];
+  offer: "optely" | "sba" | null;
+  firstName: string | null;
+  companyName: string;
+  className?: string;
+}) {
+  const [openObjection, setOpenObjection] = useState<string | null>(null);
+  const forOffer = scripts.filter((e) => e.offer === null || offer === null || e.offer === offer);
+  const main = forOffer.filter((e) => e.kind === "script");
+  const objections = forOffer.filter((e) => e.kind === "objection");
+  const fill = (t: string) =>
+    t
+      .replaceAll("{{förnamn}}", firstName ?? "…")
+      .replaceAll("{förnamn}", firstName ?? "…")
+      .replaceAll("{{bolag}}", companyName)
+      .replaceAll("{bolag}", companyName);
+  return (
+      <div className={cn("rounded-md border border-border p-3", className)}>
+        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-subtle uppercase">
+          <ScrollText className="size-3.5" /> Manus
+        </div>
+        {main.length === 0 ? (
+          <p className="text-sm text-subtle">
+            Inget manus för det här erbjudandet än. Lägg till ett under{" "}
+            <Link href="/scripts" className="underline underline-offset-2">
+              Manus och sekvenser
+            </Link>
+            .
+          </p>
+        ) : (
+          <div className="space-y-3">
+            {main.map((s) => (
+              <Markdown key={s.id} text={fill(s.content)} />
+            ))}
+          </div>
+        )}
+        {objections.length > 0 && (
+          <ul className="mt-3 space-y-1">
+            {objections.map((o) => {
+              const isOpen = openObjection === o.id;
+              return (
+                <li key={o.id} className="rounded-md border border-border">
+                  <button
+                    type="button"
+                    onClick={() => setOpenObjection(isOpen ? null : o.id)}
+                    className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-sm"
+                    aria-expanded={isOpen}
+                  >
+                    <ChevronRight className={cn("size-3.5 shrink-0 text-subtle transition-transform", isOpen && "rotate-90")} />
+                    {o.title}
+                  </button>
+                  {isOpen && (
+                    <div className="border-t border-border px-2.5 py-2">
+                      <Markdown text={fill(o.content)} />
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </div>
+  );
+}
 
 /** Ringkortet: namn, kort bolagsinfo och manus på ett och samma kort. */
 export function CallCard({ data, scripts, className }: { data: CallCardData; scripts: ScriptEntry[]; className?: string }) {
-  const [openObjection, setOpenObjection] = useState<string | null>(null);
-  const forOffer = scripts.filter((e) => e.offer === null || data.offer === null || e.offer === data.offer);
-  const main = forOffer.filter((e) => e.kind === "script");
-  const objections = forOffer.filter((e) => e.kind === "objection");
   const facts = [
     data.industry && { icon: Building2, text: data.industry },
     data.city && { icon: MapPin, text: data.city },
@@ -94,51 +156,7 @@ export function CallCard({ data, scripts, className }: { data: CallCardData; scr
       {data.description && <p className="rounded-md bg-surface-2 px-3 py-2 text-sm whitespace-pre-wrap">{data.description}</p>}
       {data.notes && <p className="line-clamp-3 text-xs text-muted-foreground">{data.notes}</p>}
 
-      <div className="min-h-0 flex-1 overflow-y-auto rounded-md border border-border p-3">
-        <div className="mb-2 flex items-center gap-1.5 text-[11px] font-medium tracking-wide text-subtle uppercase">
-          <ScrollText className="size-3.5" /> Manus
-        </div>
-        {main.length === 0 ? (
-          <p className="text-sm text-subtle">
-            Inget manus för det här erbjudandet än. Lägg till ett under{" "}
-            <Link href="/scripts" className="underline underline-offset-2">
-              Manus och sekvenser
-            </Link>
-            .
-          </p>
-        ) : (
-          <div className="space-y-3">
-            {main.map((s) => (
-              <Markdown key={s.id} text={fill(s.content, data)} />
-            ))}
-          </div>
-        )}
-        {objections.length > 0 && (
-          <ul className="mt-3 space-y-1">
-            {objections.map((o) => {
-              const isOpen = openObjection === o.id;
-              return (
-                <li key={o.id} className="rounded-md border border-border">
-                  <button
-                    type="button"
-                    onClick={() => setOpenObjection(isOpen ? null : o.id)}
-                    className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-sm"
-                    aria-expanded={isOpen}
-                  >
-                    <ChevronRight className={cn("size-3.5 shrink-0 text-subtle transition-transform", isOpen && "rotate-90")} />
-                    {o.title}
-                  </button>
-                  {isOpen && (
-                    <div className="border-t border-border px-2.5 py-2">
-                      <Markdown text={fill(o.content, data)} />
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
+      <ScriptBlock scripts={scripts} offer={data.offer} firstName={data.firstName} companyName={data.companyName} className="min-h-0 flex-1 overflow-y-auto" />
     </div>
   );
 }

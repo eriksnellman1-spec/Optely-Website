@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   Ban,
   Building2,
   ChevronDown,
@@ -48,7 +49,8 @@ import { OfferBadge } from "@/components/offer/offer-badge";
 import type { Offer } from "@/lib/offer";
 import { ContactEditor, EditContactButton } from "./contact-editor";
 import { OutcomeDialog } from "./outcome-dialog";
-import { ScriptPanel, type ScriptEntry } from "./script-panel";
+import { ScriptBlock } from "./call-card";
+import type { ScriptEntry } from "./script-panel";
 
 export type QueueItem = {
   taskId: string;
@@ -146,6 +148,8 @@ export function RingpassView({
   const selected = visible.find((q) => q.taskId === selectedId) ?? visible[0] ?? null;
 
   const [dialog, setDialog] = useState<Outcome | null>(null);
+  // Mobil: listan först, kortet öppnas när ett bolag trycks.
+  const [showCard, setShowCard] = useState(false);
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [voicemail, setVoicemail] = useState<Record<string, boolean>>({});
   const [nextAction, setNextAction] = useState<Record<string, { text: string; at: string }>>({});
@@ -185,6 +189,7 @@ export function RingpassView({
 
       setRemoved((r) => new Set(r).add(item.taskId));
       setSelectedId(following?.taskId ?? null);
+      setShowCard(false);
 
       const own = nextAction[item.taskId];
       const input: OutcomeInput = {
@@ -364,23 +369,26 @@ export function RingpassView({
   return (
     <div className="space-y-4">
       {todoPanel}
-      <div className="grid gap-4 lg:grid-cols-[250px_minmax(0,1fr)] xl:grid-cols-[250px_minmax(0,1fr)_auto]">
+      <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
         {/* Kö */}
-        <section aria-label="Kö" className="order-2 lg:order-1">
+        <section aria-label="Kö" className={cn(showCard && "max-lg:hidden")}>
           <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium tracking-wide text-subtle uppercase">
             <span>Kö</span>
             <span className="font-mono normal-case">
               <Kbd>j</Kbd> <Kbd>k</Kbd>
             </span>
           </div>
-          <ol ref={listRef} className="max-h-[70vh] space-y-0.5 overflow-y-auto pr-1">
+          <ol ref={listRef} className="space-y-0.5 overflow-y-auto pr-1 lg:max-h-[75vh]">
             {visible.map((q) => {
               const active = q.taskId === selected.taskId;
               return (
                 <li key={q.taskId} data-task={q.taskId}>
                   <button
                     type="button"
-                    onClick={() => setSelectedId(q.taskId)}
+                    onClick={() => {
+                      setSelectedId(q.taskId);
+                      setShowCard(true);
+                    }}
                     aria-current={active ? "true" : undefined}
                     className={cn(
                       "flex w-full flex-col items-start gap-0.5 rounded-md border border-transparent px-2.5 py-2 text-left transition-colors hover:bg-surface-2",
@@ -426,7 +434,10 @@ export function RingpassView({
         </section>
 
         {/* Kontaktkort */}
-        <section aria-label="Kontaktkort" className="order-1 min-w-0 lg:order-2">
+        <section aria-label="Ringkort" className={cn("min-w-0", !showCard && "max-lg:hidden")}>
+          <Button variant="ghost" size="sm" className="mb-2 text-muted-foreground lg:hidden" onClick={() => setShowCard(false)}>
+            <ArrowLeft /> Till listan
+          </Button>
           <div className="rounded-lg border border-border bg-surface">
             <div className="space-y-4 p-4 sm:p-5">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -553,6 +564,15 @@ export function RingpassView({
                 )}
               </div>
               )}
+
+              {/* Manus för erbjudandet */}
+              <ScriptBlock
+                scripts={scripts}
+                offer={selected.offer}
+                firstName={selected.firstName}
+                companyName={selected.companyName}
+                className="max-h-[45vh] overflow-y-auto"
+              />
 
               {/* Anteckning + röstmeddelande */}
               <div className="space-y-2">
@@ -726,14 +746,6 @@ export function RingpassView({
           </div>
         </section>
 
-        {/* Manus */}
-        <ScriptPanel
-          entries={scripts}
-          firstName={selected.firstName}
-          companyName={selected.companyName}
-          offer={selected.offer}
-          className="order-3 lg:col-span-2 xl:col-span-1"
-        />
       </div>
 
       <OutcomeDialog
