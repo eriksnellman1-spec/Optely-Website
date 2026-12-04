@@ -60,7 +60,9 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
 
   let queueQuery = supabase
     .from("ringpass_queue")
-    .select("task_id, task_type, title, reply_id, attempt, coldmail_step, company_name, first_name, last_name, offer")
+    .select(
+      "task_id, task_type, title, description, reply_id, attempt, coldmail_step, company_name, first_name, last_name, role, phone, city, industry, employees, website, company_notes, previous_calls, offer",
+    )
     .order("priority")
     .order("due_at")
     .limit(300);
@@ -75,13 +77,19 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
     .lt("occurred_at", tomorrow);
   if (offer !== "all") todayQuery = todayQuery.eq("offer", offer);
 
-  const [queueRes, followupRes, slotsRes, todayRes, stats, followups] = await Promise.all([
+  const [queueRes, followupRes, slotsRes, todayRes, stats, followups, scriptsRes] = await Promise.all([
     queueQuery,
     followupQuery,
     supabase.from("settings").select("value").eq("key", "call_slots").maybeSingle(),
     todayQuery,
     loadWeeklyStats(supabase, offer, 1),
     loadFollowups(supabase, tomorrow, offer),
+    supabase
+      .from("context_entries")
+      .select("id, kind, title, content, offer")
+      .in("kind", ["script", "objection"])
+      .eq("is_active", true)
+      .order("sort_order"),
   ]);
   if (queueRes.error) throw new Error("Kunde inte läsa dagens samtal.");
 
@@ -133,6 +141,13 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
       if (!q.task_id) return [];
       const isReply = Boolean(q.reply_id) || (q.title ?? "").startsWith("Svar:");
       const contact = [q.first_name, q.last_name].filter(Boolean).join(" ") || null;
+      const label = isReply
+        ? "Svar: boka behovssamtal"
+        : q.coldmail_step
+          ? `Samtal efter mejl ${q.coldmail_step}${q.coldmail_step === 2 ? " + sms" : ""}`
+          : q.attempt
+            ? `Kallt samtal, försök ${q.attempt}`
+            : null;
       return [
         {
           key: `task-${q.task_id}`,
@@ -150,6 +165,23 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
               ? `försök ${q.attempt}`
               : contact,
           href: `/ringpass/pass?task=${q.task_id}`,
+          card: {
+            taskId: q.task_id,
+            companyName: q.company_name ?? "",
+            offer: q.offer,
+            label,
+            contactName: contact,
+            firstName: q.first_name,
+            role: q.role,
+            phone: q.phone,
+            city: q.city,
+            industry: q.industry,
+            employees: q.employees,
+            website: q.website,
+            notes: q.company_notes,
+            description: q.description,
+            previousCalls: q.previous_calls ?? 0,
+          },
         },
       ];
     }),
@@ -194,7 +226,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
       </div>
 
       <div className="grid min-h-0 flex-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
-        <SlotPlan groups={plan.groups} unplaced={plan.unplaced} hasSlots={hasSlots} className="max-lg:max-h-[70dvh]" />
+        <SlotPlan groups={plan.groups} unplaced={plan.unplaced} hasSlots={hasSlots} scripts={scriptsRes.data ?? []} className="max-lg:max-h-[70dvh]" />
 
         <div className="grid min-h-0 gap-4 lg:grid-rows-2">
           <Column title="Möten i dag" icon={CalendarClock} count={meetings.length}>

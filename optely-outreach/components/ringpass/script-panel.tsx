@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export type ScriptEntry = { id: string; kind: string; title: string; content: string; offer: "optely" | "sba" | null };
 
 /** Enkel markdown: rubriker (#), fetstil (**), listor och stycken. */
-function Markdown({ text }: { text: string }) {
+export function Markdown({ text }: { text: string }) {
   return (
     <div className="space-y-1.5 text-sm leading-relaxed text-muted-foreground">
       {text.split("\n").map((line, i) => {

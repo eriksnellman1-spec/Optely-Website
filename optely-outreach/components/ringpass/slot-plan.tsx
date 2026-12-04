@@ -5,6 +5,9 @@ import { CALL_KIND_LABEL, type CallKind, type PlannedCall, type SlotGroup, WEEKD
 import { formatDate } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
+import { CallCardButton } from "./call-card";
+import type { ScriptEntry } from "./script-panel";
+
 const KIND_CLS: Record<CallKind, string> = {
   svar: "bg-status-green/15 text-status-green",
   sekvens: "bg-status-blue/15 text-status-blue",
@@ -21,7 +24,7 @@ export function KindBadge({ kind }: { kind: CallKind }) {
   );
 }
 
-function Row({ call }: { call: PlannedCall }) {
+function Row({ call, scripts }: { call: PlannedCall; scripts: ScriptEntry[] }) {
   const body = (
     <>
       <KindBadge kind={call.kind} />
@@ -33,7 +36,11 @@ function Row({ call }: { call: PlannedCall }) {
   );
   return (
     <li>
-      {call.href ? (
+      {call.card ? (
+        <CallCardButton data={call.card} scripts={scripts}>
+          {body}
+        </CallCardButton>
+      ) : call.href ? (
         <Link href={call.href} className="flex items-center gap-2 px-4 py-1.5 text-sm hover:bg-surface-2">
           {body}
         </Link>
@@ -52,11 +59,13 @@ export function SlotPlan({
   groups,
   unplaced,
   hasSlots,
+  scripts,
   className,
 }: {
   groups: SlotGroup[];
   unplaced: PlannedCall[];
   hasSlots: boolean;
+  scripts: ScriptEntry[];
   className?: string;
 }) {
   const total = groups.reduce((n, g) => n + g.calls.length, 0) + unplaced.length;
@@ -85,7 +94,7 @@ export function SlotPlan({
           </p>
           <ul className="pb-2">
             {unplaced.map((c) => (
-              <Row key={c.key} call={c} />
+              <Row key={c.key} call={c} scripts={scripts} />
             ))}
           </ul>
         </div>
@@ -107,7 +116,7 @@ export function SlotPlan({
                 </div>
                 <ul className="pb-2">
                   {g.calls.map((c) => (
-                    <Row key={c.key} call={c} />
+                    <Row key={c.key} call={c} scripts={scripts} />
                   ))}
                 </ul>
               </div>
@@ -119,7 +128,7 @@ export function SlotPlan({
               </div>
               <ul className="pb-2">
                 {unplaced.map((c) => (
-                  <Row key={c.key} call={c} />
+                  <Row key={c.key} call={c} scripts={scripts} />
                 ))}
               </ul>
             </div>

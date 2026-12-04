@@ -1,3 +1,4 @@
+import type { CallCardData } from "@/components/ringpass/call-card";
 /**
  * Ringtider (beslut 2026-12-02). Sparas i settings.call_slots:
  *   { minutes_per_call, weekly: [{ day, start, end }], extra: [{ date, start, end }], skip: [{ date, start }] }
@@ -101,7 +102,15 @@ export const CALL_KIND_LABEL: Record<CallKind, string> = {
 };
 const KIND_ORDER: Record<CallKind, number> = { svar: 0, sekvens: 1, partnersekvens: 1, uppfoljning: 1, kall: 2 };
 
-export type PlannedCall = { key: string; name: string; kind: CallKind; detail: string | null; href: string | null };
+export type PlannedCall = {
+  key: string;
+  name: string;
+  kind: CallKind;
+  detail: string | null;
+  href: string | null;
+  /** Ringkortet (bolagsinfo + manus) för samtal i ringkön. */
+  card?: CallCardData;
+};
 export type SlotGroup = DaySlot & { capacity: number; calls: PlannedCall[]; isToday: boolean; isNow: boolean };
 
 const addDays = (date: string, n: number) => {
