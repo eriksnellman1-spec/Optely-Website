@@ -4,7 +4,6 @@ import { revalidatePath } from "next/cache";
 
 import type { ActionResult } from "@/lib/actions/types";
 import { dispatchEmails } from "@/lib/outbound/dispatch";
-import { stopColdmailForCompany } from "@/lib/outbound/stop-coldmail";
 import { OUTCOMES, type Outcome } from "@/lib/sequence";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
@@ -148,11 +147,16 @@ export async function logCallOutcome(
       .not("stage", "in", "(kund,forlorad)");
   }
 
-  // Svar i telefon stoppar den kalla e-postsekvensen (beslut 2026-12-04).
+  // Svar i telefon: bolag som finns i den kalla e-posten får påminnelsen "Pausa i Smartlead" (beslut 2026-12-04).
   let message = MESSAGES[input.outcome];
   if (input.companyId && STOPS_COLDMAIL.includes(input.outcome)) {
-    const stopped = await stopColdmailForCompany(supabase, input.companyId, input.outcome);
-    if (stopped === false) message += " Kunde inte pausa kall e-post – pausa leaden i Smartlead själv.";
+    const { count } = await supabase
+      .from("tasks")
+      .select("id", { count: "exact", head: true })
+      .eq("company_id", input.companyId)
+      .eq("status", "open")
+      .like("title", "Pausa i Smartlead:%");
+    if (count) message += " Pausa leaden i Smartlead – påminnelsen står överst.";
   }
 
   revalidatePath("/", "layout");

@@ -111,6 +111,7 @@ export type Database = {
           business_id: string | null
           call_attempt: number
           city: string | null
+          coldmail_exported_at: string | null
           created_at: string
           do_not_contact: boolean
           domain: string | null
@@ -141,6 +142,7 @@ export type Database = {
           business_id?: string | null
           call_attempt?: number
           city?: string | null
+          coldmail_exported_at?: string | null
           created_at?: string
           do_not_contact?: boolean
           domain?: string | null
@@ -171,6 +173,7 @@ export type Database = {
           business_id?: string | null
           call_attempt?: number
           city?: string | null
+          coldmail_exported_at?: string | null
           created_at?: string
           do_not_contact?: boolean
           domain?: string | null

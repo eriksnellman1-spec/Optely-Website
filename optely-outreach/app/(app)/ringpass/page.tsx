@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CalendarClock, MessageSquareReply, Phone } from "lucide-react";
 
 import { OfferBadge } from "@/components/offer/offer-badge";
+import { PauseReminders } from "@/components/ringpass/pause-reminders";
 import { SlotPlan } from "@/components/ringpass/slot-plan";
 import { Button } from "@/components/ui/button";
 import { type PlannedCall, distributeCalls, parseCallSlots } from "@/lib/call-slots";
@@ -10,6 +11,7 @@ import { TIME_ZONE, formatTime, startOfTomorrowHelsinki } from "@/lib/format";
 import { offersFor } from "@/lib/offer";
 import { getOfferFilter } from "@/lib/offer-server";
 import { loadFollowups } from "@/lib/queries/followups";
+import { loadPauseReminders } from "@/lib/queries/pause-reminders";
 import { loadWeeklyStats } from "@/lib/queries/stats";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -77,7 +79,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
     .lt("occurred_at", tomorrow);
   if (offer !== "all") todayQuery = todayQuery.eq("offer", offer);
 
-  const [queueRes, followupRes, slotsRes, todayRes, stats, followups, scriptsRes] = await Promise.all([
+  const [queueRes, followupRes, slotsRes, todayRes, stats, followups, scriptsRes, pauses] = await Promise.all([
     queueQuery,
     followupQuery,
     supabase.from("settings").select("value").eq("key", "call_slots").maybeSingle(),
@@ -90,6 +92,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
       .in("kind", ["script", "objection"])
       .eq("is_active", true)
       .order("sort_order"),
+    loadPauseReminders(supabase, offer),
   ]);
   if (queueRes.error) throw new Error("Kunde inte läsa dagens samtal.");
 
@@ -215,6 +218,8 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
           </Link>
         </Button>
       </div>
+
+      <PauseReminders items={pauses} />
 
       <div className="grid grid-cols-3 gap-2 lg:grid-cols-6">
         <Num label="Ringda" value={called} sub="i dag" />

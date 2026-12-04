@@ -7,6 +7,8 @@ import { RingpassView, type QueueItem, type TimelineEvent } from "@/components/r
 import { PageHeader } from "@/components/ui/page-header";
 import { startOfTomorrowHelsinki } from "@/lib/format";
 import { getOfferFilter } from "@/lib/offer-server";
+import { PauseReminders } from "@/components/ringpass/pause-reminders";
+import { loadPauseReminders } from "@/lib/queries/pause-reminders";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Ringpass" };
@@ -35,7 +37,7 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
   if (offer !== "all") queueQuery = queueQuery.eq("offer", offer);
   let followupQuery = supabase.from("followup_calls").select("*").order("due_date");
   if (offer !== "all") followupQuery = followupQuery.eq("offer", offer);
-  const [queueRes, followupRes] = await Promise.all([queueQuery, followupQuery]);
+  const [queueRes, followupRes, pauses] = await Promise.all([queueQuery, followupQuery, loadPauseReminders(supabase, offer)]);
   const followups: FollowupCall[] = (followupRes.data ?? []).flatMap((f) =>
     f.ref_id && (f.kind === "partner" || f.kind === "deal")
       ? [
@@ -210,6 +212,7 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
       <Link href="/ringpass" className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground">
         <ArrowLeft className="size-3.5" /> Tillbaka till Idag
       </Link>
+      <PauseReminders items={pauses} />
       <div id="uppfoljning" className="scroll-mt-20">
         <FollowupCalls items={followups} />
       </div>
