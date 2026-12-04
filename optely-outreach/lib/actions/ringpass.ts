@@ -4,11 +4,15 @@ import { revalidatePath } from "next/cache";
 
 import type { ActionResult } from "@/lib/actions/types";
 import { dispatchEmails } from "@/lib/outbound/dispatch";
+import { stopColdmailForCompany } from "@/lib/outbound/stop-coldmail";
 import { OUTCOMES, type Outcome } from "@/lib/sequence";
 import { createClient } from "@/lib/supabase/server";
 import type { Json } from "@/lib/supabase/types";
 
 export type { Outcome };
+
+/** Utfall där personen svarade och den kalla e-postsekvensen ska pausas. */
+const STOPS_COLDMAIL: Outcome[] = ["booked", "no_need", "not_now", "do_not_call", "send_info"];
 
 export type OutcomeInput = {
   taskId: string;
@@ -144,8 +148,15 @@ export async function logCallOutcome(
       .not("stage", "in", "(kund,forlorad)");
   }
 
+  // Svar i telefon stoppar den kalla e-postsekvensen (beslut 2026-12-04).
+  let message = MESSAGES[input.outcome];
+  if (input.companyId && STOPS_COLDMAIL.includes(input.outcome)) {
+    const stopped = await stopColdmailForCompany(supabase, input.companyId, input.outcome);
+    if (stopped === false) message += " Kunde inte pausa kall e-post – pausa leaden i Smartlead själv.";
+  }
+
   revalidatePath("/", "layout");
-  return { ok: true, data: { message: MESSAGES[input.outcome], emailsQueued, emailsFailed } };
+  return { ok: true, data: { message, emailsQueued, emailsFailed } };
 }
 
 // ---------------------------------------------------------------------------
