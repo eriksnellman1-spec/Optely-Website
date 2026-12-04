@@ -4,8 +4,10 @@ import { Mail } from "lucide-react";
 
 import { OfferBadge } from "@/components/offer/offer-badge";
 import { ColdmailExport } from "@/components/outreach/coldmail-export";
+import { DormantList } from "@/components/outreach/dormant-list";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { monthName } from "@/lib/coldmail-csv";
 import { formatRelative } from "@/lib/format";
 import { getOfferFilter } from "@/lib/offer-server";
 import type { SearchParams } from "@/lib/page-types";
@@ -40,6 +42,20 @@ export default async function OutreachPage({ searchParams }: { searchParams: Sea
   if (error) throw new Error("Kunde inte läsa mejlen.");
   const emails = data ?? [];
 
+  const nowDate = new Date();
+  const soon = new Date(nowDate.getTime() + 30 * 86_400_000).toISOString();
+  let dq = supabase
+    .from("dormant_due")
+    .select("company_id, name, offer, email, first_name, first_contact_at, due_at")
+    .lte("due_at", soon)
+    .order("due_at");
+  if (offer !== "all") dq = dq.eq("offer", offer);
+  const { data: dormantData, error: dormantError } = await dq;
+  if (dormantError) throw new Error("Kunde inte läsa vilande-listan.");
+  const now = nowDate.toISOString();
+  const dormant = (dormantData ?? []).filter((r) => r.due_at && r.due_at <= now).map((r) => ({ ...r, month: monthName(r.first_contact_at) }));
+  const dormantUpcoming = (dormantData ?? []).length - dormant.length;
+
   const group = GROUPS.find((g) => g.key === params.status) ?? GROUPS[0];
   const counts = Object.fromEntries(
     GROUPS.map((g) => [g.key, emails.filter((e) => (g.statuses as readonly string[]).includes(e.status ?? "")).length]),
@@ -54,6 +70,8 @@ export default async function OutreachPage({ searchParams }: { searchParams: Sea
       />
 
       <ColdmailExport offer={offer} />
+
+      <DormantList due={dormant} upcoming={dormantUpcoming} />
 
       <nav aria-label="Status" className="flex flex-wrap gap-1.5">
         {GROUPS.map((g) => (

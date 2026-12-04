@@ -1,15 +1,14 @@
 import { NextResponse, type NextRequest } from "next/server";
 
+import { asRows, csvResponse, greetingFields, todayHelsinki } from "@/lib/coldmail-csv";
 import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-const COLUMNS = ["email", "first_name", "last_name", "company_name", "business_id", "offer", "city", "website", "phone"] as const;
-
-const cell = (v: unknown) => {
-  const s = typeof v === "string" ? v : v == null ? "" : String(v);
-  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-};
+const COLUMNS = [
+  "email", "first_name", "last_name", "company_name", "business_id", "offer", "city", "website", "phone",
+  "halsning", "amne_namn",
+] as const;
 
 /**
  * POST /api/export/coldmail  (formulär: offer, limit)
@@ -32,19 +31,6 @@ export async function POST(request: NextRequest) {
   const { data, error } = await supabase.rpc("coldmail_export", { p_offer: offer, p_limit: limit });
   if (error) return NextResponse.json({ ok: false, error: "Kunde inte exportera." }, { status: 500 });
 
-  const rows = Array.isArray(data) ? data : [];
-  const lines = [
-    COLUMNS.join(","),
-    ...rows.map((r) =>
-      COLUMNS.map((c) => cell(r && typeof r === "object" && !Array.isArray(r) ? r[c] : "")).join(","),
-    ),
-  ];
-  const date = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Helsinki" }).format(new Date());
-  return new NextResponse("﻿" + lines.join("\r\n") + "\r\n", {
-    headers: {
-      "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="kall-epost-${offer ?? "alla"}-${date}.csv"`,
-      "Cache-Control": "no-store",
-    },
-  });
+  const rows = asRows(data).map((r) => ({ ...r, ...greetingFields(r) }));
+  return csvResponse(COLUMNS, rows, `kall-epost-${offer ?? "alla"}-${todayHelsinki()}.csv`);
 }
