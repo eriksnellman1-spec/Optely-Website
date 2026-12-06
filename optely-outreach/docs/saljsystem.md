@@ -64,7 +64,6 @@ Växel högst upp: **Alla / Optely / SBA** – styr all data på alla sidor (spa
    (3/mån), fakturera ja/nej.
 6. **Manus och sekvenser** (`/scripts`) – flikarna Optely och SBA: samtalsmanus, invändningar, e-postsekvenser.
 7. **Partner** (`/partners`) – endast Optely.
-8. **Lördagsanalys** (`/strategy`) – veckans siffror per erbjudande och kanal + vad som ska ändras.
 
 Under "Mer": Outreach (`/outreach`, mejl per status), Företagshjärnan (`/brain`), Inställningar (`/settings`).
 
@@ -188,6 +187,7 @@ Det här finns i appen sedan fas A–C och ändras inte förrän en egen omgång
 | 2026-12-04 | Ringkort | Eriks val (kort: Båda): på Idag öppnar ett tryck på ett bolag i ringtiderna ett litet ringkort med namn, kontakt, Ring-knapp, kort bolagsinfo och manuset för erbjudandet (Optely/SBA). Ringpasset: listan med alla bolag först, ett tryck öppnar samma kort med manus inne i kortet och utfallsknapparna. På mobilen visas listan först och kortet har Till listan; efter loggat utfall går den tillbaka till listan. Manuspanelen som egen kolumn togs bort. |
 | 2026-12-04 | Svar i telefon stoppar kall e-post | Eriks val: utfallen Möte bokat, Svar – nej, Nej inte nu, Ring ej och Skicka info på ett bolag som finns i den kalla e-posten ger påminnelsen "Pausa i Smartlead" (bolag + e-post) överst på Idag och i ringpasset tills Erik trycker Pausad. Automatisk paus via API gick inte: Smartlead Base saknar API (Eriks val: pausa för hand i stället för Pro 94 $/mån). companies.coldmail_exported_at sätts vid export. SQL 0022. |
 | 2026-12-04 | Vilande-mejl efter kall e-post | Eriks val: bolag som inte svarat (fortfarande I sekvens) hamnar 3 månader efter sista kalla mejlet (steg 3) i listan "Vilande, dags att höra av sig" på Outreach. Erik laddar ner dem som CSV per erbjudande när det passar och laddar upp i en egen Smartlead-kampanj. CSV:n har halsning, amne_namn och manad (månaden för första kontakten). Nedladdade markeras (dormant_exported_at) och får inga nya samtal. Sms dag 9 per erbjudande (sms-sekvens-dag-9-optely, SQL 0023; sms-sekvens-dag-9-sba, SQL 0025, godkänd 2026-12-06). Kall e-post-CSV:n har nu också halsning och amne_namn. SQL 0024. |
+| 2026-12-06 | Fliken Lördagsanalys borttagen | Eriks beslut: sidan /strategy och menyvalet tas bort. Veckosiffrorna finns kvar på Översikt. Tabellen weekly_reviews ligger kvar i databasen (ingen data raderad). |
 
 ## Implementationsnoter
 

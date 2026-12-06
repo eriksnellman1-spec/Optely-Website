@@ -60,7 +60,6 @@ app/
   (app)/customers/
   (app)/scripts/          Manus och sekvenser
   (app)/partners/
-  (app)/strategy/         Lördagsanalys
   (app)/outreach/         mejl per status
   (app)/brain/            Företagshjärnan (context_entries)
   (app)/settings/

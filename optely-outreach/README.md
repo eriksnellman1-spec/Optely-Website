@@ -104,7 +104,6 @@ högst upp styr all data (sparas i `?offer=` och cookien `or_offer`).
 | Kunder | `/customers` | Optely: projekt, faktura, driftsavtal. SBA: bokningar mot garantin (3/mån) |
 | Manus och sekvenser | `/scripts` | Samtalsmanus, invändningar, e-postsekvens per erbjudande |
 | Partner | `/partners` | Bara Optely; uppföljningssekvens med nästa steg per partner (`partner_next_step`), svar att hantera, Logga samtal, Hoppa över, Gmail-tråd |
-| Lördagsanalys | `/strategy` | 4 veckor per erbjudande och kanal + "Vad ska ändras" (`weekly_reviews`) |
 | Inställningar | `/settings` | Ringtider, nya bolag per ringdag, senaste `webhook_events` |
 | Outreach (Mer) | `/outreach` | Mejl per status |
 
