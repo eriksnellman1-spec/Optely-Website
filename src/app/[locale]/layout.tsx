@@ -7,6 +7,7 @@ import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/shared/Footer";
 import CursorGlow from "@/components/shared/CursorGlow";
 import ChatWidget from "@/components/ChatWidget";
+import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, OG_IMAGE, localeNames, buildCanonical, buildAlternates } from "@/lib/seo";
 import "../globals.css";
 
@@ -127,6 +128,7 @@ export default async function LocaleLayout({
           {/* Shown once the API keys are set up in Vercel (docs/chatbot-setup.md) */}
           {process.env.NEXT_PUBLIC_CHATBOT_ENABLED === "true" && <ChatWidget />}
         </NextIntlClientProvider>
+        <Analytics />
       </body>
     </html>
   );
