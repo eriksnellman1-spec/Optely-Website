@@ -1398,6 +1398,10 @@ export type Database = {
         Args: { p_after?: string }
         Returns: string
       }
+      overview_metrics: {
+        Args: { p_offer?: string; p_weeks?: number }
+        Returns: Json
+      }
       dormant_export: {
         Args: { p_offer?: string }
         Returns: Json
