@@ -88,7 +88,7 @@ Känsla: Linear / Attio / Superhuman. Snabbt, tyst, tangentbordsstyrt. Varje vy 
 - **Tangentbord**: ⌘K öppnar kommandopaletten överallt. Varje vy listar sina genvägar (visa med `?`). Ringpass och Gatekeeper ska gå att köra helt utan mus.
 - **Tomma tillstånd** förklarar vad som saknas och erbjuder nästa handling – aldrig en tom tabell.
 - **Laddning**: skeletons, aldrig spinners mitt i layouten.
-- **Rörelse**: max 150–200 ms, bara för att visa orsak/verkan (en rad flyttas, en panel fälls ut).
+- **Rörelse**: max 150–200 ms för orsak/verkan (en rad flyttas, en panel fälls ut). Undantag (Erik 8.12.2026): statistik och nyckeltal animeras tydligt (siffror räknar upp, staplar och linjer växer fram), med `motion` och respekt för "reducera rörelse".
 
 ## Språk & format
 
