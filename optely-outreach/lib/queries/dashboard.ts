@@ -1,6 +1,6 @@
 import "server-only";
 
-import { TIME_ZONE, addDaysIso } from "@/lib/format";
+import { TIME_ZONE } from "@/lib/format";
 import type { OfferFilter } from "@/lib/offer";
 import type { createClient } from "@/lib/supabase/server";
 
@@ -100,34 +100,4 @@ export async function loadActionCounts(supabase: Client, tomorrowIso: string, of
     overdue: [...deals, ...partners].sort((a, b) => a.due.localeCompare(b.due)),
     meetings: (meetingsRes.data ?? []).filter((m) => offer === "all" || m.company?.offer === offer).length,
   };
-}
-
-export type PartnerWeek = { week: string; contacted: number; replies: number; booked: number };
-
-/** Partnerkanalen vecka för vecka: mejlade partner, partner som svarat, möten bokade (blev aktiv partner). */
-export async function loadPartnerWeeks(supabase: Client, weeks: string[]): Promise<PartnerWeek[]> {
-  const from = weeks[weeks.length - 1];
-  const fromIso = new Date(addDaysIso(from, -1) + "T00:00:00Z").toISOString();
-  const [mailsRes, bookedRes] = await Promise.all([
-    supabase.from("partner_emails").select("partner_id, direction, occurred_at").gte("occurred_at", fromIso).limit(10000),
-    supabase.from("partners").select("became_partner_at").gte("became_partner_at", fromIso),
-  ]);
-  const mails = mailsRes.data ?? [];
-  const booked = bookedRes.data ?? [];
-
-  return weeks.map((w) => {
-    const end = addDaysIso(w, 7);
-    const inWeek = (iso: string) => {
-      const d = helsinkiDay(iso);
-      return d >= w && d < end;
-    };
-    const uniq = (dir: string) =>
-      new Set(mails.filter((m) => m.direction === dir && inWeek(m.occurred_at)).map((m) => m.partner_id)).size;
-    return {
-      week: w,
-      contacted: uniq("sent"),
-      replies: uniq("received"),
-      booked: booked.filter((b) => b.became_partner_at && inWeek(b.became_partner_at)).length,
-    };
-  });
 }

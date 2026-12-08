@@ -3,18 +3,16 @@ import { BarChart3 } from "lucide-react";
 
 import { ActionNow } from "@/components/overview/action-now";
 import { MetricsDashboard } from "@/components/overview/metrics/dashboard";
-import { PartnerEmails } from "@/components/overview/partner-emails";
 import { TodoPanel } from "@/components/ringpass/todo-panel";
 import { TodayFollowups } from "@/components/today/followups";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
-import { addDaysIso, formatDate, isoWeek, startOfTomorrowHelsinki, weekStartHelsinki } from "@/lib/format";
+import { formatDate, isoWeek, startOfTomorrowHelsinki, weekStartHelsinki } from "@/lib/format";
 import { OFFER_LABEL } from "@/lib/offer";
 import { getOfferFilter } from "@/lib/offer-server";
 import { loadActionCounts } from "@/lib/queries/dashboard";
 import { loadOverviewMetrics } from "@/lib/queries/overview-metrics";
 import { loadFollowups } from "@/lib/queries/followups";
-import { loadPartnerEmails } from "@/lib/queries/partner-emails";
 import { loadTodo } from "@/lib/queries/todo";
 import { createClient } from "@/lib/supabase/server";
 
@@ -25,13 +23,10 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
   const supabase = await createClient();
   const tomorrow = startOfTomorrowHelsinki();
   const thisWeek = weekStartHelsinki();
-  const lastWeek = addDaysIso(thisWeek, -7);
-  const withPartners = filter !== "sba";
-  const [actions, followups, todo, partnerEmails, metrics] = await Promise.all([
+  const [actions, followups, todo, metrics] = await Promise.all([
     loadActionCounts(supabase, tomorrow, filter),
     loadFollowups(supabase, tomorrow, filter),
     loadTodo(supabase, tomorrow, filter),
-    withPartners ? loadPartnerEmails(supabase, thisWeek, lastWeek) : Promise.resolve(null),
     loadOverviewMetrics(supabase, filter, 8),
   ]);
   const hasData = metrics.funnel.length > 0 || metrics.call_heat.length > 0 || metrics.email_steps.length > 0;
@@ -70,7 +65,6 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
         <MetricsDashboard m={metrics} />
       )}
 
-      {partnerEmails && <PartnerEmails data={partnerEmails} />}
     </div>
   );
 }
