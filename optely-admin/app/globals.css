@@ -1,0 +1,146 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Designtokens för Optely Outreach Runtime.
+ * Ren vit design: vit sida, ljusgrå sidomeny, tunna kanter, en accentfärg.
+ * Ändra färger här, aldrig direkt i komponenter.
+ */
+:root {
+  /* Bas */
+  --background: #ffffff;
+  --sidebar: #f9fafb;
+  --surface: #ffffff;
+  --surface-2: #f3f4f6;
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+
+  /* Text */
+  --foreground: #111827;
+  --muted-foreground: #4b5563;
+  --subtle: #6b7280;
+
+  /* Accent – Optely-grön, bara för primära handlingar och "möte bokat" */
+  --brand: #15803d;
+  --brand-foreground: #ffffff;
+
+  /* Status (mörka nog för vit bakgrund) */
+  --status-green: #15803d;
+  --status-blue: #1d4ed8;
+  --status-yellow: #a16207;
+  --status-red: #b91c1c;
+
+  /* shadcn-mappning */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-2);
+  --accent: #eef0f3;
+  --accent-foreground: var(--foreground);
+  --destructive: #dc2626;
+  --input: var(--border-strong);
+  --ring: #93c5fd;
+  --radius: 0.5rem;
+}
+
+/*
+ * Brytpunkter i px i stället för Tailwinds standard i rem. Media queries räknar rem
+ * från webbläsarens teckenstorleksinställning, så en förstorad standardtext i Chrome
+ * fick annars datorvyn att bete sig som mobil (sidomenyn försvann).
+ */
+@theme {
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-sidebar: var(--sidebar);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle: var(--subtle);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-status-green: var(--status-green);
+  --color-status-blue: var(--status-blue);
+  --color-status-yellow: var(--status-yellow);
+  --color-status-red: var(--status-red);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Tabulära siffror överallt där siffror ska linjera */
+  table,
+  .font-mono,
+  [data-numeric] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--brand) 18%, transparent);
+  }
+}
+
+/* Optely Admin – chart animations (bars grow, lines draw). Respect "reduce motion". */
+@keyframes chart-grow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+@keyframes chart-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.chart-grow { animation: chart-grow 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.chart-draw { stroke-dasharray: 1; animation: chart-draw 800ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .chart-grow, .chart-draw { animation: none; }
+}
