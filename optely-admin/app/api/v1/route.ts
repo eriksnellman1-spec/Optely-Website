@@ -70,9 +70,10 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   let action = "";
-  const db: Db = createServiceClient();
+  let db: Db | null = null;
   try {
     authorize(req);
+    db = createServiceClient();
     const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
     if (!body || typeof body !== "object") throw new ApiError("Body must be JSON");
     action = String(body.action ?? "");
@@ -80,7 +81,7 @@ export async function POST(req: NextRequest) {
     await logEvent(db, "api", action, result.summary);
     return NextResponse.json({ ok: true, ...result.data });
   } catch (e) {
-    if (e instanceof ApiError && e.status < 500 && e.status !== 401) await logEvent(db, "api", action || "?", e.message, false);
+    if (db && e instanceof ApiError && e.status < 500 && e.status !== 401) await logEvent(db, "api", action || "?", e.message, false);
     return fail(e);
   }
 }
