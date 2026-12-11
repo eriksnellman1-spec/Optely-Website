@@ -18,9 +18,9 @@
     "badge": "AI-konsultointi & Automaatio",
     "headline_1": "AI-konsultointi & AI-automaatio",
     "headline_2": "yrityksille, jotka haluavat kasvaa",
-    "sub": "Autamme yrityksiä toimimaan älykkäämmin, nopeammin ja edullisemmin tekoälyn avulla — kumppani, joka vie teidät ideasta valmiiseen ratkaisuun",
+    "sub": "Autan yrityksiä toimimaan älykkäämmin, nopeammin ja edullisemmin tekoälyn avulla — kumppani, joka vie teidät ideasta valmiiseen ratkaisuun",
     "cta_primary": "Varaa ilmainen esittelypuhelu",
-    "cta_secondary": "Katso palvelumme",
+    "cta_secondary": "Katso palveluni",
     "counter_processes": "Automatisoitua prosessia",
     "counter_founders": "Perustajaa",
     "counter_countries": "Maata",
@@ -32,23 +32,23 @@
   "strengths": {
     "title": "Miksi valita Optely?",
     "profitable_title": "Kannattavaa",
-    "profitable_desc": "Tuotamme mitattavia tuloksia ja selvää hyötyä. Jokainen ratkaisu on suunniteltu tuottamaan konkreettista arvoa liiketoiminnallesi.",
+    "profitable_desc": "Tuotan mitattavia tuloksia ja selvää hyötyä. Jokainen ratkaisu on suunniteltu tuottamaan konkreettista arvoa liiketoiminnallesi.",
     "tailored_title": "Räätälöityä",
-    "tailored_desc": "Ei valmiita pakettiratkaisuja — analysoimme yrityksesi ja rakennamme juuri sinulle sopivat AI-ratkaisut.",
+    "tailored_desc": "Ei valmiita pakettiratkaisuja — analysoin yrityksesi ja rakennan juuri sinulle sopivat AI-ratkaisut.",
     "reliable_title": "Luotettavaa",
-    "reliable_desc": "Olemme pitkäaikainen AI-kumppanisi. Käyttöönotosta jatkuvaan optimointiin — olemme siellä, kun tarvitset meitä."
+    "reliable_desc": "Olen pitkäaikainen AI-kumppanisi. Käyttöönotosta jatkuvaan optimointiin — olen tukenasi, kun tarvitset minua."
   },
   "services": {
-    "title": "Tarjoamme kattavia AI-palveluita",
-    "sub": "Strategiasta toteutukseen — katamme koko AI-matkan",
+    "title": "Tarjoan kattavia AI-palveluita",
+    "sub": "Strategiasta toteutukseen — katan koko AI-matkan",
     "automation_title": "Automatisointi",
     "automation_desc": "Anna tekoälyn hoitaa toistuvat tehtävät. Vähemmän käsityötä ja enemmän aikaa sille, mikä todella luo arvoa.",
     "conversational_title": "AI-asiakaspalvelu",
     "conversational_desc": "AI-avustajat, jotka vastaavat asiakkaillenne ympäri vuorokauden — nopeasti ja ilman ylitöitä.",
     "consulting_title": "Konsultointi",
-    "consulting_desc": "Analyysi, suositukset ja käyttöönotto. Kartoitamme AI-mahdollisuutesi ja laadimme selkeän toimintasuunnitelman.",
+    "consulting_desc": "Analyysi, suositukset ja käyttöönotto. Kartoitan AI-mahdollisuutesi ja laadin selkeän toimintasuunnitelman.",
     "custom_title": "Räätälöidyt AI-ratkaisut",
-    "custom_desc": "Kaikenlaiset AI-avustajat ja automaatiot — jos voitte kuvitella sen, voimme rakentaa sen.",
+    "custom_desc": "Kaikenlaiset AI-avustajat ja automaatiot — jos voitte kuvitella sen, voin rakentaa sen.",
     "read_more": "Lue lisää",
     "automation_points": [
       "Automatisoi toistuvat työtehtävät",
@@ -63,7 +63,7 @@
       "Siirtää ihmiselle tarvittaessa"
     ],
     "consulting_points": [
-      "Löydämme, missä tekoäly hyödyttää eniten",
+      "Löydän, missä tekoäly hyödyttää eniten",
       "Laskelma siitä, mitä säästätte",
       "Selkeä suunnitelma askel askeleelta",
       "Apu oikeiden työkalujen valintaan"
@@ -89,23 +89,23 @@
     "phase1_title": "Näkemys & Strategia",
     "phase1_desc": "Ymmärrä yrityksesi, kartoita AI-mahdollisuudet ja laadi selkeä suunnitelma tavoitteidesi mukaisesti.",
     "phase2_title": "Käyttöönotto",
-    "phase2_desc": "Rakennamme ja otamme käyttöön organisaatiollenne räätälöidyt AI-ratkaisut — nopeasti, turvallisesti ja valmiina kasvamaan kanssanne.",
+    "phase2_desc": "Rakennan ja otan käyttöön organisaatiollenne räätälöidyt AI-ratkaisut — nopeasti, turvallisesti ja valmiina kasvamaan kanssanne.",
     "phase3_title": "Kumppanuus",
-    "phase3_desc": "Seuraa, optimoi ja kehitä edelleen liiketoiminnan tahdissa. Olemme mukanasi koko matkan.",
+    "phase3_desc": "Seuraa, optimoi ja kehitä edelleen liiketoiminnan tahdissa. Olen mukanasi koko matkan.",
     "cta": "Kiinnostunut? Lue lisää"
   },
   "process": {
-    "title": "Prosessimme",
+    "title": "Prosessini",
     "sub": "Yksinkertainen ja selkeä — ensimmäisestä kontaktista lanseeraukseen",
     "step1_title": "Ota yhteyttä",
-    "step1_desc": "Varaa ilmainen esittelypuhelu. Kuuntelemme, ymmärrämme ja tunnistamme mahdollisuudet yrityksellesi.",
+    "step1_desc": "Varaa ilmainen esittelypuhelu. Kuuntelen, ymmärrän ja tunnistan mahdollisuudet yrityksellesi.",
     "step2_title": "Ratkaisuehdotus",
-    "step2_desc": "Esitämme räätälöidyn ehdotuksen selkeällä aikataululla, budjetilla ja odotetulla hyödyllä.",
+    "step2_desc": "Esitän räätälöidyn ehdotuksen selkeällä aikataululla, budjetilla ja odotetulla hyödyllä.",
     "step3_title": "Projektin aloitus",
-    "step3_desc": "Aloitamme heti. Nopea käyttöönotto jatkuvalla viestinnällä ja selkeillä välitavoitteilla."
+    "step3_desc": "Aloitan heti. Nopea käyttöönotto jatkuvalla viestinnällä ja selkeillä välitavoitteilla."
   },
   "testimonials": {
-    "title": "Mitä asiakkaamme sanovat",
+    "title": "Mitä asiakkaani sanovat",
     "sub": "Todellisia tuloksia todellisille yrityksille",
     "vlift_quote": "Optelyn AI-chatbotin avulla voimme nyt käsitellä asiakaskyselyitä ympäri vuorokauden — ilman henkilöstöä paikan päällä. Vastaukset ovat nopeita, tarkkoja ja asiakkaat ovat tyytyväisiä. Se on todella muuttanut työskentelytapamme.",
     "vlift_author": "V-Lift",
@@ -119,7 +119,7 @@
   },
   "why": {
     "title": "Miksi Optely?",
-    "sub": "Teemme AI:n kanssa menestymisen helpoksi",
+    "sub": "Teen AI:n kanssa menestymisen helpoksi",
     "point1": "Tehosta liiketoimintaa tekoälyllä",
     "point2": "Luo kestävää kasvua",
     "point3": "Maksimoi tuotto",
@@ -138,7 +138,7 @@
     "company": "Yritys",
     "message": "Asia",
     "submit": "Lähetä viesti",
-    "success": "Kiitos! Palaamme asiaan pian.",
+    "success": "Kiitos! Palaan asiaan pian.",
     "error": "Jotain meni pieleen. Yritä uudelleen."
   },
   "faq": {
@@ -147,20 +147,20 @@
     "q1": "Kuinka nopeasti näemme tuloksia?",
     "a1": "Useimmat asiakkaat näkevät mitattavia tuloksia 2–6 viikon kuluessa käyttöönotosta. Yksinkertaisemmat automaatiot voivat tuottaa vaikutusta jo ensimmäisestä päivästä.",
     "q2": "Onko datamme turvassa?",
-    "a2": "Ehdottomasti. Noudatamme GDPR:ää ja käsittelemme kaikki tiedot tiukalla luottamuksellisuudella. Emme koskaan käytä tietojasi AI-mallien kouluttamiseen ilman nimenomaista lupaa.",
+    "a2": "Ehdottomasti. Noudatan GDPR:ää ja käsittelen kaikki tiedot tiukalla luottamuksellisuudella. En koskaan käytä tietojasi AI-mallien kouluttamiseen ilman nimenomaista lupaa.",
     "q3": "Mitä se maksaa?",
-    "a3": "Hinta vaihtelee projektin laajuuden mukaan. Tarjoamme aina ilmaisen esittelypuhelun ja selkeän hintaehdotuksen ennen projektin aloittamista.",
+    "a3": "Hinta vaihtelee projektin laajuuden mukaan. Tarjoan aina ilmaisen esittelypuhelun ja selkeän hintaehdotuksen ennen projektin aloittamista.",
     "q4": "Miten otan teihin yhteyttä?",
-    "a4": "Voit varata puhelun suoraan varauskalenteristamme, lähettää sähköpostia osoitteeseen erik@optely.eu tai täyttää tämän sivun yhteydenottolomakkeen.",
+    "a4": "Voit varata puhelun suoraan varauskalenteristani, lähettää sähköpostia osoitteeseen erik@optely.eu tai täyttää tämän sivun yhteydenottolomakkeen.",
     "q5": "Miten yhteistyö teidän kanssanne toimii?",
-    "a5": "Aloitamme aina tarveanalyysillä, laadimme ehdotuksen ja aloitamme sitten käyttöönoton. Koko projektin ajan sinulla on meillä omistautunut yhteyshenkilö."
+    "a5": "Aloitan aina tarveanalyysillä, laadin ehdotuksen ja aloitan sitten käyttöönoton. Koko projektin ajan olen sinun yhteyshenkilösi."
   },
   "footer": {
     "tagline": "AI-kumppani tulevaisuuden yrityksille",
     "nav_heading": "Navigointi",
     "contact_heading": "Yhteystiedot",
     "services": "Palvelut",
-    "about": "Tietoa meistä",
+    "about": "Tietoa minusta",
     "vvs": "The HVAC Generator",
     "contact": "Yhteystiedot",
     "rights": "Kaikki oikeudet pidätetään.",
@@ -185,8 +185,8 @@
     "feature4_title": "Arvostelut & Suositukset",
     "feature4_desc": "Automaattiset arvostelukyselyt ja suositusohjelmat, jotka kasvattavat mainettasi ja asiakaskuntaasi.",
     "process_title": "Miten se toimii",
-    "process_step0": "Ajamme mainoksia",
-    "process_step0_desc": "Ajamme kohdennettuja Google- ja Meta-mainoksia laadukkaiden liidien tuottamiseksi yrityksellesi",
+    "process_step0": "Ajan mainoksia",
+    "process_step0_desc": "Ajan kohdennettuja Google- ja Meta-mainoksia laadukkaiden liidien tuottamiseksi yrityksellesi",
     "process_step1": "Liidi saapuu",
     "process_step1_desc": "Asiakas ottaa yhteyttä verkon, puhelimen tai sosiaalisen median kautta",
     "process_step2": "Tekoälykvalifiointi",
@@ -200,36 +200,36 @@
     "cta_btn": "Varaa Demo"
   },
   "services_page": {
-    "title": "AI-palvelumme",
+    "title": "AI-palveluni",
     "sub": "Kattavat AI-ratkaisut moderneille yrityksille"
   },
   "about_page": {
     "title": "Tietoa Optelystä",
-    "sub": "Olemme pohjanmaalainen AI-yritys suurilla tavoitteilla — teemme tekoälystä saavutettavaa kaikille yrityksille.",
-    "story_title": "Tarinamme",
-    "story": "Erik Snellman perusti Optelyn Pohjanmaalla selkeällä visiolla: auttaa pieniä ja kasvavia yrityksiä osallistumaan tekoälyvallankumoukseen. Uskomme, että maailmanluokan tekoälyn ei tulisi olla suurten yritysten ja suurten budjettien etuoikeus. Nykyään autamme yrityksiä koko Suomessa.",
-    "values_title": "Arvomme",
+    "sub": "Pyöritän Optelya, pohjanmaalaista AI-yritystä suurilla tavoitteilla — teen tekoälystä saavutettavaa kaikille yrityksille.",
+    "story_title": "Tarinani",
+    "story": "Perustin Optelyn Pohjanmaalla selkeällä visiolla: auttaa pieniä ja kasvavia yrityksiä osallistumaan tekoälyvallankumoukseen. Uskon, että maailmanluokan tekoälyn ei tulisi olla suurten yritysten ja suurten budjettien etuoikeus. Nykyään autan yrityksiä koko Suomessa.",
+    "values_title": "Arvoni",
     "value1_title": "Rehellisyys",
-    "value1_desc": "Olemme avoimia hinnoittelussa, aikatauluissa ja tuloksissa — ei piilomaksuja, ei yllätyksiä.",
+    "value1_desc": "Olen avoin hinnoittelussa, aikatauluissa ja tuloksissa — ei piilomaksuja, ei yllätyksiä.",
     "value2_title": "Laatu",
-    "value2_desc": "Jokainen toimittamamme ratkaisu on testattu, optimoitu ja suunniteltu kestämään pitkälle tulevaisuuteen.",
+    "value2_desc": "Jokainen toimittamani ratkaisu on testattu, optimoitu ja suunniteltu kestämään pitkälle tulevaisuuteen.",
     "value3_title": "Kumppanuus",
-    "value3_desc": "Emme ole toimittaja — olemme kumppanisi. Sinun menestyksesi on meidän menestyksemme.",
+    "value3_desc": "En ole toimittaja — olen kumppanisi. Sinun menestyksesi on minun menestykseni.",
     "team_heading": "Tiimi",
     "erik_role": "Perustaja"
   },
   "process_page": {
-    "heading": "Miten työskentelemme"
+    "heading": "Miten työskentelen"
   },
   "contact_page": {
     "title": "Ota yhteyttä",
-    "sub": "Vastaamme yleensä 24 tunnin kuluessa",
+    "sub": "Vastaan yleensä 24 tunnin kuluessa",
     "email_label": "Sähköposti",
     "phone_label": "Puhelin"
   },
   "cases": {
     "title": "Asiakastarinat",
-    "sub": "Näin olemme auttaneet asiakkaitamme – todellisia projekteja ja tuloksia.",
+    "sub": "Näin olen auttanut asiakkaitani – todellisia projekteja ja tuloksia.",
     "all": "Katso kaikki asiakastarinat"
   }
 }

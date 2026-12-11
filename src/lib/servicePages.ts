@@ -35,7 +35,7 @@ export const servicePages: ServicePage[] = [
           "Skräddarsydd AI-utbildning och AI-kurs för personal, chefer och hela företag: strategi, praktisk tillämpning och utbildning. Begär en offert från Optely.",
         h1: "AI-utbildning för företag",
         intro:
-          "Vi hjälper er organisation att förstå AI och använda det i det dagliga arbetet. Vår AI-utbildning – eller AI-kurs – bygger på en skräddarsydd plan och omfattar strategi, tillämpning och utbildning – för personal, chefer eller hela företaget.",
+          "Jag hjälper er organisation att förstå AI och använda det i det dagliga arbetet. Min AI-utbildning – eller AI-kurs – bygger på en skräddarsydd plan och omfattar strategi, tillämpning och utbildning – för personal, chefer eller hela företaget.",
         sections: [
           {
             title: "Vad utbildningen tar upp",
@@ -55,13 +55,13 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Upplägg",
-            text: "Ingen utbildning är den andra lik. Vi tar fram en skräddarsydd plan utifrån era mål och behov.",
+            text: "Ingen utbildning är den andra lik. Jag tar fram en skräddarsydd plan utifrån era mål och behov.",
           },
         ],
         faq: [
           {
             q: "Vad kostar en AI-utbildning?",
-            a: "Priset beror på upplägget. Kontakta oss så tar vi fram en offert.",
+            a: "Priset beror på upplägget. Kontakta mig så tar jag fram en offert.",
           },
           {
             q: "Kan utbildningen anpassas efter oss?",
@@ -80,7 +80,7 @@ export const servicePages: ServicePage[] = [
           "Räätälöity tekoälykoulutus henkilöstölle, esihenkilöille ja koko yritykselle: strategia, käytännön soveltaminen ja koulutus. Pyydä tarjous Optelylta.",
         h1: "Tekoälykoulutus yrityksille",
         intro:
-          "Autamme organisaatiotasi ymmärtämään tekoälyä ja hyödyntämään sitä päivittäisessä työssä. Tekoälykoulutus rakentuu räätälöidyn suunnitelman pohjalle ja kattaa strategian, soveltamisen ja koulutuksen – henkilöstölle, esihenkilöille tai koko yritykselle.",
+          "Autan organisaatiotasi ymmärtämään tekoälyä ja hyödyntämään sitä päivittäisessä työssä. Tekoälykoulutus rakentuu räätälöidyn suunnitelman pohjalle ja kattaa strategian, soveltamisen ja koulutuksen – henkilöstölle, esihenkilöille tai koko yritykselle.",
         sections: [
           {
             title: "Mitä koulutus sisältää",
@@ -100,13 +100,13 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "Toteutus",
-            text: "Jokainen koulutus on erilainen. Laadimme räätälöidyn suunnitelman tavoitteidenne ja tarpeidenne mukaan.",
+            text: "Jokainen koulutus on erilainen. Laadin räätälöidyn suunnitelman tavoitteidenne ja tarpeidenne mukaan.",
           },
         ],
         faq: [
           {
             q: "Paljonko tekoälykoulutus maksaa?",
-            a: "Hinta riippuu koulutuksen sisällöstä ja laajuudesta. Ota yhteyttä, niin laadimme tarjouksen.",
+            a: "Hinta riippuu koulutuksen sisällöstä ja laajuudesta. Ota yhteyttä, niin laadin tarjouksen.",
           },
           {
             q: "Voiko koulutuksen räätälöidä meille?",
@@ -125,7 +125,7 @@ export const servicePages: ServicePage[] = [
           "Tailored AI training for staff, managers and whole companies: strategy, practical application and training. Request a quote from Optely.",
         h1: "AI training for businesses",
         intro:
-          "We help your organisation understand AI and use it in everyday work. The training is built on a tailored plan and covers strategy, application and training – for staff, managers or the whole company.",
+          "I help your organisation understand AI and use it in everyday work. The training is built on a tailored plan and covers strategy, application and training – for staff, managers or the whole company.",
         sections: [
           {
             title: "What the training covers",
@@ -145,13 +145,13 @@ export const servicePages: ServicePage[] = [
           },
           {
             title: "How it works",
-            text: "No two trainings are the same. We put together a tailored plan based on your goals and needs.",
+            text: "No two trainings are the same. I put together a tailored plan based on your goals and needs.",
           },
         ],
         faq: [
           {
             q: "What does AI training cost?",
-            a: "The price depends on the content and scope. Get in touch and we'll prepare a quote.",
+            a: "The price depends on the content and scope. Get in touch and I'll prepare a quote.",
           },
           {
             q: "Can the training be tailored to us?",
@@ -177,23 +177,23 @@ export const servicePages: ServicePage[] = [
           "Optely är AI-konsulten som kartlägger var AI gör mest nytta i ditt företag, tar fram en tydlig plan och hjälper er hela vägen till en färdig lösning.",
         h1: "AI-konsult för företag",
         intro:
-          "Som AI-konsult hjälper vi ert företag med analys, rekommendation och implementering. Vi kartlägger era AI-möjligheter, tar fram en tydlig handlingsplan och hjälper er sedan hela vägen till en färdig lösning.",
+          "Som AI-konsult hjälper jag ert företag med analys, rekommendation och implementering. Jag kartlägger era AI-möjligheter, tar fram en tydlig handlingsplan och hjälper er sedan hela vägen till en färdig lösning.",
         sections: [
           {
-            title: "Vad vi hjälper till med",
+            title: "Vad jag hjälper till med",
             items: [
-              "Vi hittar var AI gör mest nytta",
+              "Jag hittar var AI gör mest nytta",
               "Beräkning av vad ni sparar",
               "Tydlig plan steg för steg",
               "Hjälp att välja rätt verktyg",
             ],
           },
           {
-            title: "Så arbetar vi",
+            title: "Så arbetar jag",
             items: [
-              "Insikt & strategi – vi förstår er verksamhet, kartlägger AI-möjligheterna och tar fram en plan anpassad efter era mål",
-              "Implementering – vi bygger och inför AI-lösningar anpassade efter er organisation",
-              "Partnerskap – vi följer upp, optimerar och vidareutvecklar i takt med verksamheten",
+              "Insikt & strategi – jag förstår er verksamhet, kartlägger AI-möjligheterna och tar fram en plan anpassad efter era mål",
+              "Implementering – jag bygger och inför AI-lösningar anpassade efter er organisation",
+              "Partnerskap – jag följer upp, optimerar och vidareutvecklar i takt med verksamheten",
             ],
           },
         ],
@@ -206,23 +206,23 @@ export const servicePages: ServicePage[] = [
           "Optely on tekoälykonsultti, joka kartoittaa, missä tekoäly hyödyttää yritystäsi eniten, laatii selkeän suunnitelman ja vie ratkaisun valmiiksi asti.",
         h1: "Tekoälykonsultointi yrityksille",
         intro:
-          "Tekoälykonsulttina autamme yritystäsi analyysissa, suosituksissa ja käyttöönotossa. Kartoitamme tekoälyn mahdollisuudet, laadimme selkeän toimintasuunnitelman ja viemme ratkaisun valmiiksi asti.",
+          "Tekoälykonsulttina autan yritystäsi analyysissa, suosituksissa ja käyttöönotossa. Kartoitan tekoälyn mahdollisuudet, laadin selkeän toimintasuunnitelman ja vien ratkaisun valmiiksi asti.",
         sections: [
           {
-            title: "Missä autamme",
+            title: "Missä autan",
             items: [
-              "Löydämme, missä tekoäly hyödyttää eniten",
+              "Löydän, missä tekoäly hyödyttää eniten",
               "Laskelma siitä, mitä säästätte",
               "Selkeä suunnitelma askel askeleelta",
               "Apu oikeiden työkalujen valintaan",
             ],
           },
           {
-            title: "Näin työskentelemme",
+            title: "Näin työskentelen",
             items: [
-              "Näkemys & strategia – ymmärrämme liiketoimintanne, kartoitamme tekoälyn mahdollisuudet ja laadimme tavoitteidenne mukaisen suunnitelman",
-              "Käyttöönotto – rakennamme ja otamme käyttöön organisaatiollenne räätälöidyt AI-ratkaisut",
-              "Kumppanuus – seuraamme, optimoimme ja kehitämme ratkaisuja liiketoimintanne tahdissa",
+              "Näkemys & strategia – ymmärrän liiketoimintanne, kartoitan tekoälyn mahdollisuudet ja laadin tavoitteidenne mukaisen suunnitelman",
+              "Käyttöönotto – rakennan ja otan käyttöön organisaatiollenne räätälöidyt AI-ratkaisut",
+              "Kumppanuus – seuraan, optimoin ja kehitän ratkaisuja liiketoimintanne tahdissa",
             ],
           },
         ],
@@ -235,23 +235,23 @@ export const servicePages: ServicePage[] = [
           "Optely is the AI consultant that maps where AI helps your business most, builds a clear plan and takes you all the way to a finished solution.",
         h1: "AI consulting for businesses",
         intro:
-          "As your AI consultant we help with analysis, recommendation and implementation. We map your AI opportunities, develop a clear action plan and take you all the way to a finished solution.",
+          "As your AI consultant I help with analysis, recommendation and implementation. I map your AI opportunities, develop a clear action plan and take you all the way to a finished solution.",
         sections: [
           {
-            title: "What we help with",
+            title: "What I help with",
             items: [
-              "We find where AI helps the most",
+              "I find where AI helps the most",
               "A calculation of what you save",
               "A clear step-by-step plan",
               "Help choosing the right tools",
             ],
           },
           {
-            title: "How we work",
+            title: "How I work",
             items: [
-              "Insight & strategy – we understand your business, map AI opportunities and develop a plan tailored to your goals",
-              "Implementation – we build and roll out AI solutions tailored to your organisation",
-              "Partnership – we follow up, optimise and develop further in line with your business",
+              "Insight & strategy – I understand your business, map AI opportunities and develop a plan tailored to your goals",
+              "Implementation – I build and roll out AI solutions tailored to your organisation",
+              "Partnership – I follow up, optimise and develop further in line with your business",
             ],
           },
         ],
@@ -271,7 +271,7 @@ export const servicePages: ServicePage[] = [
           "En AI-chatbot (chattbot) som svarar era kunder dygnet runt på webben, i e-post och sociala medier – och lämnar över till en människa vid behov.",
         h1: "Chatbot för företag",
         intro:
-          "Med en AI-chatbot får era kunder svar dygnet runt – snabbt och utan övertid. Vi bygger AI-assistenter som svarar på och sorterar förfrågningar, och som lämnar över till en människa när det behövs.",
+          "Med en AI-chatbot får era kunder svar dygnet runt – snabbt och utan övertid. Jag bygger AI-assistenter som svarar på och sorterar förfrågningar, och som lämnar över till en människa när det behövs.",
         sections: [
           {
             title: "Vad chatboten gör",
@@ -292,7 +292,7 @@ export const servicePages: ServicePage[] = [
           "Tekoälychatbot, joka vastaa asiakkaillenne ympäri vuorokauden verkkosivuilla, sähköpostissa ja somessa – ja siirtää keskustelun ihmiselle tarvittaessa.",
         h1: "Chatbot yritykselle",
         intro:
-          "Tekoälychatbotin avulla asiakkaanne saavat vastauksen ympäri vuorokauden – nopeasti ja ilman ylitöitä. Rakennamme AI-avustajia, jotka vastaavat ja lajittelevat yhteydenotot ja siirtävät keskustelun ihmiselle tarvittaessa.",
+          "Tekoälychatbotin avulla asiakkaanne saavat vastauksen ympäri vuorokauden – nopeasti ja ilman ylitöitä. Rakennan AI-avustajia, jotka vastaavat ja lajittelevat yhteydenotot ja siirtävät keskustelun ihmiselle tarvittaessa.",
         sections: [
           {
             title: "Mitä chatbot tekee",
@@ -313,7 +313,7 @@ export const servicePages: ServicePage[] = [
           "An AI chatbot that answers your customers around the clock on your website, email and social media – and hands over to a person when needed.",
         h1: "Chatbot for business",
         intro:
-          "With an AI chatbot your customers get answers around the clock – fast and without overtime. We build AI assistants that answer and sort enquiries and hand over to a person when needed.",
+          "With an AI chatbot your customers get answers around the clock – fast and without overtime. I build AI assistants that answer and sort enquiries and hand over to a person when needed.",
         sections: [
           {
             title: "What the chatbot does",
@@ -342,10 +342,10 @@ export const servicePages: ServicePage[] = [
           "Låt AI sköta de återkommande arbetsuppgifterna. Optely automatiserar processer och e-post och kopplar ihop programmen ni redan använder.",
         h1: "AI-automation för företag",
         intro:
-          "Låt AI sköta de återkommande uppgifterna. Mindre manuellt arbete och mer tid för det som verkligen skapar värde. Vi automatiserar processer och e-post och anpassar lösningen efter hur ni arbetar.",
+          "Låt AI sköta de återkommande uppgifterna. Mindre manuellt arbete och mer tid för det som verkligen skapar värde. Jag automatiserar processer och e-post och anpassar lösningen efter hur ni arbetar.",
         sections: [
           {
-            title: "Vad vi automatiserar",
+            title: "Vad jag automatiserar",
             items: [
               "Återkommande arbetsuppgifter",
               "Processer och e-post",
@@ -363,10 +363,10 @@ export const servicePages: ServicePage[] = [
           "Anna tekoälyn hoitaa toistuvat työtehtävät. Optely automatisoi prosessit ja sähköpostin ja yhdistää jo käyttämänne ohjelmat.",
         h1: "AI-automaatio yrityksille",
         intro:
-          "Anna tekoälyn hoitaa toistuvat tehtävät. Vähemmän käsityötä ja enemmän aikaa sille, mikä todella luo arvoa. Automatisoimme prosessit ja sähköpostin ja räätälöimme ratkaisun teidän tapaanne työskennellä.",
+          "Anna tekoälyn hoitaa toistuvat tehtävät. Vähemmän käsityötä ja enemmän aikaa sille, mikä todella luo arvoa. Automatisoin prosessit ja sähköpostin ja räätälöin ratkaisun teidän tapaanne työskennellä.",
         sections: [
           {
-            title: "Mitä automatisoimme",
+            title: "Mitä automatisoin",
             items: [
               "Toistuvat työtehtävät",
               "Prosessit ja sähköposti",
@@ -384,10 +384,10 @@ export const servicePages: ServicePage[] = [
           "Let AI handle the repetitive tasks. Optely automates processes and email and connects the programs you already use.",
         h1: "AI automation for businesses",
         intro:
-          "Let AI handle the repetitive tasks. Less manual work and more time for what really creates value. We automate processes and email and adapt the solution to how you work.",
+          "Let AI handle the repetitive tasks. Less manual work and more time for what really creates value. I automate processes and email and adapt the solution to how you work.",
         sections: [
           {
-            title: "What we automate",
+            title: "What I automate",
             items: [
               "Repetitive tasks",
               "Processes and email",
