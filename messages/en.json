@@ -18,9 +18,9 @@
     "badge": "AI Consulting & Automation",
     "headline_1": "AI Consulting & AI Automation",
     "headline_2": "for businesses ready to grow",
-    "sub": "We help businesses work smarter, faster and more efficiently with AI — a partner that takes you from idea to finished solution",
+    "sub": "I help businesses work smarter, faster and more efficiently with AI — a partner that takes you from idea to finished solution",
     "cta_primary": "Book a free intro call",
-    "cta_secondary": "See our services",
+    "cta_secondary": "See my services",
     "counter_processes": "Automated processes",
     "counter_founders": "Founders",
     "counter_countries": "Countries",
@@ -32,23 +32,23 @@
   "strengths": {
     "title": "Why choose Optely?",
     "profitable_title": "Profitable",
-    "profitable_desc": "We deliver measurable results and clear returns. Every solution is designed to create real value for your business.",
+    "profitable_desc": "I deliver measurable results and clear returns. Every solution is designed to create real value for your business.",
     "tailored_title": "Tailored",
-    "tailored_desc": "No off-the-shelf solutions — we analyze your business and build AI solutions tailored specifically to you.",
+    "tailored_desc": "No off-the-shelf solutions — I analyze your business and build AI solutions tailored specifically to you.",
     "reliable_title": "Reliable",
-    "reliable_desc": "We are your long-term AI partner. From implementation to ongoing optimization — we're there when you need us."
+    "reliable_desc": "I am your long-term AI partner. From implementation to ongoing optimization — I'm there when you need me."
   },
   "services": {
-    "title": "We offer comprehensive AI services",
-    "sub": "From strategy to implementation — we cover the entire AI journey",
+    "title": "I offer comprehensive AI services",
+    "sub": "From strategy to implementation — I cover the entire AI journey",
     "automation_title": "Automation",
     "automation_desc": "Let AI handle the repetitive tasks. Less manual work and more time for what really creates value.",
     "conversational_title": "AI Customer Service",
     "conversational_desc": "AI assistants that answer your customers around the clock — fast and without overtime.",
     "consulting_title": "Consulting",
-    "consulting_desc": "Analysis, recommendation and implementation. We map your AI opportunities and develop a clear action plan.",
+    "consulting_desc": "Analysis, recommendation and implementation. I map your AI opportunities and develop a clear action plan.",
     "custom_title": "Custom AI Solutions",
-    "custom_desc": "All kinds of AI assistants and automations — if you can imagine it, we can build it.",
+    "custom_desc": "All kinds of AI assistants and automations — if you can imagine it, I can build it.",
     "read_more": "Read more",
     "automation_points": [
       "Automates repetitive tasks",
@@ -63,7 +63,7 @@
       "Hands over to a person when needed"
     ],
     "consulting_points": [
-      "We find where AI helps the most",
+      "I find where AI helps the most",
       "A calculation of what you save",
       "A clear step-by-step plan",
       "Help choosing the right tools"
@@ -91,21 +91,21 @@
     "phase2_title": "Implementation",
     "phase2_desc": "Build and roll out AI solutions tailored to your organisation — fast, secure and ready to grow with you.",
     "phase3_title": "Partnership",
-    "phase3_desc": "Follow up, optimize and further develop in line with the business. We're with you all the way.",
+    "phase3_desc": "Follow up, optimize and further develop in line with the business. I'm with you all the way.",
     "cta": "Interested? Learn more"
   },
   "process": {
-    "title": "Our Process",
+    "title": "My Process",
     "sub": "Simple and clear — from first contact to launch",
-    "step1_title": "Contact Us",
-    "step1_desc": "Book a free intro call. We listen, understand and identify opportunities for your business.",
+    "step1_title": "Contact Me",
+    "step1_desc": "Book a free intro call. I listen, understand and identify opportunities for your business.",
     "step2_title": "Solution Proposal",
-    "step2_desc": "We present a tailored proposal with a clear timeline, budget and expected benefits.",
+    "step2_desc": "I present a tailored proposal with a clear timeline, budget and expected benefits.",
     "step3_title": "Project Start",
-    "step3_desc": "We get started immediately. Fast implementation with ongoing communication and clear milestones."
+    "step3_desc": "I get started immediately. Fast implementation with ongoing communication and clear milestones."
   },
   "testimonials": {
-    "title": "What Our Clients Say",
+    "title": "What My Clients Say",
     "sub": "Real results for real businesses",
     "vlift_quote": "With the AI chatbot from Optely, we can now handle customer inquiries around the clock — without needing staff on site. The answers are fast, accurate and customers are satisfied. It has truly changed how we work.",
     "vlift_author": "V-Lift",
@@ -119,7 +119,7 @@
   },
   "why": {
     "title": "Why Optely?",
-    "sub": "We make it easy to succeed with AI",
+    "sub": "I make it easy to succeed with AI",
     "point1": "Streamline your business with AI",
     "point2": "Create sustainable growth",
     "point3": "Maximize return on investment",
@@ -138,7 +138,7 @@
     "company": "Company",
     "message": "Message",
     "submit": "Send message",
-    "success": "Thank you! We'll get back to you soon.",
+    "success": "Thank you! I'll get back to you soon.",
     "error": "Something went wrong. Please try again."
   },
   "faq": {
@@ -147,20 +147,20 @@
     "q1": "How quickly will we see results?",
     "a1": "Most clients see measurable results within 2–6 weeks after implementation. Simpler automations can have an effect from day one.",
     "q2": "Is our data secure?",
-    "a2": "Absolutely. We follow GDPR and handle all data with strict confidentiality. We never use your data for training AI models without explicit permission.",
+    "a2": "Absolutely. I follow GDPR and handle all data with strict confidentiality. I never use your data for training AI models without explicit permission.",
     "q3": "What does it cost?",
-    "a3": "The price varies depending on the scope of the project. We always offer a free introductory call and a clear price proposal before the project starts.",
+    "a3": "The price varies depending on the scope of the project. I always offer a free introductory call and a clear price proposal before the project starts.",
     "q4": "How do I contact you?",
-    "a4": "You can book a call directly via our booking calendar, send an email to erik@optely.eu, or fill in the contact form on this page.",
+    "a4": "You can book a call directly via my booking calendar, send an email to erik@optely.eu, or fill in the contact form on this page.",
     "q5": "How does a collaboration with you work?",
-    "a5": "We always start with a needs analysis, develop a proposal, and then begin implementation. Throughout the project you have a dedicated contact person with us."
+    "a5": "I always start with a needs analysis, develop a proposal, and then begin implementation. Throughout the project you have me as your contact person."
   },
   "footer": {
     "tagline": "AI partner for tomorrow's businesses",
     "nav_heading": "Navigation",
     "contact_heading": "Contact",
     "services": "Services",
-    "about": "About us",
+    "about": "About me",
     "vvs": "The HVAC Generator",
     "contact": "Contact",
     "rights": "All rights reserved.",
@@ -185,8 +185,8 @@
     "feature4_title": "Reviews & Referrals",
     "feature4_desc": "Automatic review requests and referral programs that increase your reputation and customer base.",
     "process_title": "How it works",
-    "process_step0": "We run ads",
-    "process_step0_desc": "We run targeted Google and Meta ads to generate quality leads for your business",
+    "process_step0": "I run ads",
+    "process_step0_desc": "I run targeted Google and Meta ads to generate quality leads for your business",
     "process_step1": "Lead arrives",
     "process_step1_desc": "Customer contacts you via web, phone or social media",
     "process_step2": "AI qualification",
@@ -200,36 +200,36 @@
     "cta_btn": "Book Demo"
   },
   "services_page": {
-    "title": "Our AI Services",
+    "title": "My AI Services",
     "sub": "Complete AI solutions for modern businesses"
   },
   "about_page": {
     "title": "About Optely",
-    "sub": "We are an AI company from Ostrobothnia with big ambitions — making AI accessible to every business.",
-    "story_title": "Our story",
-    "story": "Optely was founded in Ostrobothnia by Erik Snellman with a clear vision: to help small and growing businesses take part in the AI revolution. We believe world-class AI shouldn't be reserved for large companies with large budgets. Today we help businesses across Finland.",
-    "values_title": "Our values",
+    "sub": "I run Optely, an AI company from Ostrobothnia with big ambitions — making AI accessible to every business.",
+    "story_title": "My story",
+    "story": "I founded Optely in Ostrobothnia with a clear vision: to help small and growing businesses take part in the AI revolution. I believe world-class AI shouldn't be reserved for large companies with large budgets. Today I help businesses across Finland.",
+    "values_title": "My values",
     "value1_title": "Honesty",
-    "value1_desc": "We are transparent with pricing, timelines and results — no hidden fees, no surprises.",
+    "value1_desc": "I am transparent with pricing, timelines and results — no hidden fees, no surprises.",
     "value2_title": "Quality",
-    "value2_desc": "Every solution we deliver is tested, optimized and designed to last long-term.",
+    "value2_desc": "Every solution I deliver is tested, optimized and designed to last long-term.",
     "value3_title": "Partnership",
-    "value3_desc": "We are not a vendor — we are your partner. Your success is our success.",
+    "value3_desc": "I am not a vendor — I am your partner. Your success is my success.",
     "team_heading": "Team",
     "erik_role": "Founder"
   },
   "process_page": {
-    "heading": "How we work"
+    "heading": "How I work"
   },
   "contact_page": {
-    "title": "Contact Us",
-    "sub": "We usually respond within 24 hours",
+    "title": "Contact Me",
+    "sub": "I usually respond within 24 hours",
     "email_label": "Email",
     "phone_label": "Phone"
   },
   "cases": {
     "title": "Case studies",
-    "sub": "How we've helped our customers – real projects and results.",
+    "sub": "How I've helped my customers – real projects and results.",
     "all": "See all case studies"
   }
 }

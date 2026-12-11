@@ -48,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             title: "Lösningen",
-            text: "Vi byggde en automation i n8n som kopplar kassasystemet Tehden till ett Google Sheets-ark. Automationen:",
+            text: "Jag byggde en automation i n8n som kopplar kassasystemet Tehden till ett Google Sheets-ark. Automationen:",
             items: [
               "hämtar de begagnade produkterna och deras inköpspris",
               "hittar arbete och delar för varje produkt via ordernumret och räknar ut det tillagda värdet – arbetet räknas med ett internt timpris",
@@ -82,7 +82,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             title: "Ratkaisu",
-            text: "Rakensimme n8n-automaation, joka yhdistää Tehden-kassajärjestelmän Google Sheets -taulukkoon. Automaatio:",
+            text: "Rakensin n8n-automaation, joka yhdistää Tehden-kassajärjestelmän Google Sheets -taulukkoon. Automaatio:",
             items: [
               "hakee käytetyt tuotteet ja niiden ostohinnat",
               "löytää kunkin tuotteen työt ja osat tilausnumeron perusteella ja laskee lisätyn arvon – työ lasketaan sisäisellä tuntihinnalla",
@@ -116,7 +116,7 @@ export const caseStudies: CaseStudy[] = [
           },
           {
             title: "The solution",
-            text: "We built an n8n automation that connects the Tehden POS system to a Google Sheets spreadsheet. The automation:",
+            text: "I built an n8n automation that connects the Tehden POS system to a Google Sheets spreadsheet. The automation:",
             items: [
               "fetches the used products and their purchase prices",
               "finds labour and parts for each product via the order number and calculates the added value – labour is counted at an internal hourly rate",
