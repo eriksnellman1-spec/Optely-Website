@@ -206,6 +206,204 @@ export const caseStudies: CaseStudy[] = [
       },
     },
   },
+  {
+    id: "metal-railing-templates",
+    content: {
+      sv: {
+        slug: "kundcase-mallar-for-racken-och-trappor",
+        metaTitle: "Kundcase: Parametriska mallar för räcken och trappor i Autodesk Fusion | Optely",
+        metaDescription:
+          "För ett metallföretag i Jakobstad bygger Optely mallar för räcken och trappor i Autodesk Fusion: ändra måtten och få ritning, DXF-fil och kaplista direkt.",
+        h1: "Metallföretag i Jakobstad: mallar för räcken och trappor i Autodesk Fusion",
+        intro:
+          "För ett metallföretag i Jakobstad bygger jag mallar för räcken och trappor i Autodesk Fusion. Man ändrar måtten och får direkt en färdig ritning, DXF-fil och kaplista.",
+        sections: [
+          {
+            title: "Lösningen",
+            text: "Mallarna är parametriska. När måtten ändras får man direkt:",
+            items: ["en färdig ritning", "en DXF-fil", "en kaplista"],
+          },
+          {
+            title: "AI-assistenten i Fusion",
+            text: "Måtten kan också ändras genom att skriva till AI-assistenten i Fusion.",
+          },
+          {
+            title: "Läget",
+            text: "Projektet pågår sedan november 2026.",
+          },
+        ],
+      },
+      fi: {
+        slug: "asiakastarina-kaide-ja-porrasmallit",
+        metaTitle: "Asiakastarina: Parametriset kaide- ja porrasmallit Autodesk Fusionissa | Optely",
+        metaDescription:
+          "Optely rakentaa pietarsaarelaiselle metalliyritykselle kaide- ja porrasmalleja Autodesk Fusioniin: muuta mitat ja saat piirustuksen, DXF-tiedoston ja katkaisulistan heti.",
+        h1: "Metalliyritys Pietarsaaresta: kaide- ja porrasmallit Autodesk Fusionissa",
+        intro:
+          "Rakennan pietarsaarelaiselle metalliyritykselle kaide- ja porrasmalleja Autodesk Fusioniin. Kun mitat muutetaan, saat heti valmiin piirustuksen, DXF-tiedoston ja katkaisulistan.",
+        sections: [
+          {
+            title: "Ratkaisu",
+            text: "Mallit ovat parametrisia. Kun mitat muutetaan, saat heti:",
+            items: ["valmiin piirustuksen", "DXF-tiedoston", "katkaisulistan"],
+          },
+          {
+            title: "Fusionin AI-avustaja",
+            text: "Mittoja voi muuttaa myös kirjoittamalla Fusionin AI-avustajalle.",
+          },
+          {
+            title: "Tilanne",
+            text: "Projekti on käynnissä marraskuusta 2026 lähtien.",
+          },
+        ],
+      },
+      en: {
+        slug: "case-study-railing-and-stair-templates",
+        metaTitle: "Case study: Parametric railing and stair templates in Autodesk Fusion | Optely",
+        metaDescription:
+          "For a metal company in Jakobstad, Optely builds railing and stair templates in Autodesk Fusion: change the measurements and get a drawing, DXF file and cut list right away.",
+        h1: "Metal company in Jakobstad: railing and stair templates in Autodesk Fusion",
+        intro:
+          "For a metal company in Jakobstad I'm building templates for railings and stairs. You change the measurements and get a finished drawing, DXF file and cut list right away.",
+        sections: [
+          {
+            title: "The solution",
+            text: "The templates are parametric. When you change the measurements you get right away:",
+            items: ["a finished drawing", "a DXF file", "a cut list"],
+          },
+          {
+            title: "The AI assistant in Fusion",
+            text: "The measurements can also be changed by typing to the AI assistant in Fusion.",
+          },
+          {
+            title: "Status",
+            text: "The project has been running since November 2026.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "ai-ad-reporting",
+    content: {
+      sv: {
+        slug: "kundcase-ai-driven-annonsrapport",
+        metaTitle: "Kundcase: AI-driven annonsrapport för Google Ads och Meta Ads med n8n | Optely",
+        metaDescription:
+          "En helt automatisk månadsrapport för Google Ads och Meta Ads, byggd i n8n: data hämtas, analyseras med AI och ger rekommendationer på svenska.",
+        h1: "AI-driven annonsrapport för Google Ads och Meta Ads",
+        intro:
+          "Jag byggde en helt automatisk månadsrapport för Google Ads och Meta Ads i n8n.",
+        sections: [
+          {
+            title: "Lösningen",
+            text: "Rapporten:",
+            items: [
+              "hämtar annonsdatan automatiskt",
+              "analyserar den med AI",
+              "ger rekommendationer på svenska",
+              "jämför automatiskt med föregående månad",
+              "kan exporteras som PDF",
+            ],
+          },
+        ],
+      },
+      fi: {
+        slug: "asiakastarina-tekoalypohjainen-mainosraportti",
+        metaTitle: "Asiakastarina: Tekoälypohjainen mainosraportti Google Adsille ja Meta Adsille n8n:llä | Optely",
+        metaDescription:
+          "Täysin automaattinen kuukausiraportti Google Adsille ja Meta Adsille n8n:llä: data haetaan, analysoidaan tekoälyllä ja raportti antaa suosituksia.",
+        h1: "Tekoälypohjainen mainosraportti Google Adsille ja Meta Adsille",
+        intro:
+          "Rakensin n8n:llä täysin automaattisen kuukausiraportin Google Adsille ja Meta Adsille.",
+        sections: [
+          {
+            title: "Ratkaisu",
+            text: "Raportti:",
+            items: [
+              "hakee mainosdatan automaattisesti",
+              "analysoi sen tekoälyllä",
+              "antaa suositukset ruotsiksi",
+              "vertaa automaattisesti edelliseen kuukauteen",
+              "voidaan viedä PDF-muodossa",
+            ],
+          },
+        ],
+      },
+      en: {
+        slug: "case-study-ai-ad-reporting",
+        metaTitle: "Case study: AI-driven ad reporting for Google Ads and Meta Ads with n8n | Optely",
+        metaDescription:
+          "A fully automated monthly report for Google Ads and Meta Ads built in n8n: it fetches the data, analyzes it with AI and delivers recommendations.",
+        h1: "AI-driven ad reporting for Google Ads and Meta Ads",
+        intro:
+          "I built a fully automated monthly report for Google Ads and Meta Ads in n8n.",
+        sections: [
+          {
+            title: "The solution",
+            text: "The report:",
+            items: [
+              "fetches the ad data automatically",
+              "analyzes it with AI",
+              "delivers recommendations in Swedish",
+              "compares automatically against the previous month",
+              "can be exported as a PDF",
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    id: "tyre-service-booking",
+    content: {
+      sv: {
+        slug: "kundcase-automatiskt-bokningssystem-tyre-center",
+        metaTitle: "Kundcase Tyre Center: Automatiskt bokningssystem med Make | Optely",
+        metaDescription:
+          "För däckservicen Tyre Center byggde Optely ett automationssystem i Make.com som sköter kundernas bokningar helt utan manuellt arbete.",
+        h1: "Tyre Center: automatiskt bokningssystem med Make",
+        intro:
+          "För däckservicen Tyre Center byggde jag ett automationssystem i Make.com som sköter kundernas bokningar helt utan manuellt arbete.",
+        sections: [
+          {
+            title: "Lösningen",
+            text: "Bokningarna sköttes automatiskt i Make.com, utan att någon behövde föra in dem för hand. Projektet genomfördes i april 2026.",
+          },
+        ],
+      },
+      fi: {
+        slug: "asiakastarina-automaattinen-ajanvaraus-tyre-center",
+        metaTitle: "Asiakastarina Tyre Center: Automaattinen ajanvarausjärjestelmä Makella | Optely",
+        metaDescription:
+          "Optely rakensi rengasliike Tyre Centerille Make.com-automaation, joka hoitaa asiakkaiden ajanvaraukset täysin ilman käsityötä.",
+        h1: "Tyre Center: automaattinen ajanvarausjärjestelmä Makella",
+        intro:
+          "Rakensin rengasliike Tyre Centerille Make.com-automaation, joka hoitaa asiakkaiden ajanvaraukset täysin ilman käsityötä.",
+        sections: [
+          {
+            title: "Ratkaisu",
+            text: "Ajanvaraukset hoituivat automaattisesti Make.comissa ilman, että kenenkään tarvitsi kirjata niitä käsin. Projekti toteutettiin huhtikuussa 2026.",
+          },
+        ],
+      },
+      en: {
+        slug: "case-study-automated-booking-tyre-center",
+        metaTitle: "Case study Tyre Center: Automated booking system with Make | Optely",
+        metaDescription:
+          "For the tire service Tyre Center, Optely built an automation system in Make.com that handles customer bookings completely without manual work.",
+        h1: "Tyre Center: automated booking system with Make",
+        intro:
+          "I built an automation system in Make.com for a tire service (Tyre Center) that handles customer bookings completely without manual work.",
+        sections: [
+          {
+            title: "The solution",
+            text: "Bookings were handled automatically in Make.com, with no one entering them by hand. The project was carried out in April 2026.",
+          },
+        ],
+      },
+    },
+  },
 ];
 
 export function findCaseStudy(locale: Locale, slug: string) {
