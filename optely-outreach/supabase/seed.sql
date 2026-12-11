@@ -40,7 +40,7 @@ delete from public.context_entries where slug in (
 -- Läggs bara till om de saknas – redigerade mallar i Företagshjärnan skrivs inte över.
 insert into public.context_entries (kind, slug, title, content, sort_order, offer) values
   ('template', 'sms-ej-svar', 'SMS: efter obesvarat samtal (försök 1)',
-$md$Hej {{förnamn}}! Erik från Optely här, jag försökte ringa dig i går. Vi hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik$md$, 300, 'optely'),
+$md$Hej {{förnamn}}! Erik från Optely här, jag försökte ringa dig i går. Jag hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik$md$, 300, 'optely'),
   ('template', 'sms-bokat', 'SMS: bekräftelse behovssamtal',
 $md$Hej {{förnamn}}! Tack för samtalet. Då hörs vi {{tid}} ({{plats}}), ca 20 minuter. Hälsningar Erik, Optely$md$, 310, 'optely'),
   ('template', 'mejl-bokat', 'Mejl: bekräftelse behovssamtal (om mobilnummer saknas)',
@@ -61,7 +61,7 @@ Hej {{förnamn}},
 
 Jag har försökt nå dig några gånger utan att lyckas, så jag slutar ringa nu.
 
-Kort om varför: vi hjälper småföretag med det som görs för hand vid sidan om jobbet. Hos Hagnäs Tyre Center skapas däcklistan nu automatiskt i stället för för hand.
+Kort om varför: jag hjälper småföretag med det som görs för hand vid sidan om jobbet. Hos Hagnäs Tyre Center skapas däcklistan nu automatiskt i stället för för hand.
 
 Om det låter intressant räcker det med ett kort svar, så hörs vi när det passar dig.
 
@@ -73,7 +73,7 @@ $md$, 330, 'optely'),
 $md$Ämne: Som utlovat – kort om Optely
 Hej {{förnamn}},
 
-Tack för pratstunden! Som utlovat, kort om vad vi gör: vi hjälper småföretag med det som görs för hand vid sidan om jobbet – listor, rapporter, offerter.
+Tack för pratstunden! Som utlovat, kort om vad vi gör: jag hjälper småföretag med det som görs för hand vid sidan om jobbet – listor, rapporter, offerter.
 
 Ett exempel: hos Hagnäs Tyre Center skapas däcklistan nu automatiskt.
 
@@ -219,7 +219,7 @@ insert into public.tasks (type, title, priority, company_id, contact_id, attempt
   ('call', 'Försök 2: Kållby Plast Ab', 2, pg_temp.co(13), pg_temp.ct(13), 2, pg_temp.at(0, '13:00'));
 insert into public.sms_messages (company_id, contact_id, to_phone, body, template, status, due_at, sent_at) values
   (pg_temp.co(13), pg_temp.ct(13), '+358 40 100 1301',
-   'Hej Sofia! Erik från Optely här, jag försökte ringa dig i går. Vi hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik',
+   'Hej Sofia! Erik från Optely här, jag försökte ringa dig i går. Jag hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik',
    'sms-ej-svar', 'sent', pg_temp.at(-1, '08:30'), pg_temp.at(-1, '08:41'));
 
 -- Sundom Bilverkstad: två obesvarade → sista försöket i dag fm. SMS efter försök 1 väntar fortfarande.
@@ -231,7 +231,7 @@ insert into public.tasks (type, title, priority, company_id, contact_id, attempt
   ('call', 'Försök 3: Sundom Bilverkstad Ab', 2, pg_temp.co(14), pg_temp.ct(14), 3, pg_temp.at(0, '09:00'));
 insert into public.sms_messages (company_id, contact_id, to_phone, body, template, due_at) values
   (pg_temp.co(14), pg_temp.ct(14), '+358 40 100 1401',
-   'Hej Mats! Erik från Optely här, jag försökte ringa dig i går. Vi hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik',
+   'Hej Mats! Erik från Optely här, jag försökte ringa dig i går. Jag hjälper småföretag med det som görs för hand vid sidan om jobbet. Jag ringer igen om ett par dagar – eller svara här när det passar. /Erik',
    'sms-ej-svar', pg_temp.at(0, '08:30'));
 
 -- Jeppo Fysioterapi (ingen mobil): bad om samtal senare i dag kl. 15
@@ -270,7 +270,7 @@ update public.contacts set do_not_contact = true where id = pg_temp.ct(26);
 
 insert into public.emails (company_id, contact_id, subject, body, ai_opening_line, status, sent_at, queued_at, reviewed_at) values
   (pg_temp.co(18), pg_temp.ct(18), 'Det som görs för hand',
-   E'Hej Henrik,\n\nSnyggt projekt ni gjorde för kafét i Jakobstads centrum. Vi hjälper snickerier med det som görs för hand vid sidan om jobbet – materiallistor, offerter, tidrapporter.\n\nVärt 20 minuter?\n\nHälsningar,\nErik',
+   E'Hej Henrik,\n\nSnyggt projekt ni gjorde för kafét i Jakobstads centrum. Jag hjälper snickerier med det som görs för hand vid sidan om jobbet – materiallistor, offerter, tidrapporter.\n\nVärt 20 minuter?\n\nHälsningar,\nErik',
    'Snyggt projekt ni gjorde för kafét i Jakobstads centrum.', 'sent', now() - interval '3 days', now() - interval '3 days', now() - interval '4 days');
 insert into public.replies (email_id, company_id, contact_id, from_address, subject, body, classification, ai_summary, received_at)
 select id, pg_temp.co(18), pg_temp.ct(18), 'henrik@kyrkostrandsnickeri.test', 'Sv: Det som görs för hand',
@@ -310,7 +310,7 @@ $md$# Optely
 Optely i Jakobstad hjälper svenskspråkiga småföretag i Österbotten med **det som görs för hand vid sidan om jobbet** – listor, rapporter, offerter och uppföljning.
 
 - Grundare: Erik
-- Ton: lokal, rak, jordnära. Vi säljer tid tillbaka, inte "AI".
+- Ton: lokal, rak, jordnära. Jag säljer tid tillbaka, inte "AI".
 $md$, 10),
   ('offer', 'erbjudande', 'Erbjudande',
 $md$# Erbjudande
@@ -334,13 +334,13 @@ $md$# Hagnäs Tyre Center
 
 Däcklistan skapas nu **automatiskt** i stället för för hand.
 
-Använd som exempel: "vi hjälper med det som görs för hand vid sidan om jobbet".
+Använd som exempel: "jag hjälper med det som görs för hand vid sidan om jobbet".
 $md$, 40),
   ('script', 'manus-kallt-samtal', 'Manus: kallt samtal',
 $md$# Kallt samtal
 
 1. **Öppning:** "Hej {förnamn}, Erik från Optely i Jakobstad. Har du två minuter?"
-2. **Budskap:** "Vi hjälper småföretag med det som görs för hand vid sidan om jobbet – som hos Hagnäs Tyre Center, där däcklistan nu skapas automatiskt."
+2. **Budskap:** "Jag hjälper småföretag med det som görs för hand vid sidan om jobbet – som hos Hagnäs Tyre Center, där däcklistan nu skapas automatiskt."
 3. **Fråga:** "Finns det något hos er som görs för hand, som listor, rapporter eller offerter?"
 4. **Boka:** "Ska vi ta 20 minuter och titta på det? Jag har {dag} förmiddag eller eftermiddag."
 $md$, 50),
@@ -369,7 +369,7 @@ $md$, 70),
   ('objection', 'invandning-har-redan-nagon', 'Invändning: "Vi har redan någon"',
 $md$**"Vi har redan någon som sköter det."**
 
-"Bra – vi jobbar ofta tillsammans med er IT- eller bokföringspartner. Vad gör de för er i dag?"
+"Bra – jag jobbar ofta tillsammans med er IT- eller bokföringspartner. Vad gör de för er i dag?"
 $md$, 80),
   ('objection', 'invandning-vad-kostar-det', 'Invändning: "Vad kostar det?"',
 $md$**"Vad kostar det?"**

@@ -190,6 +190,7 @@ Det här finns i appen sedan fas A–C och ändras inte förrän en egen omgång
 | 2026-12-06 | Fliken Lördagsanalys borttagen | Eriks beslut: sidan /strategy och menyvalet tas bort. Veckosiffrorna finns kvar på Översikt. Tabellen weekly_reviews ligger kvar i databasen (ingen data raderad). |
 | 2026-12-08 | Översikt med nyckeltal som går att agera på | Eriks val: Översikt först, sedan animeras resten av appen sida för sida. Under "Behöver åtgärdas nu" visas, för senaste 8 veckorna: KPI:er (möten/100 kontakter, svarsandel, möten per ringtimme, dagar till möte, vunnet + pipeline), automatiska slutsatser, tratt per kanal, möten/100 vecka för vecka, värmekarta för när du når folk i telefon, samtalsutfall per erbjudande, kall e-post per mejl (svar, studs, avreg.) och möten/100 per bransch. Andelar visas som "för lite data" under 20 kontakter. Allt animeras (motion, ren SVG). SQL 0026 (overview_metrics). |
 | 2026-12-09 | Nytt SBA-sms dag 9 | SBA smalnat till VVS- och elfirmor: sms-sekvens-dag-9-sba ändrad till "fler bokade husägare i vår". SQL 0027. |
+| 2026-12-11 | Jag-form | Erik: Optely skrivs i jag-form på alla plattformar. Mallar, manus, invändningar och profiltexter ändrade från "vi" till "jag" där vi betydde Optely. Inkluderande "vi" ("hörs vi", "Ska vi ta 20 minuter") och kundens egna ord i invändningarna ligger kvar. SQL 0028. |
 
 ## Implementationsnoter
 
