@@ -53,9 +53,10 @@ export default async function CustomersPage({ searchParams }: { searchParams: Se
       />
     );
   } else if (tab === "optely") {
-    const { data: rows } = ids.length
-      ? await supabase.from("customers_optely").select("*").in("company_id", ids)
-      : { data: [] };
+    const [{ data: rows }, { data: deals }] = await Promise.all([
+      supabase.from("customers_optely").select("*").in("company_id", ids),
+      supabase.from("deals").select("company_id, value_eur, created_at").in("company_id", ids).order("created_at", { ascending: false }),
+    ]);
     content = (
       <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
         {companies.map((c) => {
@@ -72,6 +73,7 @@ export default async function CustomersPage({ searchParams }: { searchParams: Se
                 invoiceNote: r?.invoice_note ?? "",
                 maintenance: r?.maintenance_agreement ?? false,
                 startedAt: r?.started_at ?? null,
+                value: (deals ?? []).find((d) => d.company_id === c.id)?.value_eur ?? null,
               }}
             />
           );

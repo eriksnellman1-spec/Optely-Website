@@ -16,6 +16,7 @@ import {
 
 import { LogLinkedinButton, OfferChanger } from "@/components/contacts/company-actions";
 import { StatusPicker } from "@/components/contacts/status-picker";
+import { DealValueInput } from "@/components/customers/deal-value-input";
 import { OfferBadge } from "@/components/offer/offer-badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { formatDateTime, formatRelative } from "@/lib/format";
@@ -98,9 +99,9 @@ export default async function CompanyPage({ params }: { params: IdParams }) {
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <StatusPicker companyId={c.id} status={c.status} className="text-sm" />
             {deal && (
-              <span className="text-muted-foreground">
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
                 Affär: {DEAL_STAGE_LABEL[deal.stage]}
-                {deal.value_eur ? ` · ${deal.value_eur.toLocaleString("sv-FI")} €` : ""}
+                <DealValueInput companyId={c.id} value={deal.value_eur} label="Affärens belopp" />
               </span>
             )}
             {c.website && (

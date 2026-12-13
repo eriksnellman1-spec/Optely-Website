@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { toast } from "sonner";
 
+import { DealValueInput } from "@/components/customers/deal-value-input";
 import { Input } from "@/components/ui/input";
 import { saveOptelyCustomer, saveSbaBookings } from "@/lib/actions/customers";
 import { cn } from "@/lib/utils";
@@ -18,6 +19,7 @@ export type OptelyCustomer = {
   invoiceNote: string;
   maintenance: boolean;
   startedAt: string | null;
+  value: number | null;
 };
 
 export function OptelyCustomerRow({ customer }: { customer: OptelyCustomer }) {
@@ -38,13 +40,14 @@ export function OptelyCustomerRow({ customer }: { customer: OptelyCustomer }) {
   }
 
   return (
-    <li className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1.5fr)_auto_auto_minmax(0,1fr)] md:items-center">
+    <li className="grid gap-3 px-4 py-3 md:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1.5fr)_auto_auto_minmax(0,1fr)] md:items-center">
       <div className="min-w-0">
         <Link href={`/contacts/${state.companyId}`} className="truncate font-medium hover:underline">
           {state.name}
         </Link>
         <div className="text-xs text-muted-foreground">{state.city ?? "–"}</div>
       </div>
+      <DealValueInput companyId={state.companyId} value={state.value} label={`Belopp för ${state.name}`} />
       <Input
         aria-label={`Projekt för ${state.name}`}
         defaultValue={state.project}
