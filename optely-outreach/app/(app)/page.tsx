@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { BarChart3 } from "lucide-react";
 
 import { ActionNow } from "@/components/overview/action-now";
+import { Conversations } from "@/components/overview/conversations";
 import { MetricsDashboard } from "@/components/overview/metrics/dashboard";
 import { TodoPanel } from "@/components/ringpass/todo-panel";
 import { TodayFollowups } from "@/components/today/followups";
@@ -10,6 +11,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { formatDate, isoWeek, startOfTomorrowHelsinki, weekStartHelsinki } from "@/lib/format";
 import { OFFER_LABEL } from "@/lib/offer";
 import { getOfferFilter } from "@/lib/offer-server";
+import { loadConversations } from "@/lib/queries/conversations";
 import { loadActionCounts } from "@/lib/queries/dashboard";
 import { loadOverviewMetrics } from "@/lib/queries/overview-metrics";
 import { loadFollowups } from "@/lib/queries/followups";
@@ -23,8 +25,9 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
   const supabase = await createClient();
   const tomorrow = startOfTomorrowHelsinki();
   const thisWeek = weekStartHelsinki();
-  const [actions, followups, todo, metrics] = await Promise.all([
+  const [actions, conversations, followups, todo, metrics] = await Promise.all([
     loadActionCounts(supabase, tomorrow, filter),
+    loadConversations(supabase, filter),
     loadFollowups(supabase, tomorrow, filter),
     loadTodo(supabase, tomorrow, filter),
     loadOverviewMetrics(supabase, filter, 8),
@@ -43,7 +46,8 @@ export default async function OverviewPage({ searchParams }: PageProps<"/">) {
         }
       />
 
-      <ActionNow data={actions} />
+      <ActionNow data={actions} yourTurn={conversations.yourTurn.length} waiting={conversations.waiting.length} />
+      <Conversations data={conversations} now={tomorrow} />
 
       <div id="svar" className="scroll-mt-20 space-y-5">
         <TodayFollowups data={followups} />
