@@ -46,6 +46,30 @@ export async function skipPartnerStep(partnerId: string): Promise<ActionResult> 
   return { ok: true, data: undefined };
 }
 
+/** Håll partnerns konversation (Översikt: Din tur / Väntar) i takt med valet på svaret. */
+async function syncPartnerConversation(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  partnerId: string,
+  action: string,
+  until?: string,
+) {
+  if (action !== "not_now" && action !== "no") return;
+  await supabase
+    .from("conversations")
+    .update(
+      action === "not_now"
+        ? { state: "snoozed", remind_at: until ?? null }
+        : { state: "closed", remind_at: null },
+    )
+    .eq("partner_id", partnerId);
+  await supabase
+    .from("tasks")
+    .update({ status: "skipped", completed_at: new Date().toISOString() })
+    .eq("partner_id", partnerId)
+    .eq("status", "open")
+    .not("conversation_step", "is", null);
+}
+
 export type PartnerAction = "meeting" | "call" | "not_now" | "no";
 
 /** Hantera ett svar: Boka möte, Ring upp, Inte nu (till datum) eller Nej. */
@@ -53,6 +77,7 @@ export async function handlePartner(partnerId: string, action: PartnerAction, un
   const supabase = await createClient();
   const { error } = await supabase.rpc("partner_handle", { p_partner: partnerId, p_action: action, p_until: until || undefined });
   if (error) return { ok: false, error: friendly(error.message, "Kunde inte spara valet.") };
+  await syncPartnerConversation(supabase, partnerId, action, until);
   revalidatePath("/", "layout");
   return { ok: true, data: undefined };
 }
@@ -72,6 +97,7 @@ export async function logPartnerCall(input: {
     p_until: input.until || undefined,
   });
   if (error) return { ok: false, error: friendly(error.message, "Kunde inte logga samtalet.") };
+  await syncPartnerConversation(supabase, input.partnerId, input.result, input.until);
   revalidatePath("/", "layout");
   return { ok: true, data: undefined };
 }

@@ -82,10 +82,17 @@ const isMailStep = (s: NextStep) =>
 
 const tomorrowIso = () => new Date(Date.now() + 86_400_000).toISOString().slice(0, 10);
 
+/** "Inte nu" = hör av dig igen om tre månader (Erik 13.12.2026). */
+const inThreeMonthsIso = () => {
+  const d = new Date();
+  d.setMonth(d.getMonth() + 3);
+  return d.toISOString().slice(0, 10);
+};
+
 /** Knappar per partner: svar (Boka möte, Ring upp, Inte nu, Nej) eller Gmail-tråd, Logga samtal, Hoppa över. */
 export function StepActions({ step, compact = false }: { step: NextStep; compact?: boolean }) {
   const { pending, run } = useRun();
-  const [dialog, setDialog] = useState<"call" | "not_now" | null>(null);
+  const [dialog, setDialog] = useState<"call" | null>(null);
   const gmail = step.threadId ? `https://mail.google.com/mail/u/0/#all/${step.threadId}` : null;
 
   const handle = (action: PartnerAction, label: string, until?: string) =>
@@ -108,7 +115,10 @@ export function StepActions({ step, compact = false }: { step: NextStep; compact
           <Button size="sm" variant="outline" disabled={pending} onClick={() => handle("call", "ring upp i dag")}>
             <PhoneCall /> Ring upp
           </Button>
-          <Button size="sm" variant="outline" disabled={pending} onClick={() => setDialog("not_now")}>
+          <Button size="sm" variant="outline" disabled={pending} onClick={() => {
+              const until = inThreeMonthsIso();
+              handle("not_now", `vilande, följs upp ${formatDate(until)}`, until);
+            }}>
             Inte nu
           </Button>
           <Button size="sm" variant="ghost" disabled={pending} onClick={() => handle("no", "avslutad")}>
@@ -145,53 +155,8 @@ export function StepActions({ step, compact = false }: { step: NextStep; compact
         )
       )}
 
-      <NotNowDialog
-        open={dialog === "not_now"}
-        name={step.name}
-        pending={pending}
-        onClose={() => setDialog(null)}
-        onSave={(until) => handle("not_now", `vilande till ${formatDate(until)}`, until)}
-      />
       {dialog === "call" && <CallDialog step={step} onClose={() => setDialog(null)} />}
     </div>
-  );
-}
-
-function NotNowDialog({
-  open,
-  name,
-  pending,
-  onClose,
-  onSave,
-}: {
-  open: boolean;
-  name: string;
-  pending: boolean;
-  onClose: () => void;
-  onSave: (until: string) => void;
-}) {
-  const [until, setUntil] = useState(tomorrowIso());
-  return (
-    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Inte nu – {name}</DialogTitle>
-          <DialogDescription>Partnern vilar till datumet. Då dyker steget &quot;Ny kontakt med något nytt&quot; upp.</DialogDescription>
-        </DialogHeader>
-        <div className="space-y-1.5">
-          <Label htmlFor="nn-until">Hör av dig igen</Label>
-          <Input id="nn-until" type="date" min={tomorrowIso()} value={until} onChange={(e) => setUntil(e.target.value)} />
-        </div>
-        <DialogFooter>
-          <Button variant="ghost" onClick={onClose}>
-            Avbryt
-          </Button>
-          <Button disabled={pending || !until} onClick={() => onSave(until)}>
-            Spara
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
   );
 }
 
@@ -206,7 +171,7 @@ function CallDialog({ step, onClose }: { step: NextStep; onClose: () => void }) 
   const { pending, run } = useRun();
   const [notes, setNotes] = useState("");
   const [result, setResult] = useState<(typeof RESULTS)[number]["value"]>("continue");
-  const [until, setUntil] = useState(tomorrowIso());
+  const [until, setUntil] = useState(inThreeMonthsIso());
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
