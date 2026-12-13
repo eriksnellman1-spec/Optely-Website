@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarClock, CircleCheck, Clock, MessageSquareReply, Phone } from "lucide-react";
+import { CalendarClock, CircleCheck, Clock, Hourglass, MessageSquareReply, Phone, Reply } from "lucide-react";
 
 import { formatDate } from "@/lib/format";
 import type { ActionCounts } from "@/lib/queries/dashboard";
@@ -48,9 +48,9 @@ function Tile({
 }
 
 /** Överst på Översikt: det som behöver göras nu. */
-export function ActionNow({ data }: { data: ActionCounts }) {
+export function ActionNow({ data, yourTurn = 0, waiting = 0 }: { data: ActionCounts; yourTurn?: number; waiting?: number }) {
   const { replies, calls, overdue, meetings } = data;
-  const total = replies + calls + overdue.length + meetings;
+  const total = replies + calls + overdue.length + meetings + yourTurn;
 
   return (
     <section aria-label="Behöver åtgärdas nu" className="rounded-lg border border-border bg-surface">
@@ -62,11 +62,13 @@ export function ActionNow({ data }: { data: ActionCounts }) {
           </span>
         )}
       </header>
-      <div className="grid grid-cols-2 gap-2 p-4 md:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2 p-4 md:grid-cols-3">
         <Tile href="#svar" icon={MessageSquareReply} label="Svar att behandla" value={replies} hint="Bolag och partner" tone="green" />
         <Tile href="/ringpass" icon={Phone} label="Samtal i dag" value={calls} hint="Ringkö + uppföljning" tone="blue" />
         <Tile href="#forsenat" icon={Clock} label="Försenade steg" value={overdue.length} hint="Mejl och möten" tone="yellow" />
         <Tile href="#svar" icon={CalendarClock} label="Möten i dag" value={meetings} hint="Bokade" tone="blue" />
+        <Tile href="#konversationer" icon={Reply} label="Din tur" value={yourTurn} hint="De har svarat, du inte än" tone="green" />
+        <Tile href="#konversationer" icon={Hourglass} label="Väntar på svar" value={waiting} hint="Du har svarat, de är tysta" tone="blue" />
       </div>
       {overdue.length > 0 && (
         <div id="forsenat" className="scroll-mt-20 border-t border-border">

@@ -276,6 +276,63 @@ export type Database = {
           },
         ]
       }
+      conversations: {
+        Row: {
+          id: string
+          company_id: string | null
+          partner_id: string | null
+          contact_id: string | null
+          email: string | null
+          state: string
+          last_in_at: string | null
+          last_out_at: string | null
+          last_in_text: string | null
+          ai_category: string | null
+          ai_priority: number
+          ai_summary: string | null
+          ai_referral: string | null
+          remind_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          company_id?: string | null
+          partner_id?: string | null
+          contact_id?: string | null
+          email?: string | null
+          state?: string
+          last_in_at?: string | null
+          last_out_at?: string | null
+          last_in_text?: string | null
+          ai_category?: string | null
+          ai_priority?: number
+          ai_summary?: string | null
+          ai_referral?: string | null
+          remind_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          company_id?: string | null
+          partner_id?: string | null
+          contact_id?: string | null
+          email?: string | null
+          state?: string
+          last_in_at?: string | null
+          last_out_at?: string | null
+          last_in_text?: string | null
+          ai_category?: string | null
+          ai_priority?: number
+          ai_summary?: string | null
+          ai_referral?: string | null
+          remind_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       context_entries: {
         Row: {
           content: string
@@ -969,6 +1026,7 @@ export type Database = {
           attempt: number | null
           company_id: string | null
           coldmail_step: number | null
+          conversation_step: number | null
           completed_at: string | null
           contact_id: string | null
           created_at: string
@@ -987,6 +1045,7 @@ export type Database = {
           attempt?: number | null
           company_id?: string | null
           coldmail_step?: number | null
+          conversation_step?: number | null
           completed_at?: string | null
           contact_id?: string | null
           created_at?: string
@@ -1005,6 +1064,7 @@ export type Database = {
           attempt?: number | null
           company_id?: string | null
           coldmail_step?: number | null
+          conversation_step?: number | null
           completed_at?: string | null
           contact_id?: string | null
           created_at?: string
@@ -1109,6 +1169,33 @@ export type Database = {
       }
     }
     Views: {
+      conversation_list: {
+        Row: {
+          id: string | null
+          company_id: string | null
+          partner_id: string | null
+          name: string | null
+          kind: string | null
+          offer: string | null
+          contact_name: string | null
+          email: string | null
+          state: string | null
+          last_in_at: string | null
+          last_out_at: string | null
+          last_in_text: string | null
+          ai_category: string | null
+          ai_summary: string | null
+          ai_referral: string | null
+          remind_at: string | null
+          next_task_id: string | null
+          next_task_title: string | null
+          next_task_type: string | null
+          next_task_due: string | null
+          ai_priority: number | null
+          next_task_step: number | null
+        }
+        Relationships: []
+      }
       dormant_due: {
         Row: {
           company_id: string | null
@@ -1401,6 +1488,10 @@ export type Database = {
       overview_metrics: {
         Args: { p_offer?: string; p_weeks?: number }
         Returns: Json
+      }
+      conversation_outbound: {
+        Args: { p_company?: string; p_partner?: string; p_at?: string }
+        Returns: string
       }
       dormant_export: {
         Args: { p_offer?: string }
