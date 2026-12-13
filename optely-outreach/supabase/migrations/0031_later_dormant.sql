@@ -13,6 +13,7 @@ declare
   v_phone text;
   v_contact uuid;
   v_am text := coalesce(public.ringpass_setting('am'), '09:00');
+  v_rem date;
 begin
   select * into v from public.conversations where id = p_conv;
   if not found then return; end if;
@@ -28,13 +29,16 @@ begin
     else
       select pa.name into v_name from public.partners pa where pa.id = v.partner_id;
     end if;
+    -- 90 dagar fram, flyttat till måndag om det blir helg.
+    v_rem := v_day + 90;
+    v_rem := v_rem + case extract(isodow from v_rem) when 6 then 2 when 7 then 1 else 0 end;
     update public.conversations
-       set state = 'snoozed', remind_at = v_day + 90, updated_at = now()
+       set state = 'snoozed', remind_at = v_rem, updated_at = now()
      where id = p_conv;
     insert into public.tasks (type, title, description, priority, company_id, partner_id, contact_id, due_at, conversation_step)
     values ('follow_up', 'Vilande: nytt kort mejl till ' || v_name,
             'De skulle återkomma om det blev aktuellt. Tre månader har gått.', 3,
-            v.company_id, v.partner_id, v_contact, public.helsinki_at(v_day + 90, '09:00'), 99);
+            v.company_id, v.partner_id, v_contact, public.helsinki_at(v_rem, '09:00'), 99);
     return;
   end if;
 
