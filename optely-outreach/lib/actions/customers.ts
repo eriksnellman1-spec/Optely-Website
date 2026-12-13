@@ -40,3 +40,25 @@ export async function saveSbaBookings(input: { companyId: string; month: string;
   revalidatePath("/customers");
   return { ok: true, data: undefined };
 }
+
+/** Belopp (€) på bolagets senaste affär, t.ex. vad en kund betalat. Tomt = inget belopp. */
+export async function setDealValue(companyId: string, value: number | null): Promise<ActionResult> {
+  if (value !== null && (!Number.isFinite(value) || value < 0)) return { ok: false, error: "Ogiltigt belopp." };
+  const supabase = await createClient();
+  const { data: deal, error: readError } = await supabase
+    .from("deals")
+    .select("id")
+    .eq("company_id", companyId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (readError) return { ok: false, error: "Kunde inte läsa affären." };
+  if (!deal) return { ok: false, error: "Bolaget har ingen affär än." };
+  const { error } = await supabase
+    .from("deals")
+    .update({ value_eur: value === null ? null : Math.round(value * 100) / 100 })
+    .eq("id", deal.id);
+  if (error) return { ok: false, error: "Kunde inte spara beloppet." };
+  revalidatePath("/", "layout");
+  return { ok: true, data: undefined };
+}
