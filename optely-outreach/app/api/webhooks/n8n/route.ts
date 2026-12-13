@@ -14,7 +14,9 @@ import { verifyWebhookSecret } from "@/lib/webhooks";
  *   gmail.message – ett mejl från Eriks Gmail (n8n). Skickat till eller mottaget från en partner
  *                   loggas i partner_emails (+ check-in). Övriga mejl ignoreras.
  *   coldmail.event – kall e-post (Smartlead via n8n): { event: sent|reply|bounce|unsubscribe, email,
- *                   business_id, step, subject, message_id, campaign, occurred_at }. Se log_coldmail_event.
+ *                   business_id, step, subject, message_id, campaign, occurred_at, text?, ai? }. Se log_coldmail_event.
+ *   mailbox.message – ett mejl Erik skickat från en Smartlead-inkorg (IMAP via n8n): { direction: 'sent', to, date }.
+ *                   Startar uppföljningen efter Eriks svar. Se log_mailbox_message.
  * Övriga typer loggas bara.
  */
 export async function POST(request: NextRequest) {
@@ -63,6 +65,16 @@ export async function POST(request: NextRequest) {
 
   if (eventType === "coldmail.event" && payload && typeof payload === "object" && !Array.isArray(payload)) {
     const { data: result, error: logError } = await supabase.rpc("log_coldmail_event", { p: payload });
+    await supabase
+      .from("webhook_events")
+      .update(logError ? { error: logError.message } : { processed_at: new Date().toISOString() })
+      .eq("id", data.id);
+    if (logError) return NextResponse.json({ ok: false, error: "process_failed" }, { status: 500 });
+    return NextResponse.json({ ok: true, id: data.id, result });
+  }
+
+  if (eventType === "mailbox.message" && payload && typeof payload === "object" && !Array.isArray(payload)) {
+    const { data: result, error: logError } = await supabase.rpc("log_mailbox_message", { p: payload });
     await supabase
       .from("webhook_events")
       .update(logError ? { error: logError.message } : { processed_at: new Date().toISOString() })

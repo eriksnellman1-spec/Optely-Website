@@ -1489,6 +1489,10 @@ export type Database = {
         Args: { p_offer?: string; p_weeks?: number }
         Returns: Json
       }
+      log_mailbox_message: {
+        Args: { p: Json }
+        Returns: Json
+      }
       conversation_outbound: {
         Args: { p_company?: string; p_partner?: string; p_at?: string }
         Returns: string
