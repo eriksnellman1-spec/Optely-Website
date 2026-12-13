@@ -15,11 +15,11 @@ import {
 } from "lucide-react";
 
 import { LogLinkedinButton, OfferChanger } from "@/components/contacts/company-actions";
+import { StatusPicker } from "@/components/contacts/status-picker";
 import { OfferBadge } from "@/components/offer/offer-badge";
 import { EmptyState } from "@/components/ui/empty-state";
-import { StatusDot } from "@/components/ui/status-dot";
 import { formatDateTime, formatRelative } from "@/lib/format";
-import { CALL_OUTCOME_LABEL, COMPANY_STATUS, DEAL_STAGE_LABEL } from "@/lib/labels";
+import { CALL_OUTCOME_LABEL, DEAL_STAGE_LABEL } from "@/lib/labels";
 import type { IdParams } from "@/lib/page-types";
 import { createClient } from "@/lib/supabase/server";
 import { cn } from "@/lib/utils";
@@ -76,7 +76,6 @@ export default async function CompanyPage({ params }: { params: IdParams }) {
   const contacts = contactsRes.data ?? [];
   const activities = activitiesRes.data ?? [];
   const deal = dealRes.data;
-  const status = COMPANY_STATUS[c.status];
   const contactName = (cid: string | null) => {
     const k = contacts.find((x) => x.id === cid);
     return k ? [k.first_name, k.last_name].filter(Boolean).join(" ") : null;
@@ -97,9 +96,7 @@ export default async function CompanyPage({ params }: { params: IdParams }) {
             {[c.industry, c.employees ? `${c.employees} anställda` : null, c.city].filter(Boolean).join(" · ")}
           </p>
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <span className="inline-flex items-center gap-2">
-              <StatusDot tone={status.tone} /> {status.label}
-            </span>
+            <StatusPicker companyId={c.id} status={c.status} className="text-sm" />
             {deal && (
               <span className="text-muted-foreground">
                 Affär: {DEAL_STAGE_LABEL[deal.stage]}

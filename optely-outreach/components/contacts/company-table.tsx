@@ -12,15 +12,14 @@ import {
   type DeleteRequest,
 } from "@/components/bulk/delete-confirm";
 
+import { StatusPicker } from "@/components/contacts/status-picker";
 import { OfferBadge } from "@/components/offer/offer-badge";
-import { StatusDot } from "@/components/ui/status-dot";
 import {
   deleteCompanies,
   deleteCompaniesMatching,
   type CompanyFilter,
 } from "@/lib/actions/delete";
 import { formatDateTime, formatRelative } from "@/lib/format";
-import { COMPANY_STATUS } from "@/lib/labels";
 import type { Tables } from "@/lib/supabase/types";
 import { cn } from "@/lib/utils";
 
@@ -149,7 +148,6 @@ export function CompanyTable({
           </thead>
           <tbody>
             {companies.map((c) => {
-              const status = c.status ? COMPANY_STATUS[c.status] : null;
               return (
                 <tr
                   key={c.id}
@@ -207,18 +205,7 @@ export function CompanyTable({
                     {c.city ?? "–"}
                   </td>
                   <td className="px-3">
-                    {status && (
-                      <span className="inline-flex items-center gap-2 text-xs">
-                        <StatusDot tone={status.tone} />
-                        <span
-                          className={cn(
-                            status.tone === "brand" && "text-brand",
-                          )}
-                        >
-                          {status.label}
-                        </span>
-                      </span>
-                    )}
+                    {c.id && <StatusPicker companyId={c.id} status={c.status} />}
                   </td>
                   <td className="px-3 text-right font-mono text-muted-foreground tabular-nums @max-3xl:hidden">
                     {c.contact_count ?? 0}

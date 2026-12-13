@@ -59,3 +59,34 @@ export async function moveDealStage(companyId: string, stage: DealStage): Promis
   revalidatePath("/", "layout");
   return { ok: true, data: undefined };
 }
+
+const COMPANY_STATUSES = [
+  "new", "in_sequence", "replied", "meeting_booked", "meeting_done", "solution_shown",
+  "quote_sent", "customer", "nurture", "no", "do_not_contact", "with_partner",
+] as const;
+export type CompanyStatus = (typeof COMPANY_STATUSES)[number];
+
+/**
+ * Manuell statusändring, t.ex. för att rätta en felklickning. Kontakta ej-flaggan följer
+ * statusen så att ett bolag kan tas tillbaka från Kontakta ej. Returnerar förra statusen (för Ångra).
+ */
+export async function setCompanyStatus(
+  companyId: string,
+  status: CompanyStatus,
+): Promise<ActionResult<{ previous: CompanyStatus }>> {
+  if (!COMPANY_STATUSES.includes(status)) return { ok: false, error: "Okänd status." };
+  const supabase = await createClient();
+  const { data: before, error: readError } = await supabase
+    .from("companies")
+    .select("status")
+    .eq("id", companyId)
+    .single();
+  if (readError || !before) return { ok: false, error: "Bolaget finns inte." };
+  const { error } = await supabase
+    .from("companies")
+    .update({ status, do_not_contact: status === "do_not_contact" })
+    .eq("id", companyId);
+  if (error) return { ok: false, error: "Kunde inte ändra status." };
+  revalidatePath("/", "layout");
+  return { ok: true, data: { previous: before.status as CompanyStatus } };
+}
