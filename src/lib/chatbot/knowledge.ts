@@ -47,7 +47,7 @@ ${sv.meta.description}
 - E-post: erik@optely.eu
 - Telefon: +358 44 971 8103
 - Webbplats: https://www.optely.eu (kontaktsida: https://www.optely.eu/contact)
-- Kunder och referenser: Tyre Center, Ab Seamex Oy, V-Lift, Olea IT, Holmängs Trävaruhandel, Brejk Ekonomitjänster, OD Center
+- Kunder och referenser: Tyre Center, Ab Seamex Oy, V-Lift, Olea IT, Holmängs Trävaruhandel, OD Center, MetallTek Wiklund, Weboksi
 
 # Tjänster
 ${services}

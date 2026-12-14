@@ -6,7 +6,8 @@ const logos = [
   "V-Lift",
   "Olea IT",
   "Holmängs Trävaruhandel",
-  "Brejk Ekonomitjänster",
+  "MetallTek Wiklund",
+  "Weboksi",
   "OD Center",
 ];
 
