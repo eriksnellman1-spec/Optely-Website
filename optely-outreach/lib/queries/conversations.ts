@@ -5,7 +5,12 @@ import type { createClient } from "@/lib/supabase/server";
 
 type Client = Awaited<ReturnType<typeof createClient>>;
 
-export type ConversationState = "your_turn" | "waiting" | "snoozed" | "dormant" | "closed";
+export type ConversationState =
+  | "your_turn"
+  | "waiting"
+  | "snoozed"
+  | "dormant"
+  | "closed";
 
 export type ConversationItem = {
   id: string;
@@ -28,6 +33,10 @@ export type ConversationItem = {
   nextTaskTitle: string | null;
   nextTaskDue: string | null;
   nextTaskType: string | null;
+  /** Den Smartlead-inkorg kontakten svarade till (svaret skickas därifrån). */
+  inbox: string | null;
+  /** Svarsförslag från agenten, bara när det väntar på att skickas. */
+  draft: { subject: string; body: string } | null;
 };
 
 export type ConversationData = {
@@ -37,11 +46,14 @@ export type ConversationData = {
 };
 
 /** "Din tur" och "Väntar på svar" (konversationer efter att någon svarat). */
-export async function loadConversations(supabase: Client, offer: OfferFilter): Promise<ConversationData> {
+export async function loadConversations(
+  supabase: Client,
+  offer: OfferFilter,
+): Promise<ConversationData> {
   let q = supabase
     .from("conversation_list")
     .select("*")
-    .in("state", ["your_turn", "waiting", "snoozed"])
+    .or("state.in.(your_turn,waiting,snoozed),draft_status.eq.pending")
     .order("last_in_at", { ascending: false })
     .limit(200);
   if (offer !== "all") q = q.eq("offer", offer);
@@ -70,17 +82,35 @@ export async function loadConversations(supabase: Client, offer: OfferFilter): P
       nextTaskTitle: r.next_task_title,
       nextTaskDue: r.next_task_due,
       nextTaskType: r.next_task_type,
+      inbox: r.inbox,
+      draft:
+        r.draft_status === "pending" && r.draft_body
+          ? {
+              subject:
+                r.draft_subject ??
+                (r.in_subject
+                  ? `Re: ${r.in_subject.replace(/^(re|sv|vs):\s*/i, "")}`
+                  : "Re:"),
+              body: r.draft_body,
+            }
+          : null,
     }));
 
   const byPrio = (a: ConversationItem, b: ConversationItem) =>
-    a.priority - b.priority || (b.lastInAt ?? "").localeCompare(a.lastInAt ?? "");
+    a.priority - b.priority ||
+    (b.lastInAt ?? "").localeCompare(a.lastInAt ?? "");
   return {
-    yourTurn: items.filter((i) => i.state === "your_turn").sort(byPrio),
+    // Ett väntande svarsförslag visas under Din tur tills det är skickat, även för nej tack och "hör av dig i mars".
+    yourTurn: items
+      .filter((i) => i.state === "your_turn" || i.draft)
+      .sort(byPrio),
     waiting: items
       .filter((i) => i.state === "waiting")
-      .sort((a, b) => (a.nextTaskDue ?? "9").localeCompare(b.nextTaskDue ?? "9")),
+      .sort((a, b) =>
+        (a.nextTaskDue ?? "9").localeCompare(b.nextTaskDue ?? "9"),
+      ),
     snoozed: items
-      .filter((i) => i.state === "snoozed")
+      .filter((i) => i.state === "snoozed" && !i.draft)
       .sort((a, b) => (a.remindAt ?? "").localeCompare(b.remindAt ?? "")),
   };
 }
