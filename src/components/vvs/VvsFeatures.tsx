@@ -14,7 +14,7 @@ export default function VvsFeatures() {
       <div className="mx-auto max-w-7xl">
         {/* What is VVS */}
         <ScrollReveal className="mb-20 text-center">
-          <h2 className="mb-6 font-syne text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+          <h2 className="mb-6 font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
             {t("what_title")}
           </h2>
           <p className="mx-auto max-w-3xl font-dm text-lg text-muted leading-relaxed">
@@ -31,7 +31,7 @@ export default function VvsFeatures() {
                 <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
                   <Icon className="text-accent" size={22} />
                 </div>
-                <h3 className="mb-3 font-syne text-lg font-bold text-white">
+                <h3 className="mb-3 font-display text-lg font-semibold tracking-tight text-ink">
                   {t(`${key}_title`)}
                 </h3>
                 <p className="font-dm text-sm leading-relaxed text-muted">

@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Optely — AI Consulting & Automation in Jakobstad, Finland",
-    "description": "Optely is an AI consulting and automation company in Jakobstad helping businesses across Finland work smarter with AI — automation, chatbots and AI customer service, advice, AI training and custom AI solutions."
+    "title": "Optely — AI and automation for businesses in Ostrobothnia",
+    "description": "I automate the manual work that eats your hours: software that talks to each other, reports that do themselves and AI that answers customers. First version within 14 days. Jakobstad, Finland."
   },
   "nav": {
     "home": "Home",
     "services": "Services",
     "about": "About Optely",
-    "process": "Process",
+    "process": "How it works",
     "vvs": "The HVAC Generator",
     "contact": "Contact",
-    "cta": "Book a call",
+    "cta": "Book a free call",
     "nav_select": "Choose page",
     "cases": "Case studies"
   },
@@ -142,21 +142,25 @@
     "error": "Something went wrong. Please try again."
   },
   "faq": {
-    "title": "Frequently Asked Questions",
+    "title": "Frequently asked questions",
     "sub": "Answers to what you're wondering",
-    "q1": "How quickly will we see results?",
-    "a1": "Most clients see measurable results within 2–6 weeks after implementation. Simpler automations can have an effect from day one.",
-    "q2": "Is our data secure?",
-    "a2": "Absolutely. I follow GDPR and handle all data with strict confidentiality. I never use your data for training AI models without explicit permission.",
+    "q1": "How fast do we get something that works?",
+    "a1": "A first working version within 14 days of starting. Simpler automations are often up and running sooner than that.",
+    "q2": "Is our data safe?",
+    "a2": "Yes. I follow GDPR, only use the data that's needed, and your data is never used to train AI models. We go through data security before we start.",
     "q3": "What does it cost?",
-    "a3": "The price varies depending on the scope of the project. I always offer a free introductory call and a clear price proposal before the project starts.",
-    "q4": "How do I contact you?",
-    "a4": "You can book a call directly via my booking calendar, send an email to erik@optely.eu, or fill in the contact form on this page.",
-    "q5": "How does a collaboration with you work?",
-    "a5": "I always start with a needs analysis, develop a proposal, and then begin implementation. Throughout the project you have me as your contact person."
+    "a3": "Most projects cost €500–3,000. You get a written proposal with a price before anything starts, so you know exactly what you pay and what you get back.",
+    "q4": "Do we have to change software or learn something new?",
+    "a4": "No. I build on the software you already use, such as your POS, Excel, Google Sheets and email. You work as before, without the manual work.",
+    "q5": "How does working together go?",
+    "a5": "A free 15-minute call, then a written proposal with a price. If you say yes, I build the solution, you test it and I show you how it works. I'm your only contact all the way.",
+    "q6": "We're a small business. Is it worth it for us?",
+    "a6": "Often most of all for small businesses, where the same person sells, calculates and invoices. Try the calculator on the home page. If it doesn't pay off, I'll tell you in the call.",
+    "q7": "What happens if something stops working?",
+    "a7": "You reach me directly by phone and email. How support and changes are handled is written into the proposal, so nothing comes as a surprise."
   },
   "footer": {
-    "tagline": "AI partner for tomorrow's businesses",
+    "tagline": "AI and automation for businesses in Ostrobothnia. Less manual work, more time for what makes you money.",
     "nav_heading": "Navigation",
     "contact_heading": "Contact",
     "services": "Services",
@@ -231,5 +235,164 @@
     "title": "Case studies",
     "sub": "How I've helped my customers – real projects and results.",
     "all": "See all case studies"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "AI and automation for businesses in Ostrobothnia",
+      "title_1": "Stop doing the same work",
+      "title_accent": "twice.",
+      "sub": "I connect the software you already use and let AI handle what you type in, calculate and compile by hand today. You get the hours back, and I do all the work.",
+      "cta_primary": "Book a free call",
+      "cta_primary_note": "15 min, no obligation",
+      "cta_secondary": "Calculate what manual work costs",
+      "trust_1": "8 businesses have hired Optely",
+      "trust_2": "Reply within 24 h",
+      "trust_3": "No new software",
+      "flow_title": "What an automation looks like",
+      "flow_1": "New order in the POS",
+      "flow_2": "Costs are fetched",
+      "flow_3": "Margin is calculated",
+      "flow_4": "Spreadsheet updates",
+      "flow_done": "Done, with no manual work",
+      "flow_badge": "Every night, automatically"
+    },
+    "trust": {
+      "title": "Businesses that have already hired Optely"
+    },
+    "stats": {
+      "s1_value": "710",
+      "s1_label": "used products at OD Center get their profitability calculated automatically",
+      "s2_value": "55%",
+      "s2_label": "of Finnish enterprises used AI in spring 2026, up 17 percentage points in a year",
+      "s2_source": "Statistics Finland",
+      "s3_value": "14 days",
+      "s3_label": "from start to a first working version",
+      "s4_value": "1 contact",
+      "s4_label": "You always talk directly to me, from the first call to the finished solution",
+      "source_label": "Source"
+    },
+    "problem": {
+      "eyebrow": "Sound familiar?",
+      "title": "Hours disappear into work no customer pays for",
+      "p1_title": "The same numbers are typed in twice",
+      "p1_desc": "Orders, customers and prices are moved between the POS, Excel and accounting by hand.",
+      "p2_title": "The report takes half a day",
+      "p2_desc": "Every month, numbers are collected from several places and pasted together into a report.",
+      "p3_title": "The calculation is redone again and again",
+      "p3_desc": "What a product or a job actually earns is only known once someone has sat down and done the maths.",
+      "p4_title": "Enquiries are left waiting",
+      "p4_desc": "Customers who get in touch in the evening get a reply the next day, if someone has the time.",
+      "conclusion": "It's not your people. It's that the computer isn't doing what it's good at."
+    },
+    "solutions": {
+      "eyebrow": "What I do",
+      "title": "I let the computer do the boring part, so you can do what makes you money",
+      "s1_title": "Software that talks to each other",
+      "s1_desc": "Data moves by itself between POS, web shop, Excel and accounting. Nobody types anything twice.",
+      "s1_example": "E.g. POS system → spreadsheet",
+      "s2_title": "Reports and calculations that do themselves",
+      "s2_desc": "The monthly report, profitability per product or quote basis is ready when you get to work.",
+      "s2_example": "E.g. ad report written by AI",
+      "s3_title": "AI that answers and sorts",
+      "s3_desc": "Customer questions get answered instantly, around the clock, and what matters reaches the right person.",
+      "s3_example": "E.g. chatbot on your website",
+      "s4_title": "Advice and training",
+      "s4_desc": "Not sure where to start? I go through your business and show where AI pays off most, in euros.",
+      "s4_example": "E.g. assessment + plan",
+      "read_more": "Read more"
+    },
+    "cases": {
+      "eyebrow": "Real projects",
+      "title": "What I have built for local businesses",
+      "all": "See all case studies",
+      "read": "Read how",
+      "c1_metric": "710 products",
+      "c1_metric_label": "calculated automatically",
+      "c1_client": "OD Center, Bosund",
+      "c2_metric": "From templates",
+      "c2_metric_label": "railings and stairs in Fusion",
+      "c2_client": "Metal company, Jakobstad",
+      "c3_metric": "Every month",
+      "c3_metric_label": "the report writes itself",
+      "c3_client": "Marketing agency"
+    },
+    "testimonials": {
+      "title": "What customers say",
+      "q1": "Optely built an automation that connects our Tehden POS to a spreadsheet and automatically calculates the added value of our used products. It saves us manual work.",
+      "q1_author": "Bertil",
+      "q1_company": "OD Center (translated)",
+      "q2": "Optely provides fast and thorough service throughout the process. They developed solutions tailored to our needs, which made the implementation efficient and smooth.",
+      "q2_author": "Jonathan Koivuniemi",
+      "q2_company": "Tyre Center (translated)",
+      "q3": "Optely is a young and innovative company where the service mindset and expertise are what stand out.",
+      "q3_author": "Alex Byggmästar",
+      "q3_company": "Ab Seamex Oy (translated)"
+    },
+    "calc": {
+      "eyebrow": "Do the maths",
+      "title": "What does manual work cost you per year?",
+      "sub": "Move the sliders. Most people are surprised.",
+      "people": "People doing repetitive manual work",
+      "hours": "Hours per person per week",
+      "rate": "Cost per hour (salary + overheads)",
+      "weeks_note": "Based on 46 working weeks per year.",
+      "result_label": "Manual work costs you",
+      "per_year": "per year",
+      "hours_label": "hours per year",
+      "half_label": "If half is automated, you save",
+      "lead_title": "Want to know which hours can be automated?",
+      "lead_sub": "Leave your email and I'll send 3 concrete suggestions for your business within 24 h. Free.",
+      "lead_email": "Your email",
+      "lead_company": "Company (optional)",
+      "lead_submit": "Send me the suggestions",
+      "lead_sending": "Sending...",
+      "lead_success": "Thanks! I'll be in touch within 24 hours.",
+      "lead_error": "Something went wrong. Email me at erik@optely.eu.",
+      "lead_privacy": "No spam. I only use the address to reply to you."
+    },
+    "process": {
+      "eyebrow": "How it works",
+      "title": "Three steps, and you don't need to know anything about AI",
+      "s1_title": "Free call, 15 minutes",
+      "s1_desc": "You tell me what takes time. I tell you honestly whether automating it pays off, and what it would save.",
+      "s2_title": "Proposal with a clear price",
+      "s2_desc": "You get a written proposal: what I build, what it costs and what you get back. No surprises.",
+      "s3_title": "I build, you use it",
+      "s3_desc": "First working version within 14 days. Everything connects to the software you already use, and I show you how it works."
+    },
+    "about": {
+      "eyebrow": "Who am I?",
+      "title": "Hi, I'm Erik.",
+      "p1": "I run Optely from Larsmo and build automations and AI solutions for businesses in Ostrobothnia. I'm not a big agency. You always talk directly to me, and I'm the one who builds.",
+      "p2": "I don't believe in AI for its own sake. What counts is whether you get time and money back. If it doesn't pay off, I'll tell you.",
+      "point1": "Local, works in Swedish, Finnish and English",
+      "point2": "Builds on the software you already use",
+      "point3": "Reply within 24 hours",
+      "cta": "More about me"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "What you want to know before booking"
+    },
+    "final": {
+      "eyebrow": "Next step",
+      "title": "15 minutes can save you hundreds of hours",
+      "sub": "Pick a time that suits you. You'll find out whether automation pays off for you, even if you never hire me.",
+      "bullets_1": "Free and without obligation",
+      "bullets_2": "Concrete ideas already in the call",
+      "bullets_3": "An honest answer if it doesn't pay off",
+      "or": "Prefer to write?",
+      "form_name": "Name",
+      "form_contact": "Email or phone",
+      "form_message": "What takes time for you today?",
+      "form_submit": "Send",
+      "form_sending": "Sending...",
+      "form_success": "Thanks! I'll be in touch within 24 hours.",
+      "form_error": "Something went wrong. Email me at erik@optely.eu.",
+      "direct": "Or call directly"
+    },
+    "sticky": {
+      "cta": "Book a free call"
+    }
   }
 }

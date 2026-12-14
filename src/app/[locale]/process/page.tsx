@@ -1,7 +1,8 @@
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
-import HowWeWork from "@/components/home/HowWeWork";
+import FAQ from "@/components/home/FAQ";
+import FinalCTA from "@/components/home/FinalCTA";
 import ProcessSteps from "@/components/home/ProcessSteps";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { OG_IMAGE, localeNames, buildCanonical, buildAlternates } from "@/lib/seo";
@@ -35,13 +36,14 @@ function ProcessContent() {
   const t = useTranslations("process_page");
   return (
     <div className="min-h-screen bg-bg pt-28">
-      <ScrollReveal className="px-6 pb-2 text-center">
-        <h1 className="font-syne text-5xl font-extrabold text-white md:text-6xl">
+      <ScrollReveal className="px-6 pt-8">
+        <h1 className="mx-auto max-w-7xl font-display text-5xl font-semibold tracking-tight text-ink md:text-6xl">
           {t("heading")}
         </h1>
       </ScrollReveal>
-      <HowWeWork />
       <ProcessSteps />
+      <FAQ />
+      <FinalCTA />
     </div>
   );
 }

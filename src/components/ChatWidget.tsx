@@ -138,14 +138,14 @@ export default function ChatWidget() {
         <div
           role="dialog"
           aria-label={t.title}
-          className="fixed bottom-24 right-4 z-[60] flex h-[min(560px,calc(100vh-8rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface shadow-2xl sm:right-6"
+          className="fixed bottom-24 right-4 z-[60] flex h-[min(560px,calc(100vh-8rem))] w-[calc(100vw-2rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-ink/10 bg-surface shadow-2xl sm:right-6"
         >
-          <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <div className="flex items-center justify-between border-b border-ink/10 px-4 py-3">
             <div>
-              <div className="font-syne text-sm font-bold text-white">{t.title}</div>
+              <div className="font-display text-sm font-semibold tracking-tight text-ink">{t.title}</div>
               <div className="font-dm text-xs text-muted">{t.subtitle}</div>
             </div>
-            <button onClick={() => setOpen(false)} aria-label={t.close} className="text-muted hover:text-white">
+            <button onClick={() => setOpen(false)} aria-label={t.close} className="text-muted hover:text-ink">
               <X size={18} />
             </button>
           </div>
@@ -155,7 +155,7 @@ export default function ChatWidget() {
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
                 <div
                   className={`max-w-[85%] whitespace-pre-wrap break-words rounded-2xl px-3 py-2 font-dm text-sm leading-relaxed ${
-                    m.role === "user" ? "bg-accent text-white" : "bg-white/[0.06] text-white/90"
+                    m.role === "user" ? "bg-accent text-white" : "bg-ink/[0.06] text-white/90"
                   }`}
                 >
                   <Linkified value={m.content} />
@@ -164,7 +164,7 @@ export default function ChatWidget() {
             ))}
             {loading && (
               <div className="flex justify-start">
-                <div className="flex gap-1 rounded-2xl bg-white/[0.06] px-3 py-3">
+                <div className="flex gap-1 rounded-2xl bg-ink/[0.06] px-3 py-3">
                   {[0, 1, 2].map((i) => (
                     <span
                       key={i}
@@ -182,7 +182,7 @@ export default function ChatWidget() {
               e.preventDefault();
               send();
             }}
-            className="border-t border-white/10 p-3"
+            className="border-t border-ink/10 p-3"
           >
             <div className="flex items-end gap-2">
               <textarea
@@ -197,7 +197,7 @@ export default function ChatWidget() {
                 rows={1}
                 maxLength={2000}
                 placeholder={t.placeholder}
-                className="max-h-28 flex-1 resize-none rounded-xl border border-white/10 bg-bg px-3 py-2 font-dm text-sm text-white outline-none placeholder:text-muted focus:border-accent"
+                className="max-h-28 flex-1 resize-none rounded-xl border border-ink/10 bg-bg px-3 py-2 font-dm text-sm text-ink outline-none placeholder:text-muted focus:border-accent"
               />
               <button
                 type="submit"

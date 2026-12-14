@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Optely — Tekoälykonsultointi ja AI-automaatio | Pietarsaari, Suomi",
-    "description": "Optely on pietarsaarelainen tekoälykonsultointi- ja automaatioyritys, joka auttaa yrityksiä koko Suomessa toimimaan älykkäämmin tekoälyn avulla — automatisointi, chatbotit ja AI-asiakaspalvelu, neuvonta, tekoälykoulutus ja räätälöidyt tekoälyratkaisut."
+    "title": "Optely — Tekoälyä ja automaatiota Pohjanmaan yrityksille",
+    "description": "Automatisoin käsityön, joka syö tuntejanne: toisiinsa yhdistetyt ohjelmat, itsestään valmistuvat raportit ja asiakkaille vastaava tekoäly. Ensimmäinen versio 14 päivässä. Pietarsaari."
   },
   "nav": {
     "home": "Koti",
     "services": "Palvelut",
     "about": "Tietoa Optelystä",
-    "process": "Prosessi",
+    "process": "Näin se toimii",
     "vvs": "The HVAC Generator",
     "contact": "Yhteystiedot",
-    "cta": "Varaa tapaaminen",
+    "cta": "Varaa ilmainen puhelu",
     "nav_select": "Valitse sivu",
     "cases": "Asiakastarinat"
   },
@@ -142,21 +142,25 @@
     "error": "Jotain meni pieleen. Yritä uudelleen."
   },
   "faq": {
-    "title": "Usein kysytyt kysymykset",
-    "sub": "Vastauksia mieltäsi askarruttaviin kysymyksiin",
-    "q1": "Kuinka nopeasti näemme tuloksia?",
-    "a1": "Useimmat asiakkaat näkevät mitattavia tuloksia 2–6 viikon kuluessa käyttöönotosta. Yksinkertaisemmat automaatiot voivat tuottaa vaikutusta jo ensimmäisestä päivästä.",
-    "q2": "Onko datamme turvassa?",
-    "a2": "Ehdottomasti. Noudatan GDPR:ää ja käsittelen kaikki tiedot tiukalla luottamuksellisuudella. En koskaan käytä tietojasi AI-mallien kouluttamiseen ilman nimenomaista lupaa.",
+    "title": "Usein kysyttyä",
+    "sub": "Vastauksia kysymyksiisi",
+    "q1": "Kuinka nopeasti saamme jotain toimivaa?",
+    "a1": "Ensimmäinen toimiva versio 14 päivän sisällä aloituksesta. Yksinkertaisemmat automaatiot ovat usein käytössä nopeamminkin.",
+    "q2": "Onko tietomme turvassa?",
+    "a2": "Kyllä. Noudatan GDPR:ää, käytän vain tarvittavaa dataa, eikä teidän tietojanne koskaan käytetä tekoälymallien kouluttamiseen. Käymme tietoturvan läpi jo ennen aloitusta.",
     "q3": "Mitä se maksaa?",
-    "a3": "Hinta vaihtelee projektin laajuuden mukaan. Tarjoan aina ilmaisen esittelypuhelun ja selkeän hintaehdotuksen ennen projektin aloittamista.",
-    "q4": "Miten otan teihin yhteyttä?",
-    "a4": "Voit varata puhelun suoraan varauskalenteristani, lähettää sähköpostia osoitteeseen erik@optely.eu tai täyttää tämän sivun yhteydenottolomakkeen.",
-    "q5": "Miten yhteistyö teidän kanssanne toimii?",
-    "a5": "Aloitan aina tarveanalyysillä, laadin ehdotuksen ja aloitan sitten käyttöönoton. Koko projektin ajan olen sinun yhteyshenkilösi."
+    "a3": "Useimmat projektit maksavat 500–3 000 €. Saat kirjallisen ehdotuksen hintoineen ennen kuin mitään aloitetaan, joten tiedät tarkalleen, mitä maksat ja mitä saat takaisin.",
+    "q4": "Pitääkö meidän vaihtaa ohjelmia tai opetella jotain uutta?",
+    "a4": "Ei. Rakennan jo käyttämienne ohjelmien päälle, esimerkiksi kassajärjestelmän, Excelin, Google Sheetsin ja sähköpostin. Työskentelette kuten ennenkin, mutta ilman käsityötä.",
+    "q5": "Miten yhteistyö etenee?",
+    "a5": "Ilmainen 15 minuutin puhelu ja sen jälkeen kirjallinen ehdotus hintoineen. Jos sanot kyllä, rakennan ratkaisun, te testaatte sen ja näytän, miten se toimii. Olen ainoa yhteyshenkilösi koko matkan.",
+    "q6": "Olemme pieni yritys. Kannattaako se meille?",
+    "a6": "Usein eniten juuri pienille yrityksille, joissa sama henkilö myy, laskee ja laskuttaa. Kokeile laskuria etusivulla. Jos se ei kannata, sanon sen jo puhelussa.",
+    "q7": "Mitä tapahtuu, jos jokin lakkaa toimimasta?",
+    "a7": "Tavoitat minut suoraan puhelimella ja sähköpostilla. Tuen ja muutosten hoitaminen kirjataan ehdotukseen, joten mikään ei tule yllätyksenä."
   },
   "footer": {
-    "tagline": "AI-kumppani tulevaisuuden yrityksille",
+    "tagline": "Tekoälyä ja automaatiota Pohjanmaan yrityksille. Vähemmän käsityötä, enemmän aikaa sille, mistä saatte rahaa.",
     "nav_heading": "Navigointi",
     "contact_heading": "Yhteystiedot",
     "services": "Palvelut",
@@ -231,5 +235,164 @@
     "title": "Asiakastarinat",
     "sub": "Näin olen auttanut asiakkaitani – todellisia projekteja ja tuloksia.",
     "all": "Katso kaikki asiakastarinat"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Tekoälyä ja automaatiota Pohjanmaan yrityksille",
+      "title_1": "Lopeta saman työn tekeminen",
+      "title_accent": "kahteen kertaan.",
+      "sub": "Yhdistän ohjelmat, joita jo käytätte, ja annan tekoälyn hoitaa sen, mitä nyt kirjoitatte, lasketette ja kokoatte käsin. Saatte tunnit takaisin, ja minä teen kaiken työn.",
+      "cta_primary": "Varaa ilmainen puhelu",
+      "cta_primary_note": "15 min, ei sitoumuksia",
+      "cta_secondary": "Laske, mitä käsityö maksaa",
+      "trust_1": "8 yritystä on käyttänyt Optelya",
+      "trust_2": "Vastaus 24 tunnissa",
+      "trust_3": "Ei uusia ohjelmia",
+      "flow_title": "Tältä automaatio näyttää",
+      "flow_1": "Uusi tilaus kassassa",
+      "flow_2": "Kulut haetaan",
+      "flow_3": "Kate lasketaan",
+      "flow_4": "Taulukko päivittyy",
+      "flow_done": "Valmis, ilman käsityötä",
+      "flow_badge": "Joka yö, automaattisesti"
+    },
+    "trust": {
+      "title": "Yritykset, jotka ovat jo käyttäneet Optelya"
+    },
+    "stats": {
+      "s1_value": "710",
+      "s1_label": "OD Centerin käytettyä tuotetta, joiden kannattavuus lasketaan automaattisesti",
+      "s2_value": "55 %",
+      "s2_label": "suomalaisista yrityksistä käytti tekoälyä keväällä 2026, 17 prosenttiyksikköä enemmän kuin vuotta aiemmin",
+      "s2_source": "Tilastokeskus",
+      "s3_value": "14 päivää",
+      "s3_label": "aloituksesta ensimmäiseen toimivaan versioon",
+      "s4_value": "1 yhteyshenkilö",
+      "s4_label": "Puhut aina suoraan minun kanssani, ensimmäisestä puhelusta valmiiseen ratkaisuun",
+      "source_label": "Lähde"
+    },
+    "problem": {
+      "eyebrow": "Kuulostaako tutulta?",
+      "title": "Tunnit katoavat työhön, josta yksikään asiakas ei maksa",
+      "p1_title": "Samat luvut kirjoitetaan kahteen kertaan",
+      "p1_desc": "Tilauksia, asiakkaita ja hintoja siirretään käsin kassan, Excelin ja kirjanpidon välillä.",
+      "p2_title": "Raportti vie puoli päivää",
+      "p2_desc": "Joka kuukausi luvut kerätään useasta paikasta ja liimataan yhteen raportiksi.",
+      "p3_title": "Laskelma tehdään yhä uudelleen",
+      "p3_desc": "Mitä tuote tai työ oikeasti jättää katetta, selviää vasta kun joku istuu alas ja laskee.",
+      "p4_title": "Yhteydenotot jäävät odottamaan",
+      "p4_desc": "Illalla yhteyttä ottavat asiakkaat saavat vastauksen vasta seuraavana päivänä, jos joku ehtii.",
+      "conclusion": "Vika ei ole henkilöstössä. Vika on siinä, ettei tietokone tee sitä, missä se on hyvä."
+    },
+    "solutions": {
+      "eyebrow": "Mitä teen",
+      "title": "Annan tietokoneen hoitaa tylsät työt, jotta te voitte tehdä sitä, mistä saatte rahaa",
+      "s1_title": "Ohjelmat, jotka keskustelevat keskenään",
+      "s1_desc": "Tieto siirtyy itsestään kassan, verkkokaupan, Excelin ja kirjanpidon välillä. Kukaan ei kirjoita mitään kahteen kertaan.",
+      "s1_example": "Esim. kassajärjestelmä → taulukko",
+      "s2_title": "Raportit ja laskelmat, jotka tekevät itsensä",
+      "s2_desc": "Kuukausiraportti, tuotekohtainen kannattavuus tai tarjouspohja on valmis, kun tulet töihin.",
+      "s2_example": "Esim. tekoälyn kirjoittama mainosraportti",
+      "s3_title": "Tekoäly, joka vastaa ja lajittelee",
+      "s3_desc": "Asiakkaiden kysymyksiin vastataan heti, ympäri vuorokauden, ja tärkeät asiat päätyvät oikealle henkilölle.",
+      "s3_example": "Esim. chatbot verkkosivuilla",
+      "s4_title": "Neuvontaa ja koulutusta",
+      "s4_desc": "Etkö tiedä, mistä aloittaa? Käyn toimintanne läpi ja näytän, missä tekoäly tuottaa eniten, euroissa.",
+      "s4_example": "Esim. kartoitus + suunnitelma",
+      "read_more": "Lue lisää"
+    },
+    "cases": {
+      "eyebrow": "Oikeita projekteja",
+      "title": "Tätä olen rakentanut alueen yrityksille",
+      "all": "Katso kaikki asiakastarinat",
+      "read": "Lue miten",
+      "c1_metric": "710 tuotetta",
+      "c1_metric_label": "lasketaan automaattisesti",
+      "c1_client": "OD Center, Bosund",
+      "c2_metric": "Mallista",
+      "c2_metric_label": "kaiteet ja portaat Fusionissa",
+      "c2_client": "Metalliyritys, Pietarsaari",
+      "c3_metric": "Joka kuukausi",
+      "c3_metric_label": "raportti kirjoittaa itsensä",
+      "c3_client": "Markkinointitoimisto"
+    },
+    "testimonials": {
+      "title": "Asiakkaat kertovat",
+      "q1": "Optely rakensi automaation, joka yhdistää Tehden-kassamme laskentataulukkoon ja laskee käytettyjen tuotteidemme arvonnousun automaattisesti. Se säästää meiltä käsityötä.",
+      "q1_author": "Bertil",
+      "q1_company": "OD Center (käännös)",
+      "q2": "Optelyn palvelu on nopeaa ja kattavaa koko prosessin ajan. He kehittivät tarpeisiimme sopivia ratkaisuja, mikä teki käyttöönotosta tehokkaan ja sujuvan.",
+      "q2_author": "Jonathan Koivuniemi",
+      "q2_company": "Tyre Center (käännös)",
+      "q3": "Optely on nuori ja innovatiivinen yritys, jonka palveluasenne ja osaaminen erottuvat edukseen.",
+      "q3_author": "Alex Byggmästar",
+      "q3_company": "Ab Seamex Oy (käännös)"
+    },
+    "calc": {
+      "eyebrow": "Laske itse",
+      "title": "Mitä käsityö maksaa teille vuodessa?",
+      "sub": "Liikuta liukusäätimiä. Useimmat yllättyvät.",
+      "people": "Henkilöt, jotka tekevät toistuvaa käsityötä",
+      "hours": "Tunnit henkilöä kohden viikossa",
+      "rate": "Tuntikustannus (palkka + sivukulut)",
+      "weeks_note": "Laskettu 46 työviikolla vuodessa.",
+      "result_label": "Käsityö maksaa teille",
+      "per_year": "vuodessa",
+      "hours_label": "tuntia vuodessa",
+      "half_label": "Jos puolet automatisoidaan, säästätte",
+      "lead_title": "Haluatko tietää, mitkä tunnit voi automatisoida?",
+      "lead_sub": "Jätä sähköpostisi, niin lähetän 3 konkreettista ehdotusta juuri teidän toimintaanne 24 tunnin sisällä. Ilmaiseksi.",
+      "lead_email": "Sähköpostisi",
+      "lead_company": "Yritys (valinnainen)",
+      "lead_submit": "Lähetä ehdotukset",
+      "lead_sending": "Lähetetään...",
+      "lead_success": "Kiitos! Otan yhteyttä 24 tunnin sisällä.",
+      "lead_error": "Jokin meni pieleen. Lähetä sähköpostia: erik@optely.eu.",
+      "lead_privacy": "Ei roskapostia. Käytän osoitetta vain vastatakseni sinulle."
+    },
+    "process": {
+      "eyebrow": "Näin se toimii",
+      "title": "Kolme vaihetta, eikä sinun tarvitse osata tekoälystä mitään",
+      "s1_title": "Ilmainen puhelu, 15 minuuttia",
+      "s1_desc": "Kerrot, mikä vie aikaa. Kerron rehellisesti, kannattaako sen automatisointi ja mitä se säästäisi.",
+      "s2_title": "Ehdotus selkeällä hinnalla",
+      "s2_desc": "Saat kirjallisen ehdotuksen: mitä rakennan, mitä se maksaa ja mitä saatte takaisin. Ei yllätyksiä.",
+      "s3_title": "Minä rakennan, te käytätte",
+      "s3_desc": "Ensimmäinen toimiva versio 14 päivässä. Kaikki kytketään ohjelmiin, joita jo käytätte, ja näytän, miten se toimii."
+    },
+    "about": {
+      "eyebrow": "Kuka olen?",
+      "title": "Hei, olen Erik.",
+      "p1": "Pyöritän Optelya Luodosta ja rakennan automaatioita ja tekoälyratkaisuja pohjalaisille yrityksille. En ole iso toimisto. Puhut aina suoraan minun kanssani, ja minä olen se, joka rakentaa.",
+      "p2": "En usko tekoälyyn tekoälyn vuoksi. Ratkaisevaa on, saatteko aikaa ja rahaa takaisin. Jos se ei kannata, sanon sen.",
+      "point1": "Paikallinen, palvelee suomeksi, ruotsiksi ja englanniksi",
+      "point2": "Rakentaa jo käyttämienne ohjelmien päälle",
+      "point3": "Vastaus 24 tunnissa",
+      "cta": "Lisää minusta"
+    },
+    "faq": {
+      "eyebrow": "Usein kysyttyä",
+      "title": "Mitä haluat tietää ennen varaamista"
+    },
+    "final": {
+      "eyebrow": "Seuraava askel",
+      "title": "15 minuuttia voi säästää satoja tunteja",
+      "sub": "Valitse sopiva aika. Saat tietää, kannattaako automatisointi teillä, vaikka et koskaan palkkaisi minua.",
+      "bullets_1": "Ilmainen ja ilman sitoumuksia",
+      "bullets_2": "Konkreettisia ideoita jo puhelussa",
+      "bullets_3": "Rehellinen vastaus, jos se ei kannata",
+      "or": "Kirjoitatko mieluummin?",
+      "form_name": "Nimi",
+      "form_contact": "Sähköposti tai puhelin",
+      "form_message": "Mikä vie teillä aikaa tänään?",
+      "form_submit": "Lähetä",
+      "form_sending": "Lähetetään...",
+      "form_success": "Kiitos! Otan yhteyttä 24 tunnin sisällä.",
+      "form_error": "Jokin meni pieleen. Lähetä sähköpostia: erik@optely.eu.",
+      "direct": "Tai soita suoraan"
+    },
+    "sticky": {
+      "cta": "Varaa ilmainen puhelu"
+    }
   }
 }

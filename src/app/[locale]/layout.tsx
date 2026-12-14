@@ -2,10 +2,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { syne, dmSans, jetbrainsMono } from "@/lib/fonts";
+import { display, serif, dmSans, jetbrainsMono } from "@/lib/fonts";
 import Navbar from "@/components/navigation/Navbar";
 import Footer from "@/components/shared/Footer";
-import CursorGlow from "@/components/shared/CursorGlow";
 import ChatWidget from "@/components/ChatWidget";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_URL, OG_IMAGE, localeNames, buildCanonical, buildAlternates } from "@/lib/seo";
@@ -111,7 +110,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${display.variable} ${serif.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script
@@ -119,9 +118,8 @@ export default async function LocaleLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
         />
       </head>
-      <body className="bg-bg text-white antialiased">
+      <body className="bg-bg text-ink antialiased">
         <NextIntlClientProvider messages={messages}>
-          <CursorGlow />
           <Navbar />
           <main>{children}</main>
           <Footer />

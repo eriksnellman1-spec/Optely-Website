@@ -1,7 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -10,27 +9,56 @@ interface ScrollRevealProps {
   direction?: "up" | "left" | "right" | "none";
 }
 
+/**
+ * Fades content in as it scrolls into view. Content is visible in the server HTML;
+ * only elements that start below the fold are hidden (after hydration) and revealed,
+ * so nothing stays invisible if JavaScript is slow or off.
+ */
 export default function ScrollReveal({
   children,
   className = "",
   delay = 0,
   direction = "up",
 }: ScrollRevealProps) {
-  const initial = {
-    opacity: 0,
-    y: direction === "up" ? 24 : 0,
-    x: direction === "left" ? -24 : direction === "right" ? 24 : 0,
-  };
+  const ref = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState<"static" | "hidden" | "shown">("static");
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    setState("hidden");
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setState("shown");
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -80px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const offset =
+    direction === "up" ? "translate3d(0,24px,0)" : direction === "left" ? "translate3d(-24px,0,0)" : direction === "right" ? "translate3d(24px,0,0)" : "none";
 
   return (
-    <motion.div
-      initial={initial}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+    <div
+      ref={ref}
       className={className}
+      style={
+        state === "static"
+          ? undefined
+          : {
+              opacity: state === "shown" ? 1 : 0,
+              transform: state === "shown" ? "none" : offset,
+              transition: `opacity 0.6s cubic-bezier(0.21,0.47,0.32,0.98) ${delay}s, transform 0.6s cubic-bezier(0.21,0.47,0.32,0.98) ${delay}s`,
+            }
+      }
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

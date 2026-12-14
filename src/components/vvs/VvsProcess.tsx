@@ -20,7 +20,7 @@ export default function VvsProcess() {
     <section className="bg-bg py-24 px-6">
       <div className="mx-auto max-w-2xl">
         <ScrollReveal className="mb-16 text-center">
-          <h2 className="font-syne text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl md:text-5xl">
             {t("process_title")}
           </h2>
         </ScrollReveal>
@@ -33,12 +33,12 @@ export default function VvsProcess() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="w-full rounded-2xl border border-white/[0.06] bg-surface/80 p-6"
+                className="w-full rounded-2xl border border-ink/[0.06] bg-surface/80 p-6"
               >
                 <div className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">
                   0{i + 1}
                 </div>
-                <div className="mb-1 font-syne text-lg font-bold text-white">
+                <div className="mb-1 font-display text-lg font-semibold tracking-tight text-ink">
                   {t(step.key)}
                 </div>
                 <div className="font-dm text-sm text-muted">{t(step.descKey)}</div>
@@ -55,7 +55,7 @@ export default function VvsProcess() {
 
         {/* CTA */}
         <ScrollReveal delay={0.4} className="mt-16 rounded-2xl border border-accent/20 bg-accent/10 p-6 sm:p-10 text-center">
-          <h3 className="mb-3 font-syne text-2xl font-bold text-white">
+          <h3 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">
             {t("cta_title")}
           </h3>
           <p className="mb-6 font-dm text-muted">{t("cta_sub")}</p>
@@ -63,7 +63,7 @@ export default function VvsProcess() {
             href="https://calendly.com/optelyofficial/15min"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue-lg"
+            className="inline-block rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
           >
             {t("cta_btn")}
           </a>

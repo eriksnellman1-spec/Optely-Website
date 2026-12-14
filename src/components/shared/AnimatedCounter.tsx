@@ -53,7 +53,7 @@ export default function AnimatedCounter({
 
   return (
     <div ref={ref} className="flex flex-col items-center gap-1">
-      <div className="font-syne text-4xl font-extrabold text-white">
+      <div className="font-display text-4xl font-semibold tracking-tight text-ink">
         {prefix}
         {count}
         {suffix}

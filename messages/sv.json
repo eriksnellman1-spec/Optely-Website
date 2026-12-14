@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "Optely — AI-konsult & AI-automation i Jakobstad, Finland",
-    "description": "Optely är ett AI-konsult- och automationsföretag i Jakobstad som hjälper företag i hela Finland att arbeta smartare med AI — automatisering, chattbottar och AI-kundservice, rådgivning, AI-utbildning och skräddarsydda AI-lösningar."
+    "title": "Optely — AI och automation för företag i Österbotten",
+    "description": "Jag automatiserar handarbetet som äter era timmar: program som pratar med varandra, rapporter som gör sig själva och AI som svarar kunder. Första version inom 14 dagar. Jakobstad, Finland."
   },
   "nav": {
     "home": "Hem",
     "services": "Tjänster",
     "about": "Om Optely",
-    "process": "Process",
+    "process": "Så går det till",
     "vvs": "The HVAC Generator",
     "contact": "Kontakt",
-    "cta": "Boka samtal",
+    "cta": "Boka gratis samtal",
     "nav_select": "Välj sida",
     "cases": "Kundcase"
   },
@@ -144,19 +144,23 @@
   "faq": {
     "title": "Vanliga frågor",
     "sub": "Svar på det du undrar",
-    "q1": "Hur snabbt ser vi resultat?",
-    "a1": "De flesta kunder ser mätbara resultat inom 2–6 veckor efter implementering. Enklare automatiseringar kan ge effekt redan dag ett.",
+    "q1": "Hur snabbt får vi något som fungerar?",
+    "a1": "Första fungerande version inom 14 dagar från start. Enklare automationer är ofta i gång snabbare än så.",
     "q2": "Är vår data säker?",
-    "a2": "Absolut. Jag följer GDPR och hanterar all data med strikt sekretess. Jag använder aldrig er data för träning av AI-modeller utan uttryckligt tillstånd.",
+    "a2": "Ja. Jag följer GDPR, använder bara den data som behövs och er data används aldrig för att träna AI-modeller. Vi går igenom datasäkerheten redan innan start.",
     "q3": "Vad kostar det?",
-    "a3": "Priset varierar beroende på projektets omfattning. Jag erbjuder alltid ett kostnadsfritt introduktionssamtal och ett tydligt prisförslag innan projektet startar.",
-    "q4": "Hur kontaktar jag er?",
-    "a4": "Du kan boka ett samtal direkt via min bokningskalender, skicka e-post till erik@optely.eu, eller fylla i kontaktformuläret på denna sida.",
-    "q5": "Hur går ett samarbete med er till?",
-    "a5": "Jag börjar alltid med en behovsanalys, tar fram ett förslag, och sätter sedan igång med implementeringen. Under hela projektet har du mig som din kontaktperson."
+    "a3": "De flesta projekt kostar 500–3 000 €. Du får ett skriftligt förslag med pris innan något startar, så du vet exakt vad du betalar och vad du får tillbaka.",
+    "q4": "Måste vi byta program eller lära oss något nytt?",
+    "a4": "Nej. Jag bygger på programmen ni redan använder, till exempel kassasystem, Excel, Google Sheets och e-post. Ni jobbar som förut, men slipper handarbetet.",
+    "q5": "Hur går ett samarbete till?",
+    "a5": "Ett gratis samtal på 15 minuter, sedan ett skriftligt förslag med pris. Säger du ja bygger jag lösningen, ni testar den och jag visar hur den fungerar. Du har mig som enda kontaktperson hela vägen.",
+    "q6": "Vi är ett litet företag. Lönar det sig för oss?",
+    "a6": "Ofta mest för små företag, där samma person både säljer, räknar och fakturerar. Räkna själv i kalkylatorn på startsidan. Lönar det sig inte säger jag det redan i samtalet.",
+    "q7": "Vad händer om något slutar fungera?",
+    "a7": "Du når mig direkt på telefon och e-post. Hur support och ändringar sköts skriver vi in i förslaget, så inget kommer som en överraskning."
   },
   "footer": {
-    "tagline": "AI-partner för framtidens företag",
+    "tagline": "AI och automation för företag i Österbotten. Mindre handarbete, mer tid för det ni tjänar pengar på.",
     "nav_heading": "Navigation",
     "contact_heading": "Kontakt",
     "services": "Tjänster",
@@ -231,5 +235,164 @@
     "title": "Kundcase",
     "sub": "Så har jag hjälpt mina kunder – riktiga projekt och resultat.",
     "all": "Se alla kundcase"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "AI och automation för företag i Österbotten",
+      "title_1": "Sluta göra samma jobb",
+      "title_accent": "två gånger.",
+      "sub": "Jag kopplar ihop programmen ni redan har och låter AI sköta det ni i dag skriver in, räknar och sammanställer för hand. Ni får tillbaka timmarna, och jag gör allt jobb.",
+      "cta_primary": "Boka ett gratis samtal",
+      "cta_primary_note": "15 min, utan förpliktelser",
+      "cta_secondary": "Räkna ut vad handarbetet kostar",
+      "trust_1": "8 företag har anlitat Optely",
+      "trust_2": "Svar inom 24 h",
+      "trust_3": "Inget programbyte",
+      "flow_title": "Så här ser en automation ut",
+      "flow_1": "Ny order i kassan",
+      "flow_2": "Kostnader hämtas",
+      "flow_3": "Bidraget räknas",
+      "flow_4": "Kalkylen uppdateras",
+      "flow_done": "Klart, utan handarbete",
+      "flow_badge": "Varje natt, automatiskt"
+    },
+    "trust": {
+      "title": "Företag som redan anlitat Optely"
+    },
+    "stats": {
+      "s1_value": "710",
+      "s1_label": "begagnade produkter hos OD Center får sin lönsamhet uträknad automatiskt",
+      "s2_value": "55 %",
+      "s2_label": "av finländska företag använde AI våren 2026, upp 17 procentenheter på ett år",
+      "s2_source": "Statistikcentralen",
+      "s3_value": "14 dagar",
+      "s3_label": "från start till en första fungerande version",
+      "s4_value": "1 kontakt",
+      "s4_label": "Du pratar alltid direkt med mig, från första samtal till färdig lösning",
+      "source_label": "Källa"
+    },
+    "problem": {
+      "eyebrow": "Känner du igen det här?",
+      "title": "Timmarna försvinner i jobb som ingen kund betalar för",
+      "p1_title": "Samma siffror skrivs in två gånger",
+      "p1_desc": "Order, kunder och priser förs över mellan kassa, Excel och bokföring för hand.",
+      "p2_title": "Rapporten tar en halv dag",
+      "p2_desc": "Varje månad samlas siffror från flera ställen och klistras ihop till en rapport.",
+      "p3_title": "Kalkylen räknas om och om igen",
+      "p3_desc": "Vad en produkt eller ett jobb egentligen lämnar i bidrag vet man först när någon satt sig och räknat.",
+      "p4_title": "Förfrågningar blir liggande",
+      "p4_desc": "Kunder som hör av sig på kvällen får svar först nästa dag, om någon hinner.",
+      "conclusion": "Det är inte personalen det är fel på. Det är att datorn inte gör det den är bra på."
+    },
+    "solutions": {
+      "eyebrow": "Vad jag gör",
+      "title": "Jag låter datorn göra det tråkiga, så ni kan göra det ni tjänar pengar på",
+      "s1_title": "Program som pratar med varandra",
+      "s1_desc": "Data flyttar sig själv mellan kassa, webbshop, Excel och bokföring. Ingen skriver in något två gånger.",
+      "s1_example": "Ex. kassasystem → kalkylark",
+      "s2_title": "Rapporter och kalkyler som gör sig själva",
+      "s2_desc": "Månadsrapporten, lönsamheten per produkt eller offertunderlaget är färdigt när du kommer till jobbet.",
+      "s2_example": "Ex. annonsrapport skriven av AI",
+      "s3_title": "AI som svarar och sorterar",
+      "s3_desc": "Frågor från kunder får svar direkt, dygnet runt, och det viktiga hamnar hos rätt person.",
+      "s3_example": "Ex. chattbot på hemsidan",
+      "s4_title": "Råd och utbildning",
+      "s4_desc": "Vet du inte var du ska börja? Jag går igenom verksamheten och visar var AI ger mest, i euro.",
+      "s4_example": "Ex. kartläggning + plan",
+      "read_more": "Läs mer"
+    },
+    "cases": {
+      "eyebrow": "Riktiga projekt",
+      "title": "Det här har jag byggt åt företag i trakten",
+      "all": "Se alla kundcase",
+      "c1_metric": "710 produkter",
+      "c1_metric_label": "räknas automatiskt",
+      "c2_metric": "Från mall",
+      "c2_metric_label": "räcken och trappor i Fusion",
+      "c3_metric": "Varje månad",
+      "c3_metric_label": "rapporten skriver sig själv",
+      "c1_client": "OD Center, Bosund",
+      "c2_client": "Metallföretag, Jakobstad",
+      "c3_client": "Marknadsföringsbyrå",
+      "read": "Läs hur"
+    },
+    "testimonials": {
+      "title": "Vad kunderna säger",
+      "q1": "Optely byggde en automation som kopplar vår Tehden-kassa till ett kalkylark och räknar ut värdeuppräkningen på våra begagnade produkter automatiskt. Det sparar oss manuellt arbete.",
+      "q1_author": "Bertil",
+      "q1_company": "OD Center",
+      "q2": "Optely har snabb och heltäckande service genom hela processen. De har tagit fram lösningar anpassade efter våra behov, vilket gjort implementeringen effektiv och smidig.",
+      "q2_author": "Jonathan Koivuniemi",
+      "q2_company": "Tyre Center",
+      "q3": "Optely är ett ungt och innovativt företag där servicekänslan och kompetensen är det som sticker ut.",
+      "q3_author": "Alex Byggmästar",
+      "q3_company": "Ab Seamex Oy"
+    },
+    "calc": {
+      "eyebrow": "Räkna själv",
+      "title": "Vad kostar handarbetet er per år?",
+      "sub": "Dra i reglagen. De flesta blir förvånade.",
+      "people": "Personer som gör återkommande handarbete",
+      "hours": "Timmar per person och vecka",
+      "rate": "Kostnad per timme (lön + bikostnader)",
+      "weeks_note": "Räknat på 46 arbetsveckor per år.",
+      "result_label": "Handarbetet kostar er",
+      "per_year": "per år",
+      "hours_label": "timmar per år",
+      "half_label": "Om hälften automatiseras sparar ni",
+      "lead_title": "Vill du veta vilka timmar som går att automatisera?",
+      "lead_sub": "Lämna din e-post så skickar jag 3 konkreta förslag för just er verksamhet inom 24 h. Gratis.",
+      "lead_email": "Din e-post",
+      "lead_company": "Företag (valfritt)",
+      "lead_submit": "Skicka mig förslagen",
+      "lead_sending": "Skickar...",
+      "lead_success": "Tack! Jag hör av mig inom 24 timmar.",
+      "lead_error": "Något gick fel. Mejla mig på erik@optely.eu.",
+      "lead_privacy": "Ingen spam. Jag använder bara adressen för att svara dig."
+    },
+    "process": {
+      "eyebrow": "Så går det till",
+      "title": "Tre steg, och du behöver inte kunna något om AI",
+      "s1_title": "Gratis samtal, 15 minuter",
+      "s1_desc": "Du berättar vad som tar tid. Jag säger ärligt om det lönar sig att automatisera, och vad det skulle spara.",
+      "s2_title": "Förslag med tydligt pris",
+      "s2_desc": "Du får ett skriftligt förslag: vad jag bygger, vad det kostar och vad ni får tillbaka. Inga överraskningar.",
+      "s3_title": "Jag bygger, ni använder",
+      "s3_desc": "Första fungerande version inom 14 dagar. Allt kopplas till programmen ni redan har, och jag visar hur det fungerar."
+    },
+    "about": {
+      "eyebrow": "Vem är jag?",
+      "title": "Hej, jag heter Erik.",
+      "p1": "Jag driver Optely från Larsmo och bygger automationer och AI-lösningar åt företag i Österbotten. Jag är ingen stor byrå. Du pratar alltid direkt med mig, och jag är den som bygger.",
+      "p2": "Jag tror inte på AI för AI:ns skull. Det som räknas är om ni får tillbaka tid och pengar. Lönar det sig inte, säger jag det.",
+      "point1": "Lokal, svarar på svenska, finska och engelska",
+      "point2": "Bygger på programmen ni redan har",
+      "point3": "Svar inom 24 timmar",
+      "cta": "Läs mer om mig"
+    },
+    "faq": {
+      "eyebrow": "Vanliga frågor",
+      "title": "Det du undrar innan du bokar"
+    },
+    "final": {
+      "eyebrow": "Nästa steg",
+      "title": "15 minuter kan spara er hundratals timmar",
+      "sub": "Välj en tid som passar. Du får veta om det lönar sig att automatisera hos er, även om du aldrig anlitar mig.",
+      "bullets_1": "Gratis och utan förpliktelser",
+      "bullets_2": "Konkreta förslag redan i samtalet",
+      "bullets_3": "Ärligt besked om det inte lönar sig",
+      "or": "Hellre skriva?",
+      "form_name": "Namn",
+      "form_contact": "E-post eller telefon",
+      "form_message": "Vad tar tid hos er i dag?",
+      "form_submit": "Skicka",
+      "form_sending": "Skickar...",
+      "form_success": "Tack! Jag hör av mig inom 24 timmar.",
+      "form_error": "Något gick fel. Mejla mig på erik@optely.eu.",
+      "direct": "Eller ring direkt"
+    },
+    "sticky": {
+      "cta": "Boka gratis samtal"
+    }
   }
 }

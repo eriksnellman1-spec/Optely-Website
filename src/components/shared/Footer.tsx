@@ -72,7 +72,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="font-dm text-sm text-muted transition-colors hover:text-white"
+                    className="font-dm text-sm text-muted transition-colors hover:text-ink"
                   >
                     {link.label}
                   </Link>
@@ -88,7 +88,7 @@ export default function Footer() {
             </h3>
             <div className="flex flex-col gap-3 font-dm text-sm text-muted">
               <div>
-                <div className="text-white">Erik Snellman</div>
+                <div className="text-ink">Erik Snellman</div>
                 <a
                   href="mailto:erik@optely.eu"
                   className="transition-colors hover:text-accent"
@@ -109,7 +109,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-border pt-8 md:flex-row">
           <p className="font-dm text-xs text-muted">
             © 2026 Optely. {t("rights")}{" "}
-            <Link href={`${prefix}/privacy`} className="underline transition-colors hover:text-white">
+            <Link href={`${prefix}/privacy`} className="underline transition-colors hover:text-ink">
               {t("privacy")}
             </Link>
           </p>

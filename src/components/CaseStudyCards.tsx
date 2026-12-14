@@ -16,10 +16,10 @@ export default function CaseStudyCards({ locale }: { locale: Locale }) {
             <div className="mb-3 font-mono text-xs uppercase tracking-widest text-accent-light">
               {caseStudyLabels[locale].label}
             </div>
-            <h3 className="mb-3 font-syne text-2xl font-bold text-white">{c.h1}</h3>
+            <h3 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">{c.h1}</h3>
             <p className="mb-6 flex-1 font-dm leading-relaxed text-muted">{c.intro}</p>
             {c.quote && (
-              <p className="mb-6 border-l-2 border-accent pl-4 font-dm text-sm italic text-white/80">
+              <p className="mb-6 border-l-2 border-accent pl-4 font-dm text-sm italic text-ink/80">
                 “{c.quote.text}” — {c.quote.author}
               </p>
             )}

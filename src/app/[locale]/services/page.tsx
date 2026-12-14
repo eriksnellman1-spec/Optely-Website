@@ -6,6 +6,7 @@ import { useLocale } from "next-intl";
 import { servicePages, servicePagePath, type Locale } from "@/lib/servicePages";
 import GlassCard from "@/components/shared/GlassCard";
 import ScrollReveal from "@/components/shared/ScrollReveal";
+import CtaBand from "@/components/shared/CtaBand";
 import { OG_IMAGE, localeNames, buildCanonical, buildAlternates } from "@/lib/seo";
 
 export async function generateMetadata({
@@ -80,10 +81,10 @@ function ServicesContent() {
   ];
 
   return (
-    <section className="min-h-screen bg-bg pt-28 pb-24 px-6">
+    <section className="min-h-screen bg-bg pt-28 px-6">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-4 text-center">
-          <h1 className="font-syne text-4xl font-extrabold text-white sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl md:text-6xl">
             {pt("title")}
           </h1>
         </ScrollReveal>
@@ -99,7 +100,7 @@ function ServicesContent() {
                 <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent/10">
                   <Icon className="text-accent" size={22} />
                 </div>
-                <h2 className="mb-3 font-syne text-2xl font-bold text-white">
+                <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">
                   {service.title}
                 </h2>
                 <p className="mb-6 font-dm text-muted leading-relaxed">
@@ -125,6 +126,9 @@ function ServicesContent() {
             );
           })}
         </div>
+      </div>
+      <div className="mt-24 -mx-6">
+        <CtaBand location="services" />
       </div>
     </section>
   );

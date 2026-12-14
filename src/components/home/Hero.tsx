@@ -1,241 +1,120 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
-import { useLocale } from "next-intl";
-import svMessages from "../../../messages/sv.json";
-import fiMessages from "../../../messages/fi.json";
-import enMessages from "../../../messages/en.json";
-import Particles, { initParticlesEngine } from "@tsparticles/react";
-import { loadSlim } from "@tsparticles/slim";
+import { ArrowRight, Check, ShoppingCart, Database, Calculator, FileSpreadsheet } from "lucide-react";
+import TrackedLink from "@/components/shared/TrackedLink";
 
-const container = {
-  hidden: {},
-  show: {
-    transition: { staggerChildren: 0.12 },
-  },
-};
+// CSS entrance animation (see globals.css), delay in seconds
+const fade = (delay: number) => ({ style: { animationDelay: `${delay}s` } });
 
-const word = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } },
-};
-
-function AnimatedHeadline({ text }: { text: string }) {
-  const words = text.split(" ");
+function FlowCard() {
+  const t = useTranslations("home.hero");
+  const steps = [
+    { icon: ShoppingCart, label: t("flow_1") },
+    { icon: Database, label: t("flow_2") },
+    { icon: Calculator, label: t("flow_3") },
+    { icon: FileSpreadsheet, label: t("flow_4") },
+  ];
   return (
-    <motion.span
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className="inline"
-    >
-      {words.map((w, i) => (
-        <motion.span key={i} variants={word} className="inline-block mr-[0.25em]">
-          {w}
-        </motion.span>
-      ))}
-    </motion.span>
-  );
-}
-
-// Same word layout as AnimatedHeadline, without animation, so hidden copies wrap identically
-function StaticHeadline({ text }: { text: string }) {
-  return (
-    <span className="inline">
-      {text.split(" ").map((w, i) => (
-        <span key={i} className="inline-block mr-[0.25em]">
-          {w}
+    <div className="relative rounded-3xl border border-border bg-surface p-6 shadow-lift sm:p-8">
+      <div className="mb-6 flex items-center justify-between">
+        <p className="font-dm text-sm font-semibold text-ink">{t("flow_title")}</p>
+        <span className="rounded-full bg-accent-soft px-3 py-1 font-dm text-xs font-semibold text-accent">
+          {t("flow_badge")}
         </span>
-      ))}
-    </span>
+      </div>
+      <ol className="relative flex flex-col gap-3">
+        <span className="absolute bottom-6 left-[19px] top-6 w-px bg-border" aria-hidden />
+        {steps.map((s, i) => (
+          <li
+            key={s.label}
+            style={{ animationDelay: `${0.5 + i * 0.35}s` }}
+            className="fade-up relative flex items-center gap-4 rounded-2xl border border-border bg-bg px-3 py-3"
+          >
+            <span className="relative z-10 flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-surface text-accent shadow-card">
+              <s.icon size={18} />
+            </span>
+            <span className="font-dm text-[15px] text-ink">{s.label}</span>
+            <span
+              style={{ animationDelay: `${0.75 + i * 0.35}s` }}
+              className="pop ml-auto flex h-6 w-6 items-center justify-center rounded-full bg-success/10 text-success"
+            >
+              <Check size={14} strokeWidth={3} />
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div
+        style={{ animationDelay: "2.1s" }}
+        className="fade-up mt-5 rounded-2xl bg-ink px-4 py-3 text-center font-dm text-sm font-semibold text-white"
+      >
+        {t("flow_done")}
+      </div>
+    </div>
   );
 }
 
 export default function Hero() {
-  const t = useTranslations("hero");
-  const locale = useLocale();
-  const prefix = locale === "sv" ? "" : `/${locale}`;
-  const [particlesInit, setParticlesInit] = useState(false);
-  // Start on the page's own language so the server-rendered <h1> matches the page
-  const [langIndex, setLangIndex] = useState(() =>
-    Math.max(0, ["sv", "fi", "en"].indexOf(locale))
-  );
-
-  const supportedHeadlines = [
-    {
-      h1: svMessages.hero.headline_1,
-      h2: svMessages.hero.headline_2,
-    },
-    {
-      h1: fiMessages.hero.headline_1,
-      h2: fiMessages.hero.headline_2,
-    },
-    {
-      h1: enMessages.hero.headline_1,
-      h2: enMessages.hero.headline_2,
-    },
-  ];
-
-  // The first headline is shown immediately (it's the page's largest element, so a fade-in
-  // would delay Largest Contentful Paint); only later language switches animate
-  const [rotated, setRotated] = useState(false);
-
-  useEffect(() => {
-    const id = setInterval(() => {
-      setRotated(true);
-      setLangIndex((i) => (i + 1) % supportedHeadlines.length);
-    }, 3500);
-    return () => clearInterval(id);
-  }, []);
-
-  // Decorative only: start the particle engine once the page is idle so it doesn't compete with first paint
-  useEffect(() => {
-    let cancelled = false;
-    const start = () => {
-      initParticlesEngine(async (engine) => {
-        await loadSlim(engine);
-      }).then(() => {
-        if (!cancelled) setParticlesInit(true);
-      });
-    };
-    const hasIdle = typeof window.requestIdleCallback === "function";
-    const id = hasIdle
-      ? window.requestIdleCallback(start, { timeout: 2000 })
-      : setTimeout(start, 1200);
-    return () => {
-      cancelled = true;
-      if (hasIdle) window.cancelIdleCallback(id as number);
-      else clearTimeout(id);
-    };
-  }, []);
+  const t = useTranslations("home.hero");
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-bg px-6 pt-24 text-center">
-      {/* Particles background */}
-      {particlesInit && (
-        <Particles
-          id="hero-particles"
-          className="absolute inset-0"
-          options={{
-            background: { color: { value: "transparent" } },
-            fpsLimit: 60,
-            interactivity: {
-              events: { onHover: { enable: true, mode: "repulse" } },
-              modes: { repulse: { distance: 80, duration: 0.4 } },
-            },
-            particles: {
-              color: { value: "#2563EB" },
-              links: {
-                color: "#2563EB",
-                distance: 130,
-                enable: true,
-                opacity: 0.25,
-                width: 1,
-              },
-              move: { enable: true, speed: 0.5, outModes: { default: "bounce" } },
-              number: { density: { enable: true }, value: 60 },
-              opacity: { value: 0.5 },
-              shape: { type: "circle" },
-              size: { value: { min: 1, max: 3 } },
-            },
-            detectRetina: true,
-          }}
-        />
-      )}
-
-      {/* Noise overlay */}
+    <section className="relative overflow-hidden px-6 pb-20 pt-32 sm:pt-40">
+      {/* Soft background accent */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.04]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: "200px 200px",
-        }}
+        aria-hidden
+        className="pointer-events-none absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full opacity-60 blur-3xl"
+        style={{ background: "radial-gradient(circle, #DCE3FF 0%, rgba(250,250,247,0) 70%)" }}
       />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
+        <div>
+          <p {...fade(0)} className="fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 font-dm text-sm text-muted">
+            <span className="h-2 w-2 rounded-full bg-success" />
+            {t("eyebrow")}
+          </p>
+          <h1 className="text-balance font-display text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.03em] text-ink sm:text-6xl lg:text-7xl">
+            {t("title_1")}{" "}
+            <span className="font-serif text-[1.08em] font-normal italic tracking-normal text-accent">
+              {t("title_accent")}
+            </span>
+          </h1>
+          <p {...fade(0.1)} className="fade-up mt-7 max-w-xl font-dm text-lg leading-relaxed text-muted sm:text-xl">
+            {t("sub")}
+          </p>
 
-      {/* Grid pattern */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(37,99,235,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.03) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
+          <div {...fade(0.2)} className="fade-up mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <TrackedLink
+              href="#boka"
+              event="cta_book_call"
+              location="hero"
+              className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition hover:-translate-y-0.5 hover:bg-[#1c37c4]"
+            >
+              {t("cta_primary")}
+              <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
+            </TrackedLink>
+            <TrackedLink
+              href="#kalkylator"
+              event="cta_calculator"
+              location="hero"
+              className="inline-flex items-center justify-center rounded-full border border-ink/15 bg-surface px-7 py-4 font-dm text-base font-medium text-ink transition hover:border-ink/40"
+            >
+              {t("cta_secondary")}
+            </TrackedLink>
+          </div>
+          <p {...fade(0.25)} className="fade-up mt-3 pl-2 font-dm text-sm text-muted">
+            {t("cta_primary_note")}
+          </p>
 
-      {/* Content */}
-      <div className="relative z-10 flex max-w-5xl flex-col items-center gap-8">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
-          <span className="font-mono text-xs text-accent-light">
-            {t("badge")}
-          </span>
-        </motion.div>
-
-        {/* Headline */}
-        {/* All languages share one grid cell so the height stays fixed at the tallest version;
-            only the visible one is the <h1>, so search engines see a single headline */}
-        <div className="grid font-syne text-3xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-          {supportedHeadlines.map((headline, i) => {
-            const active = i === langIndex;
-            const Tag = active ? "h1" : "div";
-            return (
-              <Tag
-                key={i}
-                aria-hidden={active ? undefined : true}
-                className={`[grid-area:1/1] ${active ? "" : "invisible"}`}
-              >
-                {active && rotated ? <AnimatedHeadline text={headline.h1} key={langIndex + "h1"} /> : <StaticHeadline text={headline.h1} />}
-                <br />
-                <span className="bg-gradient-to-r from-accent to-accent-light bg-clip-text text-transparent">
-                  {active && rotated ? <AnimatedHeadline text={headline.h2} key={langIndex + "h2"} /> : <StaticHeadline text={headline.h2} />}
-                </span>
-              </Tag>
-            );
-          })}
+          <ul {...fade(0.3)} className="fade-up mt-10 flex flex-wrap gap-x-6 gap-y-3 font-dm text-sm text-ink">
+            {[t("trust_1"), t("trust_2"), t("trust_3")].map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <Check size={16} className="text-success" strokeWidth={2.5} />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
 
-        {/* Sub */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="max-w-2xl font-dm text-lg text-muted md:text-xl"
-        >
-          {t("sub")}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="flex flex-col items-center gap-4 sm:flex-row"
-        >
-          <a
-            href="https://calendly.com/optelyofficial/15min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all duration-300 hover:bg-accent/90 hover:shadow-glow-blue-lg"
-          >
-            {t("cta_primary")}
-          </a>
-          <Link
-            href={`${prefix}/services`}
-            className="flex items-center gap-2 rounded-full border border-white/10 px-8 py-3.5 font-dm text-sm font-medium text-muted transition-all duration-200 hover:border-white/20 hover:text-white"
-          >
-            {t("cta_secondary")} →
-          </Link>
-        </motion.div>
-
+        <div {...fade(0.2)} className="fade-up">
+          <FlowCard />
+        </div>
       </div>
     </section>
   );

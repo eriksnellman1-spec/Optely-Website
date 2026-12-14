@@ -50,7 +50,7 @@ export default function VvsHero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15 }}
-          className="mb-6 font-syne text-4xl font-extrabold leading-tight text-white sm:text-5xl md:text-7xl"
+          className="mb-6 font-display text-4xl font-semibold tracking-tight leading-tight text-ink sm:text-5xl md:text-7xl"
         >
           {t("hero_title")}
         </motion.h1>
@@ -71,7 +71,7 @@ export default function VvsHero() {
           href="https://calendly.com/optelyofficial/15min"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-full bg-accent px-10 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue-lg"
+          className="inline-block rounded-full bg-accent px-10 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
         >
           {t("hero_cta")}
         </motion.a>
