@@ -292,6 +292,12 @@ export type Database = {
           ai_summary: string | null
           ai_referral: string | null
           remind_at: string | null
+          inbox: string | null
+          in_subject: string | null
+          draft_subject: string | null
+          draft_body: string | null
+          draft_status: string | null
+          draft_sent_at: string | null
           created_at: string
           updated_at: string
         }
@@ -310,6 +316,12 @@ export type Database = {
           ai_summary?: string | null
           ai_referral?: string | null
           remind_at?: string | null
+          inbox?: string | null
+          in_subject?: string | null
+          draft_subject?: string | null
+          draft_body?: string | null
+          draft_status?: string | null
+          draft_sent_at?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -328,6 +340,12 @@ export type Database = {
           ai_summary?: string | null
           ai_referral?: string | null
           remind_at?: string | null
+          inbox?: string | null
+          in_subject?: string | null
+          draft_subject?: string | null
+          draft_body?: string | null
+          draft_status?: string | null
+          draft_sent_at?: string | null
           created_at?: string
           updated_at?: string
         }
@@ -1193,6 +1211,11 @@ export type Database = {
           next_task_due: string | null
           ai_priority: number | null
           next_task_step: number | null
+          inbox: string | null
+          in_subject: string | null
+          draft_subject: string | null
+          draft_body: string | null
+          draft_status: string | null
         }
         Relationships: []
       }
