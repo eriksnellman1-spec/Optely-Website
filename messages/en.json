@@ -305,7 +305,7 @@
     },
     "cases": {
       "eyebrow": "Real projects",
-      "title": "What I have built for local businesses",
+      "title": "What I have built for businesses",
       "all": "See all case studies",
       "read": "Read how",
       "c1_metric": "710 products",
@@ -365,8 +365,8 @@
     "about": {
       "eyebrow": "Who am I?",
       "title": "Hi, I'm Erik.",
-      "p1": "I run Optely from Larsmo and build automations and AI solutions for businesses in Ostrobothnia. I'm not a big agency. You always talk directly to me, and I'm the one who builds.",
-      "p2": "I don't believe in AI for its own sake. What counts is whether you get time and money back. If it doesn't pay off, I'll tell you.",
+      "p1": "I run Optely from Larsmo and build automations and AI solutions for businesses in Ostrobothnia. You always talk directly to me, and I'm the one who builds.",
+      "p2": "I don't believe in AI for its own sake. What counts is whether you get time and money back.",
       "point1": "Local, works in Swedish, Finnish and English",
       "point2": "Builds on the software you already use",
       "point3": "Reply within 24 hours",

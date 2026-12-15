@@ -13,7 +13,6 @@ export default function FAQ() {
     <section className="px-6 py-24">
       <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <ScrollReveal>
-          <p className="mb-4 font-dm text-sm font-semibold uppercase tracking-[0.14em] text-accent">{h("eyebrow")}</p>
           <h2 className="font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl">
             {h("title")}
           </h2>

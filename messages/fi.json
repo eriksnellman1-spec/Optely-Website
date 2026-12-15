@@ -305,7 +305,7 @@
     },
     "cases": {
       "eyebrow": "Oikeita projekteja",
-      "title": "Tätä olen rakentanut alueen yrityksille",
+      "title": "Tätä olen rakentanut yrityksille",
       "all": "Katso kaikki asiakastarinat",
       "read": "Lue miten",
       "c1_metric": "710 tuotetta",
@@ -365,8 +365,8 @@
     "about": {
       "eyebrow": "Kuka olen?",
       "title": "Hei, olen Erik.",
-      "p1": "Pyöritän Optelya Luodosta ja rakennan automaatioita ja tekoälyratkaisuja pohjalaisille yrityksille. En ole iso toimisto. Puhut aina suoraan minun kanssani, ja minä olen se, joka rakentaa.",
-      "p2": "En usko tekoälyyn tekoälyn vuoksi. Ratkaisevaa on, saatteko aikaa ja rahaa takaisin. Jos se ei kannata, sanon sen.",
+      "p1": "Pyöritän Optelya Luodosta ja rakennan automaatioita ja tekoälyratkaisuja pohjalaisille yrityksille. Puhut aina suoraan minun kanssani, ja minä olen se, joka rakentaa.",
+      "p2": "En usko tekoälyyn tekoälyn vuoksi. Ratkaisevaa on, saatteko aikaa ja rahaa takaisin.",
       "point1": "Paikallinen, palvelee suomeksi, ruotsiksi ja englanniksi",
       "point2": "Rakentaa jo käyttämienne ohjelmien päälle",
       "point3": "Vastaus 24 tunnissa",

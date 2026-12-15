@@ -305,7 +305,7 @@
     },
     "cases": {
       "eyebrow": "Riktiga projekt",
-      "title": "Det här har jag byggt åt företag i trakten",
+      "title": "Det här har jag byggt åt företag",
       "all": "Se alla kundcase",
       "c1_metric": "710 produkter",
       "c1_metric_label": "räknas automatiskt",
@@ -365,8 +365,8 @@
     "about": {
       "eyebrow": "Vem är jag?",
       "title": "Hej, jag heter Erik.",
-      "p1": "Jag driver Optely från Larsmo och bygger automationer och AI-lösningar åt företag i Österbotten. Jag är ingen stor byrå. Du pratar alltid direkt med mig, och jag är den som bygger.",
-      "p2": "Jag tror inte på AI för AI:ns skull. Det som räknas är om ni får tillbaka tid och pengar. Lönar det sig inte, säger jag det.",
+      "p1": "Jag driver Optely från Larsmo och bygger automationer och AI-lösningar åt företag i Österbotten. Du pratar alltid direkt med mig, och jag är den som bygger.",
+      "p2": "Jag tror inte på AI för AI:ns skull. Det som räknas är om ni får tillbaka tid och pengar.",
       "point1": "Lokal, svarar på svenska, finska och engelska",
       "point2": "Bygger på programmen ni redan har",
       "point3": "Svar inom 24 timmar",

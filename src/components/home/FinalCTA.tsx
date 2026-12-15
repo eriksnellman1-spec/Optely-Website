@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Phone, Mail } from "lucide-react";
+import { Phone, Mail } from "lucide-react";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import BookingPicker from "@/components/home/BookingPicker";
 import { track } from "@/lib/track";
@@ -42,21 +42,10 @@ export default function FinalCTA() {
     <section id="boka" className="scroll-mt-24 px-6 py-24">
       <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <ScrollReveal>
-          <p className="mb-4 font-dm text-sm font-semibold uppercase tracking-[0.14em] text-accent">{t("eyebrow")}</p>
           <h2 className="text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
             {t("title")}
           </h2>
           <p className="mt-6 font-dm text-lg leading-relaxed text-muted">{t("sub")}</p>
-          <ul className="mt-8 flex flex-col gap-3">
-            {[t("bullets_1"), t("bullets_2"), t("bullets_3")].map((b) => (
-              <li key={b} className="flex items-center gap-3 font-dm text-ink">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-success/10 text-success">
-                  <Check size={14} strokeWidth={3} />
-                </span>
-                {b}
-              </li>
-            ))}
-          </ul>
 
           <div className="mt-12 rounded-3xl border border-border bg-surface p-6">
             <p className="font-display text-lg font-semibold text-ink">{t("or")}</p>

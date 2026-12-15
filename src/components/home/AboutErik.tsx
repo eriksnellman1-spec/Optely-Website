@@ -30,7 +30,6 @@ export default function AboutErik({ heading = "h2" }: { heading?: "h1" | "h2" })
           </div>
         </ScrollReveal>
         <ScrollReveal delay={0.1}>
-          <p className="mb-4 font-dm text-sm font-semibold uppercase tracking-[0.14em] text-accent">{t("eyebrow")}</p>
           <Heading className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{t("title")}</Heading>
           <p className="mt-6 font-dm text-lg leading-relaxed text-muted">{t("p1")}</p>
           <p className="mt-4 font-dm text-lg leading-relaxed text-muted">{t("p2")}</p>

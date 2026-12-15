@@ -24,7 +24,7 @@ export default function Solutions() {
   return (
     <section className="bg-surface px-6 py-24">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+        <SectionHeading title={t("title")} />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {cards.map((c, i) => (
             <ScrollReveal key={c.key} delay={i * 0.06}>
