@@ -13,7 +13,7 @@ export default function CaseStudyCards({ locale }: { locale: Locale }) {
         const c = cs.content[locale];
         return (
           <GlassCard key={cs.id} delay={i * 0.08} className="flex flex-col p-8">
-            <div className="mb-3 font-mono text-xs uppercase tracking-widest text-accent-light">
+            <div className="mb-3 font-mono text-xs text-accent-light">
               {caseStudyLabels[locale].label}
             </div>
             <h3 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">{c.h1}</h3>

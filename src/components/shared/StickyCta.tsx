@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { ArrowRight } from "lucide-react";
 import { track } from "@/lib/track";
 
 /** Mobile-only booking button that appears after the hero and hides at the booking section. */
@@ -30,9 +29,9 @@ export default function StickyCta() {
       <a
         href="#boka"
         onClick={() => track("cta_book_call", { location: "sticky_mobile" })}
-        className="flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-4 font-dm font-semibold text-white shadow-glow-blue"
+        className="flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-4 font-dm font-semibold text-white"
       >
-        {t("cta")} <ArrowRight size={18} />
+        {t("cta")}
       </a>
     </div>
   );
