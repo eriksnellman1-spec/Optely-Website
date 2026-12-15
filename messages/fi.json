@@ -158,7 +158,9 @@
     "q6": "Olemme pieni yritys. Kannattaako se meille?",
     "a6": "Usein eniten juuri pienille yrityksille, joissa sama henkilö myy, laskee ja laskuttaa. Kokeile laskuria etusivulla. Jos se ei kannata, sanon sen jo puhelussa.",
     "q7": "Mitä tapahtuu, jos jokin lakkaa toimimasta?",
-    "a7": "Tavoitat minut suoraan puhelimella ja sähköpostilla. Tuen ja muutosten hoitaminen kirjataan ehdotukseen, joten mikään ei tule yllätyksenä."
+    "a7": "Tavoitat minut suoraan puhelimella ja sähköpostilla. Tuen ja muutosten hoitaminen kirjataan ehdotukseen, joten mikään ei tule yllätyksenä.",
+    "q8": "Työskenteletkö vain Pohjanmaalla?",
+    "a8": "En. Useimmat asiakkaat ovat täältä, mutta otan myös etätoimeksiantoja muualta Suomesta."
   },
   "footer": {
     "tagline": "Tekoälyä ja automaatiota Pohjanmaan yrityksille. Vähemmän käsityötä, enemmän aikaa sille, mistä saatte rahaa.",

@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { Plus } from "lucide-react";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 
-export const FAQ_COUNT = 7;
+export const FAQ_COUNT = 8;
 
 export default function FAQ() {
   const t = useTranslations("faq");
