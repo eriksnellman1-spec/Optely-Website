@@ -29,13 +29,13 @@ export default function PrivacyPage({ params: { locale } }: { params: { locale: 
   return (
     <div className="min-h-screen bg-bg px-6 pb-24 pt-28">
       <article className="mx-auto max-w-3xl">
-        <h1 className="mb-3 font-syne text-4xl font-extrabold text-white sm:text-5xl">{p.title}</h1>
+        <h1 className="mb-3 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{p.title}</h1>
         <p className="mb-12 font-mono text-xs text-muted">
           {p.updated}: {PRIVACY_UPDATED}
         </p>
         {p.sections.map((s) => (
           <section key={s.title} className="mb-10">
-            <h2 className="mb-3 font-syne text-xl font-bold text-white">{s.title}</h2>
+            <h2 className="mb-3 font-display text-xl font-semibold tracking-tight text-ink">{s.title}</h2>
             {s.text.map((t) => (
               <p key={t} className="mb-3 font-dm leading-relaxed text-muted">
                 {t}

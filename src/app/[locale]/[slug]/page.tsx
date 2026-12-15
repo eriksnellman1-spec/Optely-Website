@@ -20,6 +20,7 @@ import {
   findCaseStudyAnyLocale,
 } from "@/lib/caseStudies";
 import CaseStudyView from "@/components/CaseStudyView";
+import CtaBand from "@/components/shared/CtaBand";
 
 const locales: Locale[] = ["sv", "fi", "en"];
 
@@ -124,13 +125,13 @@ export default async function ServiceLandingPage({
   ];
 
   return (
-    <div className="min-h-screen bg-bg px-6 pb-24 pt-28">
+    <div className="min-h-screen bg-bg px-6 pt-28">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <div className="mx-auto max-w-4xl">
-        <h1 className="mb-6 text-center font-syne text-4xl font-extrabold text-white sm:text-5xl">
+        <h1 className="mb-6 text-center font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
           {c.h1}
         </h1>
         <p className="mx-auto mb-10 max-w-2xl text-center font-dm text-lg leading-relaxed text-muted">
@@ -138,16 +139,14 @@ export default async function ServiceLandingPage({
         </p>
         <div className="mb-20 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
-            href="https://calendly.com/optelyofficial/15min"
-            target="_blank"
-            rel="noopener noreferrer"
+            href={`${prefix}/#boka`}
             className="rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all duration-300 hover:bg-accent/90"
           >
             {heroT("cta_primary")}
           </a>
           <a
             href={`${prefix}/contact`}
-            className="rounded-full border border-white/10 px-8 py-3.5 font-dm text-sm font-medium text-muted transition-all duration-200 hover:border-white/20 hover:text-white"
+            className="rounded-full border border-ink/10 px-8 py-3.5 font-dm text-sm font-medium text-muted transition-all duration-200 hover:border-ink/20 hover:text-ink"
           >
             {navT("contact")} →
           </a>
@@ -160,7 +159,7 @@ export default async function ServiceLandingPage({
               delay={i * 0.08}
               className={`p-8 ${c.sections.length % 2 === 1 && i === c.sections.length - 1 ? "md:col-span-2" : ""}`}
             >
-              <h2 className="mb-4 font-syne text-2xl font-bold text-white">{section.title}</h2>
+              <h2 className="mb-4 font-display text-2xl font-semibold tracking-tight text-ink">{section.title}</h2>
               {section.text && (
                 <p className="font-dm leading-relaxed text-muted">{section.text}</p>
               )}
@@ -183,7 +182,7 @@ export default async function ServiceLandingPage({
             <div className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-light">
               {caseStudyLabels[locale].label}
             </div>
-            <h2 className="mb-3 font-syne text-2xl font-bold text-white">
+            <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">
               {relatedCase.content[locale].h1}
             </h2>
             <p className="mb-5 font-dm leading-relaxed text-muted">
@@ -199,40 +198,33 @@ export default async function ServiceLandingPage({
         )}
 
         <ScrollReveal className="mb-8 text-center">
-          <h2 className="font-syne text-3xl font-bold text-white">{processT("title")}</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">{processT("title")}</h2>
         </ScrollReveal>
         <div className="mb-20 grid grid-cols-1 gap-6 md:grid-cols-3">
           {steps.map((step, i) => (
             <GlassCard key={step.title} delay={i * 0.08} className="p-6">
               <div className="mb-3 font-mono text-sm text-accent-light">0{i + 1}</div>
-              <h3 className="mb-2 font-syne text-lg font-bold text-white">{step.title}</h3>
+              <h3 className="mb-2 font-display text-lg font-semibold tracking-tight text-ink">{step.title}</h3>
               <p className="font-dm text-sm leading-relaxed text-muted">{step.desc}</p>
             </GlassCard>
           ))}
         </div>
 
         <ScrollReveal className="mb-8 text-center">
-          <h2 className="font-syne text-3xl font-bold text-white">{faqT("title")}</h2>
+          <h2 className="font-display text-3xl font-semibold tracking-tight text-ink">{faqT("title")}</h2>
         </ScrollReveal>
         <div className="mb-20 flex flex-col gap-4">
           {faq.map((f) => (
             <GlassCard key={f.q} hover={false} className="p-6">
-              <h3 className="mb-2 font-syne text-lg font-bold text-white">{f.q}</h3>
+              <h3 className="mb-2 font-display text-lg font-semibold tracking-tight text-ink">{f.q}</h3>
               <p className="font-dm leading-relaxed text-muted">{f.a}</p>
             </GlassCard>
           ))}
         </div>
 
-        <div className="text-center">
-          <a
-            href="https://calendly.com/optelyofficial/15min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all duration-300 hover:bg-accent/90"
-          >
-            {heroT("cta_primary")}
-          </a>
-        </div>
+      </div>
+      <div className="-mx-6">
+        <CtaBand location="service_page" />
       </div>
     </div>
   );

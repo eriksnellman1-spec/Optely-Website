@@ -2,7 +2,7 @@ import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import type { Metadata } from "next";
 import { Mail, Phone, Calendar } from "lucide-react";
-import BookingSection from "@/components/home/BookingSection";
+import FinalCTA from "@/components/home/FinalCTA";
 import ScrollReveal from "@/components/shared/ScrollReveal";
 import { OG_IMAGE, localeNames, buildCanonical, buildAlternates } from "@/lib/seo";
 
@@ -39,7 +39,7 @@ function ContactContent() {
       <div className="px-6 pb-10">
         <div className="mx-auto max-w-7xl">
           <ScrollReveal className="mb-4 text-center">
-            <h1 className="font-syne text-4xl font-extrabold text-white sm:text-5xl md:text-6xl">
+            <h1 className="font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl md:text-6xl">
               {t("title")}
             </h1>
           </ScrollReveal>
@@ -61,13 +61,13 @@ function ContactContent() {
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="flex flex-col items-center gap-3 rounded-2xl border border-white/[0.06] bg-surface/60 p-6 text-center transition-all hover:border-accent/30 hover:bg-accent/5"
+                  className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-6 text-center shadow-card transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <Icon className="text-accent" size={22} />
                   <div className="font-mono text-xs uppercase tracking-widest text-muted">
                     {item.label}
                   </div>
-                  <div className="font-dm text-sm text-white">{item.value}</div>
+                  <div className="font-dm text-sm text-ink">{item.value}</div>
                 </a>
               );
             })}
@@ -75,7 +75,7 @@ function ContactContent() {
         </div>
       </div>
 
-      <BookingSection />
+      <FinalCTA />
     </div>
   );
 }

@@ -1,16 +1,20 @@
 import Hero from "@/components/home/Hero";
 import TrustBar from "@/components/home/TrustBar";
-import Strengths from "@/components/home/Strengths";
-import Services from "@/components/home/Services";
-import HowWeWork from "@/components/home/HowWeWork";
+import Stats from "@/components/home/Stats";
+import Problem from "@/components/home/Problem";
+import Solutions from "@/components/home/Solutions";
+import CaseHighlights from "@/components/home/CaseHighlights";
+import Testimonials from "@/components/home/Testimonials";
+import SavingsCalculator from "@/components/home/SavingsCalculator";
 import ProcessSteps from "@/components/home/ProcessSteps";
-import WhyOptely from "@/components/home/WhyOptely";
-import BookingSection from "@/components/home/BookingSection";
-import FAQ from "@/components/home/FAQ";
-import CaseStudies from "@/components/home/CaseStudies";
-import type { Locale } from "@/lib/servicePages";
+import AboutErik from "@/components/home/AboutErik";
+import FAQ, { FAQ_COUNT } from "@/components/home/FAQ";
+import FinalCTA from "@/components/home/FinalCTA";
+import StickyCta from "@/components/shared/StickyCta";
 import { getTranslations } from "next-intl/server";
 
+// Order follows the buyer's questions: what is this, can I trust it, is it my problem,
+// what do I get, does it work, what is it worth, how does it go, who are you, what if, book.
 export default async function HomePage({
   params: { locale },
 }: {
@@ -21,7 +25,7 @@ export default async function HomePage({
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: [1, 2, 3, 4, 5].map((n) => ({
+    mainEntity: Array.from({ length: FAQ_COUNT }, (_, i) => i + 1).map((n) => ({
       "@type": "Question",
       name: t(`q${n}`),
       acceptedAnswer: { "@type": "Answer", text: t(`a${n}`) },
@@ -36,14 +40,17 @@ export default async function HomePage({
       />
       <Hero />
       <TrustBar />
-      <Strengths />
-      <Services />
-      <HowWeWork />
+      <Stats />
+      <Problem />
+      <Solutions />
+      <CaseHighlights />
+      <Testimonials />
+      <SavingsCalculator />
       <ProcessSteps />
-      <CaseStudies locale={locale as Locale} />
-      <WhyOptely />
-      <BookingSection />
+      <AboutErik />
       <FAQ />
+      <FinalCTA />
+      <StickyCta />
     </>
   );
 }

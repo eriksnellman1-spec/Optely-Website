@@ -9,38 +9,39 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#09090B",
-        surface: "#111113",
-        "surface-2": "#16161A",
-        border: "#1F1F23",
-        accent: "#2563EB",
-        "accent-light": "#60A5FA",
-        muted: "#A1A1AA",
-        success: "#22C55E",
+        // Light, calm base with one strong accent
+        bg: "#FAFAF7",
+        surface: "#FFFFFF",
+        "surface-2": "#F2F1EC",
+        border: "#E5E3DC",
+        ink: "#111110",
+        accent: "#2443E6",
+        "accent-light": "#2443E6",
+        "accent-soft": "#E9EDFF",
+        muted: "#5E5C57",
+        success: "#15803D",
       },
       fontFamily: {
-        syne: ["var(--font-syne)", "sans-serif"],
-        dm: ["var(--font-dm-sans)", "sans-serif"],
+        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        dm: ["var(--font-dm-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-jetbrains)", "monospace"],
       },
       animation: {
         marquee: "marquee 40s linear infinite",
-        glow: "glow 2s ease-in-out infinite alternate",
       },
       keyframes: {
         marquee: {
           "0%": { transform: "translateX(0)" },
           "100%": { transform: "translateX(-50%)" },
         },
-        glow: {
-          from: { boxShadow: "0 0 10px rgba(37,99,235,0.3)" },
-          to: { boxShadow: "0 0 30px rgba(37,99,235,0.7)" },
-        },
       },
       boxShadow: {
-        "glow-blue": "0 0 20px rgba(37,99,235,0.5)",
-        "glow-blue-sm": "0 0 10px rgba(37,99,235,0.3)",
-        "glow-blue-lg": "0 0 40px rgba(37,99,235,0.4)",
+        card: "0 1px 2px rgba(17,17,16,0.04), 0 8px 24px -12px rgba(17,17,16,0.12)",
+        lift: "0 2px 4px rgba(17,17,16,0.04), 0 24px 48px -20px rgba(17,17,16,0.22)",
+        "glow-blue": "0 8px 24px -8px rgba(36,67,230,0.55)",
+        "glow-blue-sm": "0 4px 12px -4px rgba(36,67,230,0.4)",
+        "glow-blue-lg": "0 12px 32px -8px rgba(36,67,230,0.6)",
       },
     },
   },

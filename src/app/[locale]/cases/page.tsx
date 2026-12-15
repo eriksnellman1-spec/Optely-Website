@@ -1,3 +1,4 @@
+import CtaBand from "@/components/shared/CtaBand";
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import CaseStudyCards from "@/components/CaseStudyCards";
@@ -29,11 +30,14 @@ export async function generateMetadata({
 export default async function CasesPage({ params: { locale } }: { params: { locale: Locale } }) {
   const t = await getTranslations({ locale, namespace: "cases" });
   return (
-    <div className="min-h-screen bg-bg px-6 pb-24 pt-28">
+    <div className="min-h-screen bg-bg px-6 pt-28">
       <div className="mx-auto max-w-5xl">
-        <h1 className="mb-4 text-center font-syne text-4xl font-extrabold text-white sm:text-5xl">{t("title")}</h1>
+        <h1 className="mb-4 text-center font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">{t("title")}</h1>
         <p className="mx-auto mb-16 max-w-2xl text-center font-dm text-lg text-muted">{t("sub")}</p>
         <CaseStudyCards locale={locale} />
+      </div>
+      <div className="mt-24 -mx-6">
+        <CtaBand location="cases" />
       </div>
     </div>
   );
