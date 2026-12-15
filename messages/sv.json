@@ -403,7 +403,7 @@
       "label": "Beskriv ett jobb som görs för hand",
       "placeholder": "Till exempel: varje måndag för jag över veckans order från webbshoppen till Excel och räknar marginalen per produkt.",
       "submit": "Visa förslaget",
-      "try": "Eller prova med ett jobb jag redan har automatiserat:",
+      "try": "Eller tryck på ett vanligt problem:",
       "ex1": "Räknar lönsamheten på begagnade produkter för hand ur kassasystemet",
       "ex2": "Ritar varje trappa och räcke från början i Fusion och räknar kaplistan själv",
       "ex3": "Sammanställer annonsrapporter åt kunderna i Excel varje månad",
@@ -434,7 +434,33 @@
       "rate": "Du har provat många gånger på kort tid. Vänta en stund eller boka ett samtal.",
       "too_short": "Skriv lite mer, gärna en hel mening.",
       "proof": "Företag som redan anlitat Optely",
-      "eyebrow": "Gratis AI-analys"
+      "eyebrow": "Gratis AI-analys",
+      "cards": [
+        {
+          "label": "Offerter och uppföljning",
+          "text": "Vi skriver offerter för hand och glömmer ofta att följa upp dem som inte svarat."
+        },
+        {
+          "label": "Fakturering",
+          "text": "Vi för över arbetstimmar och material från tidrapporter till faktureringsprogrammet för hand varje vecka."
+        },
+        {
+          "label": "Samma frågor i mejlen",
+          "text": "Vi får många mejl om dagen med samma frågor om priser och leveranstider och svarar på alla själv."
+        },
+        {
+          "label": "Rapporter i Excel",
+          "text": "Varje vecka tar vi ut siffror ur kassa- eller affärssystemet och sammanställer en rapport i Excel."
+        },
+        {
+          "label": "Bokningar och påminnelser",
+          "text": "Kunderna ringer och bokar tider. Vi för in dem i kalendern och skickar påminnelser själva."
+        },
+        {
+          "label": "Order till lager och leverans",
+          "text": "Order från webbshoppen eller mejl skrivs in för hand i lager- och leveranssystemet."
+        }
+      ]
     },
     "ledger": {
       "title": "Det här har jag redan tagit bort för hand",

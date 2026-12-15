@@ -403,7 +403,7 @@
       "label": "Describe a task done by hand",
       "placeholder": "For example: every Monday I copy the week's webshop orders into Excel and work out the margin per product.",
       "submit": "Show the proposal",
-      "try": "Or try a task I have already automated:",
+      "try": "Or tap a common problem:",
       "ex1": "We work out the profit on used products by hand from the POS system",
       "ex2": "We draw every staircase and railing from scratch in Fusion and do the cut list ourselves",
       "ex3": "We put together ad reports for clients in Excel every month",
@@ -434,7 +434,33 @@
       "rate": "You have tried many times in a short while. Wait a moment or book a call.",
       "too_short": "Write a little more, ideally a full sentence.",
       "proof": "Companies that have already hired Optely",
-      "eyebrow": "Free AI analysis"
+      "eyebrow": "Free AI analysis",
+      "cards": [
+        {
+          "label": "Quotes and follow-up",
+          "text": "We write quotes by hand and often forget to follow up on the ones that haven't replied."
+        },
+        {
+          "label": "Invoicing",
+          "text": "Every week we copy hours and materials from timesheets into the invoicing software by hand."
+        },
+        {
+          "label": "Same questions by email",
+          "text": "We get lots of emails a day with the same questions about prices and delivery times and answer them all ourselves."
+        },
+        {
+          "label": "Reports in Excel",
+          "text": "Every week we pull numbers from the till or ERP system and put together a report in Excel."
+        },
+        {
+          "label": "Bookings and reminders",
+          "text": "Customers call to book appointments. We enter them in the calendar and send reminders ourselves."
+        },
+        {
+          "label": "Orders to stock and shipping",
+          "text": "Orders from the web shop or email are typed by hand into the stock and shipping system."
+        }
+      ]
     },
     "ledger": {
       "title": "Work I have already taken off people's hands",

@@ -118,7 +118,7 @@ export default function Analyzer() {
     inputRef.current?.focus();
   };
 
-  const examples = [t("ex1"), t("ex2"), t("ex3")];
+  const cards = t.raw("cards") as { label: string; text: string }[];
   const saved = result ? Math.max(0, (result.hours_now - result.hours_after) * WEEKS) : 0;
 
   return (
@@ -163,15 +163,19 @@ export default function Analyzer() {
       {state === "idle" && (
         <div className="mt-12">
           <p className="text-muted">{t("try")}</p>
-          <ul className="mt-3 flex flex-col">
-            {examples.map((ex) => (
-              <li key={ex}>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {cards.map((card) => (
+              <li key={card.label}>
                 <button
                   type="button"
-                  onClick={() => run(ex, "example")}
-                  className="w-full border-b border-border py-3 text-left text-lg text-ink decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent hover:underline"
+                  onClick={() => {
+                    setTask(card.text);
+                    run(card.text, "example");
+                  }}
+                  className="flex h-full w-full flex-col rounded-xl border border-border bg-surface p-4 text-left transition-colors hover:border-accent focus-visible:border-accent focus-visible:outline-none"
                 >
-                  {ex}
+                  <span className="font-semibold text-ink">{card.label}</span>
+                  <span className="mt-1 text-sm leading-relaxed text-muted">{card.text}</span>
                 </button>
               </li>
             ))}

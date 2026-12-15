@@ -403,7 +403,7 @@
       "label": "Kuvaile käsin tehtävä työ",
       "placeholder": "Esimerkiksi: joka maanantai siirrän viikon tilaukset verkkokaupasta Exceliin ja lasken katteen tuotteittain.",
       "submit": "Näytä ehdotus",
-      "try": "Tai kokeile työllä, jonka olen jo automatisoinut:",
+      "try": "Tai valitse yleinen ongelma:",
       "ex1": "Lasken käytettyjen tuotteiden kannattavuuden käsin kassajärjestelmästä",
       "ex2": "Piirrän jokaisen portaan ja kaiteen alusta Fusionissa ja lasken katkaisulistan itse",
       "ex3": "Kokoan asiakkaiden mainosraportit Excelissä joka kuukausi",
@@ -434,7 +434,33 @@
       "rate": "Olet kokeillut monta kertaa lyhyessä ajassa. Odota hetki tai varaa puhelu.",
       "too_short": "Kirjoita vähän enemmän, mieluiten kokonainen lause.",
       "proof": "Yritykset, jotka ovat jo käyttäneet Optelya",
-      "eyebrow": "Ilmainen tekoälyanalyysi"
+      "eyebrow": "Ilmainen tekoälyanalyysi",
+      "cards": [
+        {
+          "label": "Tarjoukset ja seuranta",
+          "text": "Kirjoitamme tarjoukset käsin ja unohdamme usein seurata niitä, joihin ei ole vastattu."
+        },
+        {
+          "label": "Laskutus",
+          "text": "Siirrämme työtunnit ja materiaalit tuntilistoista laskutusohjelmaan käsin joka viikko."
+        },
+        {
+          "label": "Samat kysymykset sähköpostissa",
+          "text": "Saamme päivittäin paljon sähköposteja samoista hinta- ja toimitusaikakysymyksistä ja vastaamme kaikkiin itse."
+        },
+        {
+          "label": "Raportit Excelissä",
+          "text": "Joka viikko otamme luvut kassa- tai toiminnanohjausjärjestelmästä ja kokoamme raportin Exceliin."
+        },
+        {
+          "label": "Varaukset ja muistutukset",
+          "text": "Asiakkaat soittavat ja varaavat aikoja. Kirjaamme ne kalenteriin ja lähetämme muistutukset itse."
+        },
+        {
+          "label": "Tilaukset varastoon ja toimitukseen",
+          "text": "Verkkokaupan tai sähköpostin tilaukset kirjoitetaan käsin varasto- ja toimitusjärjestelmään."
+        }
+      ]
     },
     "ledger": {
       "title": "Nämä olen jo poistanut käsityöstä",
