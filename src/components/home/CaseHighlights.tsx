@@ -20,7 +20,7 @@ export default function CaseHighlights() {
     <section className="px-6 py-24">
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+          <SectionHeading title={t("title")} />
           <a
             href={`${prefix}/cases`}
             className="mb-12 inline-flex items-center gap-2 font-dm font-semibold text-accent hover:underline"

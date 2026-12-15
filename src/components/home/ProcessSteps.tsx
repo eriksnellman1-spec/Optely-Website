@@ -8,7 +8,7 @@ export default function ProcessSteps() {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+        <SectionHeading title={t("title")} />
         <ol className="grid grid-cols-1 gap-5 md:grid-cols-3">
           {steps.map((s, i) => (
             <ScrollReveal key={s.title} delay={i * 0.08}>

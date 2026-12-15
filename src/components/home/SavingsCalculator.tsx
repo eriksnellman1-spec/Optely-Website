@@ -106,11 +106,9 @@ export default function SavingsCalculator() {
     <section id="kalkylator" className="scroll-mt-24 bg-surface px-6 py-24">
       <div className="mx-auto max-w-7xl">
         <ScrollReveal className="mb-12 max-w-3xl">
-          <p className="mb-4 font-dm text-sm font-semibold uppercase tracking-[0.14em] text-accent">{t("eyebrow")}</p>
           <h2 className="text-balance font-display text-3xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-4xl md:text-5xl">
             {t("title")}
           </h2>
-          <p className="mt-5 font-dm text-lg text-muted">{t("sub")}</p>
         </ScrollReveal>
 
         <div className="grid gap-6 lg:grid-cols-2">

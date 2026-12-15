@@ -154,7 +154,7 @@
     "q4": "Do we have to change software or learn something new?",
     "a4": "No. I build on the software you already use, such as your POS, Excel, Google Sheets and email. You work as before, without the manual work.",
     "q5": "How does working together go?",
-    "a5": "A free 15-minute call, then a written proposal with a price. If you say yes, I build the solution, you test it and I show you how it works. I'm your only contact all the way.",
+    "a5": "A meeting, then a written proposal with a price. If you say yes, I build the solution, you test it and I show you how it works. I'm your only contact all the way.",
     "q6": "We're a small business. Is it worth it for us?",
     "a6": "Often most of all for small businesses, where the same person sells, calculates and invoices. Try the calculator on the home page. If it doesn't pay off, I'll tell you in the call.",
     "q7": "What happens if something stops working?",
@@ -305,7 +305,7 @@
     },
     "cases": {
       "eyebrow": "Real projects",
-      "title": "What I have built for local businesses",
+      "title": "What I have built for businesses",
       "all": "See all case studies",
       "read": "Read how",
       "c1_metric": "710 products",
@@ -355,7 +355,7 @@
     "process": {
       "eyebrow": "How it works",
       "title": "Three steps, and you don't need to know anything about AI",
-      "s1_title": "Free call, 15 minutes",
+      "s1_title": "A meeting",
       "s1_desc": "You tell me what takes time. I tell you honestly whether automating it pays off, and what it would save.",
       "s2_title": "Proposal with a clear price",
       "s2_desc": "You get a written proposal: what I build, what it costs and what you get back. No surprises.",
@@ -365,8 +365,8 @@
     "about": {
       "eyebrow": "Who am I?",
       "title": "Hi, I'm Erik.",
-      "p1": "I run Optely from Larsmo and build automations and AI solutions for businesses in Ostrobothnia. I'm not a big agency. You always talk directly to me, and I'm the one who builds.",
-      "p2": "I don't believe in AI for its own sake. What counts is whether you get time and money back. If it doesn't pay off, I'll tell you.",
+      "p1": "I run Optely from Larsmo and build automations and AI solutions for businesses in Ostrobothnia. You always talk directly to me, and I'm the one who builds.",
+      "p2": "I don't believe in AI for its own sake. What counts is whether you get time and money back.",
       "point1": "Local, works in Swedish, Finnish and English",
       "point2": "Builds on the software you already use",
       "point3": "Reply within 24 hours",
@@ -378,7 +378,7 @@
     },
     "final": {
       "eyebrow": "Next step",
-      "title": "15 minutes can save you hundreds of hours",
+      "title": "One meeting can save you hundreds of hours",
       "sub": "Pick a time that suits you. You'll find out whether automation pays off for you, even if you never hire me.",
       "bullets_1": "Free and without obligation",
       "bullets_2": "Concrete ideas already in the call",
@@ -423,7 +423,7 @@
       "size_large": "Similar projects cost about 2,000–3,000 €.",
       "price_note": "You get an exact price after the call.",
       "question": "What I would ask you",
-      "book": "Book 15 min about this",
+      "book": "Book a meeting about this",
       "email_cta": "Get my own comments by email",
       "email_placeholder": "Your email",
       "email_send": "Send",
@@ -450,7 +450,7 @@
       "all": "All case studies"
     },
     "booking": {
-      "title": "Book 15 minutes with me",
+      "title": "Book a meeting with me",
       "sub": "The times come straight from my calendar, so what you see is really free. We talk on Google Meet.",
       "pick_day": "Pick a day",
       "pick_time": "Pick a time",

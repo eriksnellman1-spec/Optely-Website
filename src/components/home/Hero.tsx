@@ -17,9 +17,6 @@ function FlowCard() {
     <div className="relative rounded-3xl border border-border bg-surface p-6 shadow-lift sm:p-8">
       <div className="mb-6 flex items-center justify-between">
         <p className="font-dm text-sm font-semibold text-ink">{t("flow_title")}</p>
-        <span className="rounded-full bg-accent-soft px-3 py-1 font-dm text-xs font-semibold text-accent">
-          {t("flow_badge")}
-        </span>
       </div>
       <ol className="relative flex flex-col gap-3">
         <span className="absolute bottom-6 left-[19px] top-6 w-px bg-border" aria-hidden />
@@ -92,7 +89,6 @@ export default function Hero() {
                 {t("cta_primary")}
                 <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
               </TrackedLink>
-              <span className="mt-2 text-center font-dm text-sm text-muted">{t("cta_primary_note")}</span>
             </div>
             <TrackedLink
               href="#kalkylator"

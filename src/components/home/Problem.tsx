@@ -14,7 +14,7 @@ export default function Problem() {
   return (
     <section className="px-6 py-24">
       <div className="mx-auto max-w-7xl">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+        <SectionHeading title={t("title")} />
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {items.map((item, i) => (
             <ScrollReveal key={item.title} delay={i * 0.06}>
@@ -30,11 +30,6 @@ export default function Problem() {
             </ScrollReveal>
           ))}
         </div>
-        <ScrollReveal delay={0.2}>
-          <p className="mx-auto mt-12 max-w-3xl text-balance text-center font-serif text-2xl italic leading-snug text-ink sm:text-3xl">
-            {t("conclusion")}
-          </p>
-        </ScrollReveal>
       </div>
     </section>
   );

@@ -16,7 +16,7 @@ const text = {
     title: "Optely-assistenten",
     subtitle: "Svarar direkt och bokar möten",
     greeting:
-      "Hej! Jag kan svara på frågor om Optely och boka ett kostnadsfritt 15 minuters möte med Erik direkt i kalendern. Vad undrar du?",
+      "Hej! Jag kan svara på frågor om Optely och boka ett möte med Erik direkt i kalendern. Vad undrar du?",
     placeholder: "Skriv ett meddelande…",
     send: "Skicka",
     notice: "Chatten använder AI. Vid bokning används ditt namn och din e-post för mötesinbjudan.",
@@ -30,7 +30,7 @@ const text = {
     title: "Optelyn avustaja",
     subtitle: "Vastaa heti ja varaa tapaamisia",
     greeting:
-      "Hei! Voin vastata kysymyksiin Optelysta ja varata maksuttoman 15 minuutin tapaamisen Erikin kanssa suoraan kalenteriin. Miten voin auttaa?",
+      "Hei! Voin vastata kysymyksiin Optelysta ja varata tapaamisen Erikin kanssa suoraan kalenteriin. Miten voin auttaa?",
     placeholder: "Kirjoita viesti…",
     send: "Lähetä",
     notice: "Chat käyttää tekoälyä. Varauksessa nimeäsi ja sähköpostiasi käytetään kokouskutsuun.",
@@ -44,7 +44,7 @@ const text = {
     title: "Optely assistant",
     subtitle: "Answers instantly and books meetings",
     greeting:
-      "Hi! I can answer questions about Optely and book a free 15-minute meeting with Erik straight into his calendar. What would you like to know?",
+      "Hi! I can answer questions about Optely and book a meeting with Erik straight into his calendar. What would you like to know?",
     placeholder: "Write a message…",
     send: "Send",
     notice: "This chat uses AI. If you book, your name and email are used for the meeting invitation.",

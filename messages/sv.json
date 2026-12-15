@@ -154,7 +154,7 @@
     "q4": "Måste vi byta program eller lära oss något nytt?",
     "a4": "Nej. Jag bygger på programmen ni redan använder, till exempel kassasystem, Excel, Google Sheets och e-post. Ni jobbar som förut, men slipper handarbetet.",
     "q5": "Hur går ett samarbete till?",
-    "a5": "Ett gratis samtal på 15 minuter, sedan ett skriftligt förslag med pris. Säger du ja bygger jag lösningen, ni testar den och jag visar hur den fungerar. Du har mig som enda kontaktperson hela vägen.",
+    "a5": "Ett möte, sedan ett skriftligt förslag med pris. Säger du ja bygger jag lösningen, ni testar den och jag visar hur den fungerar. Du har mig som enda kontaktperson hela vägen.",
     "q6": "Vi är ett litet företag. Lönar det sig för oss?",
     "a6": "Ofta mest för små företag, där samma person både säljer, räknar och fakturerar. Räkna själv i kalkylatorn på startsidan. Lönar det sig inte säger jag det redan i samtalet.",
     "q7": "Vad händer om något slutar fungera?",
@@ -305,7 +305,7 @@
     },
     "cases": {
       "eyebrow": "Riktiga projekt",
-      "title": "Det här har jag byggt åt företag i trakten",
+      "title": "Det här har jag byggt åt företag",
       "all": "Se alla kundcase",
       "c1_metric": "710 produkter",
       "c1_metric_label": "räknas automatiskt",
@@ -355,7 +355,7 @@
     "process": {
       "eyebrow": "Så går det till",
       "title": "Tre steg, och du behöver inte kunna något om AI",
-      "s1_title": "Gratis samtal, 15 minuter",
+      "s1_title": "Ett möte",
       "s1_desc": "Du berättar vad som tar tid. Jag säger ärligt om det lönar sig att automatisera, och vad det skulle spara.",
       "s2_title": "Förslag med tydligt pris",
       "s2_desc": "Du får ett skriftligt förslag: vad jag bygger, vad det kostar och vad ni får tillbaka. Inga överraskningar.",
@@ -365,8 +365,8 @@
     "about": {
       "eyebrow": "Vem är jag?",
       "title": "Hej, jag heter Erik.",
-      "p1": "Jag driver Optely från Larsmo och bygger automationer och AI-lösningar åt företag i Österbotten. Jag är ingen stor byrå. Du pratar alltid direkt med mig, och jag är den som bygger.",
-      "p2": "Jag tror inte på AI för AI:ns skull. Det som räknas är om ni får tillbaka tid och pengar. Lönar det sig inte, säger jag det.",
+      "p1": "Jag driver Optely från Larsmo och bygger automationer och AI-lösningar åt företag i Österbotten. Du pratar alltid direkt med mig, och jag är den som bygger.",
+      "p2": "Jag tror inte på AI för AI:ns skull. Det som räknas är om ni får tillbaka tid och pengar.",
       "point1": "Lokal, svarar på svenska, finska och engelska",
       "point2": "Bygger på programmen ni redan har",
       "point3": "Svar inom 24 timmar",
@@ -378,7 +378,7 @@
     },
     "final": {
       "eyebrow": "Nästa steg",
-      "title": "15 minuter kan spara er hundratals timmar",
+      "title": "Ett möte kan spara er hundratals timmar",
       "sub": "Välj en tid som passar. Du får veta om det lönar sig att automatisera hos er, även om du aldrig anlitar mig.",
       "bullets_1": "Gratis och utan förpliktelser",
       "bullets_2": "Konkreta förslag redan i samtalet",
@@ -423,7 +423,7 @@
       "size_large": "Liknande projekt kostar ca 2 000–3 000 €.",
       "price_note": "Exakt pris får du efter samtalet.",
       "question": "Det här skulle jag fråga dig",
-      "book": "Boka 15 min om det här",
+      "book": "Boka ett möte om det här",
       "email_cta": "Få mina egna kommentarer per e-post",
       "email_placeholder": "Din e-post",
       "email_send": "Skicka",
@@ -450,7 +450,7 @@
       "all": "Alla kundcase"
     },
     "booking": {
-      "title": "Boka 15 minuter med mig",
+      "title": "Boka ett möte med mig",
       "sub": "Tiderna kommer direkt från min kalender, så det du ser är ledigt på riktigt. Vi pratar i Google Meet.",
       "pick_day": "Välj dag",
       "pick_time": "Välj tid",
