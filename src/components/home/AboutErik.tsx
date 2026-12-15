@@ -13,10 +13,19 @@ export default function AboutErik({ heading = "h2" }: { heading?: "h1" | "h2" })
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <ScrollReveal>
           <div className="relative mx-auto aspect-square w-full max-w-sm overflow-hidden rounded-[2rem] bg-accent-soft">
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <Image src="/logo.webp" alt="Optely" width={96} height={96} className="rounded-2xl shadow-lift" />
-              <p className="font-display text-2xl font-semibold tracking-tight text-ink">Erik Snellman</p>
-              <p className="font-dm text-sm text-muted">Optely, Larsmo</p>
+            <Image
+              src="/erik.webp"
+              alt="Erik Snellman"
+              fill
+              sizes="(min-width: 1024px) 384px, 90vw"
+              className="object-cover"
+            />
+            <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-2xl bg-surface/95 px-4 py-3 shadow-lift backdrop-blur">
+              <Image src="/logo.webp" alt="Optely" width={36} height={36} className="rounded-lg" />
+              <div>
+                <p className="font-display text-base font-semibold tracking-tight text-ink">Erik Snellman</p>
+                <p className="font-dm text-xs text-muted">Optely, Larsmo</p>
+              </div>
             </div>
           </div>
         </ScrollReveal>
