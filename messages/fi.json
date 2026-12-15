@@ -154,7 +154,7 @@
     "q4": "Pitääkö meidän vaihtaa ohjelmia tai opetella jotain uutta?",
     "a4": "Ei. Rakennan jo käyttämienne ohjelmien päälle, esimerkiksi kassajärjestelmän, Excelin, Google Sheetsin ja sähköpostin. Työskentelette kuten ennenkin, mutta ilman käsityötä.",
     "q5": "Miten yhteistyö etenee?",
-    "a5": "Ilmainen 15 minuutin puhelu ja sen jälkeen kirjallinen ehdotus hintoineen. Jos sanot kyllä, rakennan ratkaisun, te testaatte sen ja näytän, miten se toimii. Olen ainoa yhteyshenkilösi koko matkan.",
+    "a5": "Tapaaminen ja sen jälkeen kirjallinen ehdotus hintoineen. Jos sanot kyllä, rakennan ratkaisun, te testaatte sen ja näytän, miten se toimii. Olen ainoa yhteyshenkilösi koko matkan.",
     "q6": "Olemme pieni yritys. Kannattaako se meille?",
     "a6": "Usein eniten juuri pienille yrityksille, joissa sama henkilö myy, laskee ja laskuttaa. Kokeile laskuria etusivulla. Jos se ei kannata, sanon sen jo puhelussa.",
     "q7": "Mitä tapahtuu, jos jokin lakkaa toimimasta?",
@@ -355,7 +355,7 @@
     "process": {
       "eyebrow": "Näin se toimii",
       "title": "Kolme vaihetta, eikä sinun tarvitse osata tekoälystä mitään",
-      "s1_title": "Ilmainen puhelu, 15 minuuttia",
+      "s1_title": "Tapaaminen",
       "s1_desc": "Kerrot, mikä vie aikaa. Kerron rehellisesti, kannattaako sen automatisointi ja mitä se säästäisi.",
       "s2_title": "Ehdotus selkeällä hinnalla",
       "s2_desc": "Saat kirjallisen ehdotuksen: mitä rakennan, mitä se maksaa ja mitä saatte takaisin. Ei yllätyksiä.",
@@ -378,7 +378,7 @@
     },
     "final": {
       "eyebrow": "Seuraava askel",
-      "title": "15 minuuttia voi säästää satoja tunteja",
+      "title": "Yksi tapaaminen voi säästää satoja tunteja",
       "sub": "Valitse sopiva aika. Saat tietää, kannattaako automatisointi teillä, vaikka et koskaan palkkaisi minua.",
       "bullets_1": "Ilmainen ja ilman sitoumuksia",
       "bullets_2": "Konkreettisia ideoita jo puhelussa",
@@ -423,7 +423,7 @@
       "size_large": "Vastaavat projektit maksavat n. 2 000–3 000 €.",
       "price_note": "Tarkan hinnan saat puhelun jälkeen.",
       "question": "Tätä kysyisin sinulta",
-      "book": "Varaa 15 min tästä",
+      "book": "Varaa tapaaminen tästä",
       "email_cta": "Saat omat kommenttini sähköpostiin",
       "email_placeholder": "Sähköpostisi",
       "email_send": "Lähetä",
@@ -450,7 +450,7 @@
       "all": "Kaikki asiakastapaukset"
     },
     "booking": {
-      "title": "Varaa 15 minuuttia kanssani",
+      "title": "Varaa tapaaminen kanssani",
       "sub": "Ajat tulevat suoraan kalenteristani, joten näkemäsi ajat ovat oikeasti vapaita. Puhumme Google Meetissä.",
       "pick_day": "Valitse päivä",
       "pick_time": "Valitse aika",
