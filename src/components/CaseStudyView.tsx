@@ -38,7 +38,7 @@ export default async function CaseStudyView({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <article className="mx-auto max-w-3xl">
-        <div className="mb-4 text-center font-mono text-xs uppercase tracking-widest text-accent-light">
+        <div className="mb-4 text-center font-mono text-xs text-accent-light">
           {caseStudyLabels[locale].label}
         </div>
         <h1 className="mb-6 text-center font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">

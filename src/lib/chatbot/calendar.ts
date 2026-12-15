@@ -8,10 +8,8 @@ export const DAY_START_HOUR = 6; // first slot 06:00
 export const DAY_END_HOUR = 22; // last slot ends 22:00 (every day of the week)
 const MIN_NOTICE_MINUTES = 180; // no bookings sooner than 3 hours from now
 const MAX_DAYS_AHEAD = 30;
-const BUFFER_MINUTES = 15; // free time required before and after every other event
-const COMMUTE_MINUTES = 30; // driving to school: kept free before the day's first lesson
-// Times that are never bookable on weekdays, in Finnish time (school lunch break)
-const DAILY_BLOCKS = [{ start: "10:50", end: "11:45" }];
+const BUFFER_MINUTES = 30; // free time required before and after every other event (Erik 15.12.2026)
+const SLOT_STEP_MINUTES = 30; // start times every half hour
 
 export function calendarConfigured() {
   return Boolean(
@@ -22,58 +20,6 @@ export function calendarConfigured() {
 }
 
 const calendarId = () => process.env.GOOGLE_CALENDAR_ID || "primary";
-
-// Which events block a booking (owner's rules):
-// - Every timed event in the other calendars shown in Google Calendar (e.g. imported
-//   Wilma school timetables). New imports count automatically; needs the
-//   calendar.calendarlist.readonly scope, otherwise only GOOGLE_BUSY_CALENDAR_IDS is used.
-// - In the owner's own calendar only meetings with other people (events with guests,
-//   which includes meetings this bot books) and work shifts (titles in WORK_TITLE).
-//   Gym, calls, reminders etc. can be moved, so they don't block.
-// - All-day events and events marked "Free" never block.
-const WORK_TITLE = /^(?!deep work$).*\bwork$/i; // "Work", "Safercuts work" - not "Deep work"
-const CALENDAR_LIST_TTL_MS = 10 * 60_000;
-let cachedCalendarList: { ids: string[]; primaryId: string | null; expires: number } | null = null;
-
-async function calendarList() {
-  if (cachedCalendarList && cachedCalendarList.expires > Date.now()) return cachedCalendarList;
-  const ids: string[] = [];
-  let primaryId: string | null = null;
-  let pageToken = "";
-  do {
-    const res = await fetch(
-      `https://www.googleapis.com/calendar/v3/users/me/calendarList?maxResults=250${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ""}`,
-      { headers: { Authorization: `Bearer ${await accessToken()}` } }
-    );
-    if (res.status === 403) return { ids: [], primaryId: null }; // token lacks the calendar-list scope
-    if (!res.ok) throw new Error(`Google calendarList error ${res.status}`);
-    const data = (await res.json()) as {
-      items?: { id: string; primary?: boolean; selected?: boolean; hidden?: boolean; deleted?: boolean }[];
-      nextPageToken?: string;
-    };
-    for (const c of data.items ?? []) {
-      if (c.primary) primaryId = c.id;
-      // Only calendars switched on in Google Calendar; holiday calendars never block
-      else if (c.selected && !c.hidden && !c.deleted && !c.id.endsWith("#holiday@group.v.calendar.google.com")) {
-        ids.push(c.id);
-      }
-    }
-    pageToken = data.nextPageToken ?? "";
-  } while (pageToken);
-  cachedCalendarList = { ids, primaryId, expires: Date.now() + CALENDAR_LIST_TTL_MS };
-  return cachedCalendarList;
-}
-
-/** Other calendars (all their timed events block), excluding the owner's own calendar. */
-async function otherCalendarIds() {
-  const { ids, primaryId } = await calendarList();
-  const own = new Set([calendarId(), primaryId].filter(Boolean));
-  const extra = (process.env.GOOGLE_BUSY_CALENDAR_IDS ?? "")
-    .split(",")
-    .map((id) => id.trim())
-    .filter(Boolean);
-  return Array.from(new Set([...ids, ...extra])).filter((id) => !own.has(id));
-}
 
 // ---------- time zone helpers (no date library needed) ----------
 
@@ -137,7 +83,7 @@ function weekdayOf(date: string) {
 
 function slotTimes() {
   const times: string[] = [];
-  for (let min = DAY_START_HOUR * 60; min + MEETING_MINUTES <= DAY_END_HOUR * 60; min += MEETING_MINUTES) {
+  for (let min = DAY_START_HOUR * 60; min + MEETING_MINUTES <= DAY_END_HOUR * 60; min += SLOT_STEP_MINUTES) {
     times.push(`${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`);
   }
   return times;
@@ -204,43 +150,17 @@ const isTimedBusy = (e: CalEvent) =>
 
 const hasGuests = (e: CalEvent) => (e.attendees ?? []).some((a) => !a.self && !a.resource);
 
+// Erik 15.12.2026: nothing else blocks bookings. Free 06-22 every day; only meetings with
+// guests (bookings) in the own calendar are busy, so two people can't book the same time.
 async function busyIntervals(from: Date, to: Date) {
   const pad = BUFFER_MINUTES * 60000;
-  const qFrom = new Date(from.getTime() - pad);
-  const qTo = new Date(to.getTime() + pad);
-  const [own, ...others] = await Promise.all([
-    listEvents(calendarId(), qFrom, qTo),
-    ...(await otherCalendarIds()).map((id) => listEvents(id, qFrom, qTo)),
-  ]);
-  const blocking = [
-    ...own.filter((e) => isTimedBusy(e) && (hasGuests(e) || WORK_TITLE.test((e.summary ?? "").trim()))),
-    ...others.flat().filter(isTimedBusy),
-  ];
-  const events = blocking.map((e) => ({ start: new Date(e.start!.dateTime!), end: new Date(e.end!.dateTime!) }));
-  const blocks: { start: Date; end: Date }[] = [];
-  // Commute: block the time before the first event of each day in the school calendars
-  const firstOfDay = new Map<string, Date>();
-  for (const e of others.flat().filter(isTimedBusy)) {
-    const start = new Date(e.start!.dateTime!);
-    const day = utcToHelsinki(start).date;
-    const current = firstOfDay.get(day);
-    if (!current || start < current) firstOfDay.set(day, start);
-  }
-  for (const start of Array.from(firstOfDay.values())) {
-    blocks.push({ start: new Date(start.getTime() - COMMUTE_MINUTES * 60000), end: start });
-  }
-  const lastDate = utcToHelsinki(to).date;
-  for (let date = utcToHelsinki(from).date; date <= lastDate; date = addDays(date, 1)) {
-    const wd = weekdayOf(date);
-    if (wd === 0 || wd === 6) continue;
-    for (const b of DAILY_BLOCKS) {
-      blocks.push({ start: helsinkiToUtc(date, b.start), end: helsinkiToUtc(date, b.end) });
-    }
-  }
-  return [
-    ...events.map((b) => ({ start: new Date(b.start.getTime() - pad), end: new Date(b.end.getTime() + pad) })),
-    ...blocks,
-  ];
+  const own = await listEvents(calendarId(), new Date(from.getTime() - pad), new Date(to.getTime() + pad));
+  return own
+    .filter((e) => isTimedBusy(e) && hasGuests(e))
+    .map((e) => ({
+      start: new Date(new Date(e.start!.dateTime!).getTime() - pad),
+      end: new Date(new Date(e.end!.dateTime!).getTime() + pad),
+    }));
 }
 
 const overlaps = (s: Date, e: Date, busy: { start: Date; end: Date }[]) =>
@@ -288,6 +208,7 @@ export interface BookingRequest {
   company?: string;
   phone?: string;
   topic?: string;
+  source?: "chatbot" | "site";
 }
 
 /** Validates the slot again (rules + calendar) and creates the event. Throws a user-safe message. */
@@ -315,7 +236,11 @@ export async function bookMeeting(req: BookingRequest) {
     req.company && `Företag: ${req.company}`,
     req.topic && `Ämne: ${req.topic}`,
   ].filter(Boolean);
-  const lines = [...details, "", "Bokat via chatboten på optely.eu."];
+  const lines = [
+    ...details,
+    "",
+    req.source === "site" ? "Bokat via bokningen på optely.eu." : "Bokat via chatboten på optely.eu.",
+  ];
 
   const res = await fetch(
     `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId())}/events?conferenceDataVersion=1&sendUpdates=all`,

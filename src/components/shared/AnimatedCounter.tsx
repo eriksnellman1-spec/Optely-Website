@@ -58,7 +58,7 @@ export default function AnimatedCounter({
         {count}
         {suffix}
       </div>
-      <div className="font-mono text-xs uppercase tracking-widest text-muted">
+      <div className="font-mono text-xs text-muted">
         {label}
       </div>
     </div>

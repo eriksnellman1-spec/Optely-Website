@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #FAFAF7;
-  --foreground: #111110;
+  --background: #F1F3F2;
+  --foreground: #1C2326;
 }
 
 html {
@@ -12,15 +12,21 @@ html {
 }
 
 body {
-  background: #FAFAF7;
-  color: #111110;
-  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  background: #F1F3F2;
+  color: #1C2326;
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 17px;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: #2443E6;
-  color: #fff;
+  background: #DCE57C;
+  color: #1C2326;
+}
+
+:focus-visible {
+  outline: 2px solid #134E5E;
+  outline-offset: 3px;
 }
 
 @layer utilities {
@@ -56,4 +62,25 @@ body {
 .pop { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   .fade-up, .pop { animation: none; }
+}
+
+/* Live analysis: indeterminate progress line, then the result unfolds once */
+@keyframes analyzer-bar {
+  0% { transform: translateX(-100%); width: 40%; }
+  100% { transform: translateX(260%); width: 40%; }
+}
+.analyzer-bar { animation: analyzer-bar 1.4s ease-in-out infinite; }
+@keyframes analyzer-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.analyzer-result > * { animation: analyzer-in 0.5s ease-out both; }
+.analyzer-result > *:nth-child(2) { animation-delay: 0.08s; }
+.analyzer-result > *:nth-child(3) { animation-delay: 0.16s; }
+.analyzer-result > *:nth-child(4) { animation-delay: 0.24s; }
+.analyzer-result > *:nth-child(5) { animation-delay: 0.32s; }
+.analyzer-result > *:nth-child(6) { animation-delay: 0.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .analyzer-bar { animation: none; width: 100%; }
+  .analyzer-result > * { animation: none; }
 }
