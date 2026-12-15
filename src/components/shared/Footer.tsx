@@ -64,7 +64,7 @@ export default function Footer() {
 
           {/* Links */}
           <div>
-            <h3 className="mb-4 font-mono text-xs text-muted">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
               {t("nav_heading")}
             </h3>
             <ul className="flex flex-col gap-3">
@@ -83,7 +83,7 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <h3 className="mb-4 font-mono text-xs text-muted">
+            <h3 className="mb-4 font-mono text-xs uppercase tracking-widest text-muted">
               {t("contact_heading")}
             </h3>
             <div className="flex flex-col gap-3 font-dm text-sm text-muted">

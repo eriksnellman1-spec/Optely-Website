@@ -140,13 +140,13 @@ export default async function ServiceLandingPage({
         <div className="mb-20 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <a
             href={`${prefix}/#boka`}
-            className="rounded-md bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all duration-300 hover:bg-accent/90"
+            className="rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all duration-300 hover:bg-accent/90"
           >
             {heroT("cta_primary")}
           </a>
           <a
             href={`${prefix}/contact`}
-            className="rounded-md border border-ink/10 px-8 py-3.5 font-dm text-sm font-medium text-muted transition-all duration-200 hover:border-ink/20 hover:text-ink"
+            className="rounded-full border border-ink/10 px-8 py-3.5 font-dm text-sm font-medium text-muted transition-all duration-200 hover:border-ink/20 hover:text-ink"
           >
             {navT("contact")} →
           </a>
@@ -179,7 +179,7 @@ export default async function ServiceLandingPage({
 
         {relatedCase && (
           <GlassCard className="mb-20 p-8">
-            <div className="mb-2 font-mono text-xs text-accent-light">
+            <div className="mb-2 font-mono text-xs uppercase tracking-widest text-accent-light">
               {caseStudyLabels[locale].label}
             </div>
             <h2 className="mb-3 font-display text-2xl font-semibold tracking-tight text-ink">

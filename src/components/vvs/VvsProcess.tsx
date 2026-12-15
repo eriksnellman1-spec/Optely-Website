@@ -35,7 +35,7 @@ export default function VvsProcess() {
                 transition={{ duration: 0.5, delay: i * 0.1 }}
                 className="w-full rounded-2xl border border-ink/[0.06] bg-surface/80 p-6"
               >
-                <div className="mb-2 font-mono text-xs text-accent">
+                <div className="mb-2 font-mono text-xs uppercase tracking-widest text-accent">
                   0{i + 1}
                 </div>
                 <div className="mb-1 font-display text-lg font-semibold tracking-tight text-ink">
@@ -63,7 +63,7 @@ export default function VvsProcess() {
             href="https://calendly.com/optelyofficial/15min"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block rounded-md bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
+            className="inline-block rounded-full bg-accent px-8 py-3.5 font-dm text-sm font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
           >
             {t("cta_btn")}
           </a>
