@@ -158,7 +158,9 @@
     "q6": "Vi är ett litet företag. Lönar det sig för oss?",
     "a6": "Ofta mest för små företag, där samma person både säljer, räknar och fakturerar. Räkna själv i kalkylatorn på startsidan. Lönar det sig inte säger jag det redan i samtalet.",
     "q7": "Vad händer om något slutar fungera?",
-    "a7": "Du når mig direkt på telefon och e-post. Hur support och ändringar sköts skriver vi in i förslaget, så inget kommer som en överraskning."
+    "a7": "Du når mig direkt på telefon och e-post. Hur support och ändringar sköts skriver vi in i förslaget, så inget kommer som en överraskning.",
+    "q8": "Jobbar du bara i Österbotten?",
+    "a8": "Nej. De flesta kunderna finns här, men jag tar också uppdrag på distans i resten av Finland."
   },
   "footer": {
     "tagline": "AI och automation för företag i Österbotten. Mindre handarbete, mer tid för det ni tjänar pengar på.",

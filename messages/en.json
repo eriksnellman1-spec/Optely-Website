@@ -158,7 +158,9 @@
     "q6": "We're a small business. Is it worth it for us?",
     "a6": "Often most of all for small businesses, where the same person sells, calculates and invoices. Try the calculator on the home page. If it doesn't pay off, I'll tell you in the call.",
     "q7": "What happens if something stops working?",
-    "a7": "You reach me directly by phone and email. How support and changes are handled is written into the proposal, so nothing comes as a surprise."
+    "a7": "You reach me directly by phone and email. How support and changes are handled is written into the proposal, so nothing comes as a surprise.",
+    "q8": "Do you only work in Ostrobothnia?",
+    "a8": "No. Most clients are here, but I also take on remote projects across Finland."
   },
   "footer": {
     "tagline": "AI and automation for businesses in Ostrobothnia. Less manual work, more time for what makes you money.",
