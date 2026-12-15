@@ -79,16 +79,19 @@ export default function Hero() {
             {t("sub")}
           </p>
 
-          <div {...fade(0.2)} className="fade-up mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <TrackedLink
-              href="#boka"
-              event="cta_book_call"
-              location="hero"
-              className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition hover:-translate-y-0.5 hover:bg-[#1c37c4]"
-            >
-              {t("cta_primary")}
-              <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
-            </TrackedLink>
+          <div {...fade(0.2)} className="fade-up mt-10 flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="flex flex-col">
+              <TrackedLink
+                href="#boka"
+                event="cta_book_call"
+                location="hero"
+                className="group inline-flex items-center justify-center gap-2 rounded-full bg-accent px-8 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition hover:-translate-y-0.5 hover:bg-[#1c37c4]"
+              >
+                {t("cta_primary")}
+                <ArrowRight size={18} className="transition group-hover:translate-x-0.5" />
+              </TrackedLink>
+              <span className="mt-2 text-center font-dm text-sm text-muted">{t("cta_primary_note")}</span>
+            </div>
             <TrackedLink
               href="#kalkylator"
               event="cta_calculator"
@@ -98,9 +101,6 @@ export default function Hero() {
               {t("cta_secondary")}
             </TrackedLink>
           </div>
-          <p {...fade(0.25)} className="fade-up mt-3 pl-2 font-dm text-sm text-muted">
-            {t("cta_primary_note")}
-          </p>
 
           <ul {...fade(0.3)} className="fade-up mt-10 flex flex-wrap gap-x-6 gap-y-3 font-dm text-sm text-ink">
             {[t("trust_1"), t("trust_2"), t("trust_3")].map((item) => (

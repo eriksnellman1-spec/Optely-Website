@@ -40,8 +40,7 @@ export default function Navbar() {
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href={prefix || "/"} className="flex items-center gap-2.5" aria-label="Optely">
-          <Image src="/logo.webp" alt="" width={36} height={36} className="rounded-lg" priority />
-          <span className="font-display text-xl font-semibold tracking-tight text-ink">Optely</span>
+          <Image src="/logo.webp" alt="Optely" width={40} height={40} className="rounded-lg" priority />
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
