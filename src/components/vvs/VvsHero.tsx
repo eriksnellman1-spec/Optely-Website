@@ -40,7 +40,7 @@ export default function VvsHero() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="mb-6 inline-flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-4 py-1.5"
+          className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse" />
           <span className="font-mono text-xs text-accent-light">The HVAC Generator</span>
@@ -71,7 +71,7 @@ export default function VvsHero() {
           href="https://calendly.com/optelyofficial/15min"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block rounded-md bg-accent px-10 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
+          className="inline-block rounded-full bg-accent px-10 py-4 font-dm text-base font-semibold text-white shadow-glow-blue transition-all hover:bg-accent/90 hover:shadow-glow-blue"
         >
           {t("hero_cta")}
         </motion.a>

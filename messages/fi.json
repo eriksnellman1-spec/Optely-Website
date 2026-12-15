@@ -12,7 +12,8 @@
     "contact": "Yhteystiedot",
     "cta": "Varaa ilmainen puhelu",
     "nav_select": "Valitse sivu",
-    "cases": "Asiakastarinat"
+    "cases": "Asiakastarinat",
+    "analysis": "AI-analyysi"
   },
   "hero": {
     "badge": "AI-konsultointi & Automaatio",
@@ -254,7 +255,8 @@
       "flow_3": "Kate lasketaan",
       "flow_4": "Taulukko päivittyy",
       "flow_done": "Valmis, ilman käsityötä",
-      "flow_badge": "Joka yö, automaattisesti"
+      "flow_badge": "Joka yö, automaattisesti",
+      "cta_analysis": "Kokeile tekoälyanalyysia: mitä voitte automatisoida?"
     },
     "trust": {
       "title": "Yritykset, jotka ovat jo käyttäneet Optelya"
@@ -431,7 +433,8 @@
       "error": "Ehdotusta ei saatu juuri nyt. Varaa puhelu tai lähetä sähköpostia erik@optely.eu, niin katson asian itse.",
       "rate": "Olet kokeillut monta kertaa lyhyessä ajassa. Odota hetki tai varaa puhelu.",
       "too_short": "Kirjoita vähän enemmän, mieluiten kokonainen lause.",
-      "proof": "Yritykset, jotka ovat jo käyttäneet Optelya"
+      "proof": "Yritykset, jotka ovat jo käyttäneet Optelya",
+      "eyebrow": "Ilmainen tekoälyanalyysi"
     },
     "ledger": {
       "title": "Nämä olen jo poistanut käsityöstä",

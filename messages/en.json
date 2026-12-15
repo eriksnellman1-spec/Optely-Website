@@ -12,7 +12,8 @@
     "contact": "Contact",
     "cta": "Book a free call",
     "nav_select": "Choose page",
-    "cases": "Case studies"
+    "cases": "Case studies",
+    "analysis": "AI analysis"
   },
   "hero": {
     "badge": "AI Consulting & Automation",
@@ -254,7 +255,8 @@
       "flow_3": "Margin is calculated",
       "flow_4": "Spreadsheet updates",
       "flow_done": "Done, with no manual work",
-      "flow_badge": "Every night, automatically"
+      "flow_badge": "Every night, automatically",
+      "cta_analysis": "Try the AI analysis: what could you automate?"
     },
     "trust": {
       "title": "Businesses that have already hired Optely"
@@ -431,7 +433,8 @@
       "error": "Could not make a proposal right now. Book a call or email erik@optely.eu and I will look at it myself.",
       "rate": "You have tried many times in a short while. Wait a moment or book a call.",
       "too_short": "Write a little more, ideally a full sentence.",
-      "proof": "Companies that have already hired Optely"
+      "proof": "Companies that have already hired Optely",
+      "eyebrow": "Free AI analysis"
     },
     "ledger": {
       "title": "Work I have already taken off people's hands",

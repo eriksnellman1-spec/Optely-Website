@@ -64,7 +64,7 @@ function ContactContent() {
                   className="flex flex-col items-center gap-3 rounded-2xl border border-border bg-surface p-6 text-center shadow-card transition hover:-translate-y-0.5 hover:shadow-lift"
                 >
                   <Icon className="text-accent" size={22} />
-                  <div className="font-mono text-xs text-muted">
+                  <div className="font-mono text-xs uppercase tracking-widest text-muted">
                     {item.label}
                   </div>
                   <div className="font-dm text-sm text-ink">{item.value}</div>

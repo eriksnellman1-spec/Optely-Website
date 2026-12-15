@@ -12,7 +12,8 @@
     "contact": "Kontakt",
     "cta": "Boka gratis samtal",
     "nav_select": "Välj sida",
-    "cases": "Kundcase"
+    "cases": "Kundcase",
+    "analysis": "AI-analys"
   },
   "hero": {
     "badge": "AI-konsult & Automation",
@@ -254,7 +255,8 @@
       "flow_3": "Bidraget räknas",
       "flow_4": "Kalkylen uppdateras",
       "flow_done": "Klart, utan handarbete",
-      "flow_badge": "Varje natt, automatiskt"
+      "flow_badge": "Varje natt, automatiskt",
+      "cta_analysis": "Testa AI-analysen: vad kan ni automatisera?"
     },
     "trust": {
       "title": "Företag som redan anlitat Optely"
@@ -431,7 +433,8 @@
       "error": "Det gick inte att ta fram ett förslag just nu. Boka ett samtal eller mejla erik@optely.eu så tittar jag på det själv.",
       "rate": "Du har provat många gånger på kort tid. Vänta en stund eller boka ett samtal.",
       "too_short": "Skriv lite mer, gärna en hel mening.",
-      "proof": "Företag som redan anlitat Optely"
+      "proof": "Företag som redan anlitat Optely",
+      "eyebrow": "Gratis AI-analys"
     },
     "ledger": {
       "title": "Det här har jag redan tagit bort för hand",

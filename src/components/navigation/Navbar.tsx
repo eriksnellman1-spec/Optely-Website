@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import LanguageSwitcher from "@/components/shared/LanguageSwitcher";
 import { track } from "@/lib/track";
 
@@ -26,6 +26,7 @@ export default function Navbar() {
     { href: `${prefix}/services`, label: t("services") },
     { href: `${prefix}/cases`, label: t("cases") },
     { href: `${prefix}/process`, label: t("process") },
+    { href: `${prefix}/analys`, label: t("analysis") },
     { href: `${prefix}/about`, label: t("about") },
     { href: `${prefix}/contact`, label: t("contact") },
   ];
@@ -35,13 +36,12 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        scrolled || mobileOpen ? "border-b border-border bg-bg/95 backdrop-blur" : "bg-transparent"
+        scrolled || mobileOpen ? "border-b border-border bg-bg/85 backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href={prefix || "/"} className="flex items-center gap-2.5" aria-label="Optely">
-          <Image src="/logo.webp" alt="" width={32} height={32} className="rounded-sm" priority />
-          <span className="text-xl font-semibold tracking-tight text-ink">Optely</span>
+          <Image src="/logo.webp" alt="Optely" width={40} height={40} className="rounded-lg" priority />
         </Link>
 
         <ul className="hidden items-center gap-8 lg:flex">
@@ -59,9 +59,9 @@ export default function Navbar() {
           <a
             href={bookHref}
             onClick={() => track("cta_book_call", { location: "nav" })}
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-ink"
+            className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-dm text-sm font-semibold text-white transition hover:bg-accent"
           >
-            {t("cta")}
+            {t("cta")} <ArrowRight size={15} />
           </a>
         </div>
 
@@ -94,9 +94,9 @@ export default function Navbar() {
               track("cta_book_call", { location: "nav_mobile" });
               setMobileOpen(false);
             }}
-            className="mt-6 flex items-center justify-center gap-2 rounded-md bg-accent px-5 py-4 font-dm font-semibold text-white"
+            className="mt-6 flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-4 font-dm font-semibold text-white"
           >
-            {t("cta")}
+            {t("cta")} <ArrowRight size={16} />
           </a>
         </div>
       )}
