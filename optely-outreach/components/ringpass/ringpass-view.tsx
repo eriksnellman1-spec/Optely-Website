@@ -51,6 +51,7 @@ import { cn } from "@/lib/utils";
 import { OfferBadge } from "@/components/offer/offer-badge";
 import type { Offer } from "@/lib/offer";
 import { ContactEditor, EditContactButton } from "./contact-editor";
+import { FollowupCalls, FollowupSessionCard, type FollowupCall } from "./followup-calls";
 import { OutcomeDialog } from "./outcome-dialog";
 import { ScriptBlock } from "./call-card";
 import type { ScriptEntry } from "./script-panel";
@@ -93,7 +94,7 @@ export type TodayStats = { called: number; answered: number; booked: number };
 
 export type TimelineEvent = {
   at: string;
-  kind: "call" | "email" | "reply";
+  kind: "call" | "email" | "reply" | "sent";
   text: string;
   detail: string | null;
 };
@@ -125,6 +126,55 @@ function isTyping(target: EventTarget | null) {
   );
 }
 
+/** Vilken typ av samtal det är, i klartext. */
+function taskTypeLabel(q: QueueItem) {
+  if (q.isReply) return "Svarade på mejl · boka behovssamtal";
+  if (q.partnerName) return `Partnertips från ${q.partnerName}`;
+  if (q.coldmailStep) return `Samtal efter kallt mejl ${q.coldmailStep}${q.coldmailStep === 2 ? " + sms" : ""}`;
+  if (q.attempt) return `Kalla listan · försök ${q.attempt} av ${MAX_ATTEMPTS}`;
+  if (q.taskType === "follow_up") return "Uppföljning";
+  if (q.deal) return `Kund i pipeline · ${DEAL_STAGE_LABEL[q.deal.stage] ?? q.deal.stage}`;
+  return "Planerat samtal";
+}
+
+const EVENT_LABEL: Record<TimelineEvent["kind"], string> = {
+  call: "Samtal",
+  email: "Mejl skickat",
+  sent: "Du svarade på mejl",
+  reply: "De svarade",
+};
+
+/** Senaste aktiviteten med kunden, tydligt överst på kortet. */
+function LastActivity({ event }: { event: TimelineEvent | undefined }) {
+  if (!event) {
+    return (
+      <div className="rounded-md border border-border bg-surface-2 px-3 py-2 text-sm text-muted-foreground">
+        <span className="text-xs font-medium">Senaste aktivitet:</span> ingen tidigare kontakt
+      </div>
+    );
+  }
+  const Icon = event.kind === "call" ? Phone : event.kind === "reply" ? MessageSquareReply : Mail;
+  return (
+    <div className="flex items-start gap-2 rounded-md border border-border bg-surface-2 px-3 py-2 text-sm">
+      <Icon className={cn("mt-0.5 size-4 shrink-0", event.kind === "reply" ? "text-status-green" : "text-muted-foreground")} />
+      <div className="min-w-0">
+        <div>
+          <span className="text-xs font-medium text-muted-foreground">Senaste aktivitet: </span>
+          <span className="font-medium">{EVENT_LABEL[event.kind]}</span>
+          <span className="text-muted-foreground" title={formatDateTime(event.at)}>
+            {" "}
+            · {formatRelative(event.at)}
+          </span>
+        </div>
+        <div className="truncate">{event.text}</div>
+        {event.detail && <p className="line-clamp-2 text-xs text-muted-foreground">{event.detail}</p>}
+      </div>
+    </div>
+  );
+}
+
+type SessionEntry = { kind: "task"; item: QueueItem } | { kind: "fu"; item: FollowupCall };
+
 export function RingpassView({
   queue,
   timeline,
@@ -132,7 +182,12 @@ export function RingpassView({
   sendInfoTemplate,
   today,
   initialTaskId = null,
+  followups = [],
+  partnerTimeline = {},
 }: {
+  followups?: FollowupCall[];
+  /** Senaste mejl per partner (nyckel = partnerns id). */
+  partnerTimeline?: Record<string, TimelineEvent[]>;
   queue: QueueItem[];
   timeline: Record<string, TimelineEvent[]>;
   scripts: ScriptEntry[];
@@ -148,7 +203,6 @@ export function RingpassView({
   const [selectedId, setSelectedId] = useState<string | null>(
     queue.find((q) => q.taskId === initialTaskId)?.taskId ?? queue[0]?.taskId ?? null,
   );
-  const selected = visible.find((q) => q.taskId === selectedId) ?? visible[0] ?? null;
 
   const [dialog, setDialog] = useState<Outcome | null>(null);
   // Mobil: listan först, kortet öppnas när ett bolag trycks.
@@ -161,6 +215,32 @@ export function RingpassView({
   // Ringsession: ett kort i taget, kön dold. "Visa kö" växlar till listvyn.
   const [focus, setFocus] = useState(true);
   const [handled, setHandled] = useState(0);
+  const [pinned, setPinned] = useState<string | null>(initialTaskId);
+  const [fuDone, setFuDone] = useState<Set<string>>(() => new Set());
+  const [fuSkipped, setFuSkipped] = useState<string[]>([]);
+
+  // Sessionen: svar först, sedan partner- och affärsuppföljningar, sedan resten av kön.
+  const session = useMemo<SessionEntry[]>(() => {
+    const fu = followups.filter((f) => !fuDone.has(f.refId));
+    const fuOrdered = [
+      ...fu.filter((f) => !fuSkipped.includes(f.refId)),
+      ...fuSkipped.flatMap((id) => fu.filter((f) => f.refId === id)),
+    ];
+    return [
+      ...visible.filter((q) => q.isReply).map((item) => ({ kind: "task" as const, item })),
+      ...fuOrdered.map((item) => ({ kind: "fu" as const, item })),
+      ...visible.filter((q) => !q.isReply).map((item) => ({ kind: "task" as const, item })),
+    ];
+  }, [visible, followups, fuDone, fuSkipped]);
+  const current = focus
+    ? (session.find((e) => e.kind === "task" && e.item.taskId === pinned) ?? session[0] ?? null)
+    : null;
+  const selected = focus
+    ? current?.kind === "task"
+      ? current.item
+      : null
+    : (visible.find((q) => q.taskId === selectedId) ?? visible[0] ?? null);
+  const remaining = focus ? session.length : visible.length;
   const [releasing, startReleasing] = useTransition();
   const [, startTransition] = useTransition();
   const notesRef = useRef<HTMLTextAreaElement>(null);
@@ -168,12 +248,12 @@ export function RingpassView({
 
   const move = useCallback(
     (delta: number) => {
-      if (!selected) return;
+      if (!selected || focus) return;
       const i = visible.findIndex((q) => q.taskId === selected.taskId);
       const next = visible[Math.min(visible.length - 1, Math.max(0, i + delta))];
       if (next) setSelectedId(next.taskId);
     },
-    [selected, visible],
+    [selected, visible, focus],
   );
 
   // Håll valt samtal synligt i kölistan – scrolla bara listan, aldrig sidan.
@@ -196,6 +276,7 @@ export function RingpassView({
       setRemoved((r) => new Set(r).add(item.taskId));
       setSelectedId(following?.taskId ?? null);
       setShowCard(false);
+      setPinned(null);
       setHandled((h) => h + 1);
 
       const own = nextAction[item.taskId];
@@ -244,6 +325,7 @@ export function RingpassView({
       const following = visible[index + 1] ?? visible[index - 1] ?? null;
       setRemoved((r) => new Set(r).add(item.taskId));
       setSelectedId(following?.taskId ?? null);
+      setPinned(null);
       setHandled((h) => h + 1);
       startTransition(async () => {
         const r = await deferTask(item.taskId, mode);
@@ -335,34 +417,57 @@ export function RingpassView({
           <span className="font-mono text-brand tabular-nums">{today.booked}</span> <span className="text-muted-foreground">bokade</span>
         </span>
         <span className="ml-auto text-xs text-subtle">
-          <span className="font-mono tabular-nums">{visible.length}</span> kvar i kön
+          <span className="font-mono tabular-nums">{remaining}</span> kvar
         </span>
-        {visible.length > 0 && (
+        {(visible.length > 0 || followups.length > 0) && (
           <Button variant="ghost" size="sm" className="-my-1 text-muted-foreground" onClick={() => setFocus((f) => !f)}>
             {focus ? <ListOrdered /> : <Phone />}
             {focus ? "Visa kön" : "Ett kort i taget"}
           </Button>
         )}
       </section>
-      {focus && visible.length > 0 && (
+      {!focus && <FollowupCalls items={followups} />}
+      {focus && remaining > 0 && (
         <div className="space-y-1.5">
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-medium">
               Samtal <span className="font-mono tabular-nums">{handled + 1}</span> av{" "}
-              <span className="font-mono tabular-nums">{handled + visible.length}</span>
+              <span className="font-mono tabular-nums">{handled + remaining}</span>
             </span>
             <span className="text-xs text-subtle">Välj hur det gick, så kommer nästa kort upp</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
             <div
               className="h-full rounded-full bg-brand transition-[width] duration-500"
-              style={{ width: `${(handled / Math.max(1, handled + visible.length)) * 100}%` }}
+              style={{ width: `${(handled / Math.max(1, handled + remaining)) * 100}%` }}
             />
           </div>
         </div>
       )}
     </>
   );
+
+  if (focus && current?.kind === "fu") {
+    const fu = current.item;
+    const last = fu.kind === "partner" ? partnerTimeline[fu.refId]?.[0] : fu.companyId ? timeline[fu.companyId]?.[0] : undefined;
+    return (
+      <div className="space-y-4">
+        {todoPanel}
+        <div className="mx-auto max-w-3xl">
+          <FollowupSessionCard
+            key={fu.refId}
+            item={fu}
+            lastActivity={<LastActivity event={last} />}
+            onDone={() => {
+              setFuDone((d) => new Set(d).add(fu.refId));
+              setHandled((h) => h + 1);
+            }}
+            onSkip={() => setFuSkipped((l) => [...l.filter((id) => id !== fu.refId), fu.refId])}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (!selected) {
     return (
@@ -525,7 +630,15 @@ export function RingpassView({
                 </div>
               </div>
 
-              {focus && (selected.companyNotes || selected.deal?.nextAction || events[0]) && (
+              {focus && (
+                <>
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-brand/40 bg-brand/10 px-2 py-1 text-xs font-medium">
+                    <Phone className="size-3.5" /> {taskTypeLabel(selected)}
+                  </span>
+                  <LastActivity event={events[0]} />
+                </>
+              )}
+              {focus && (selected.companyNotes || selected.deal?.nextAction) && (
                 <div className="space-y-1.5 rounded-md border border-status-yellow/40 bg-status-yellow/10 px-3 py-2 text-sm">
                   <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
                     <Sparkles className="size-3.5 text-status-yellow" /> Viktigt om kunden
@@ -536,14 +649,6 @@ export function RingpassView({
                       <span className="text-muted-foreground">Din nästa åtgärd: </span>
                       {selected.deal.nextAction}
                       {selected.deal.nextActionAt && ` (${formatDateTime(selected.deal.nextActionAt)})`}
-                    </p>
-                  )}
-                  {events[0] && (
-                    <p>
-                      <span className="text-muted-foreground">Senast {formatRelative(events[0].at)}: </span>
-                      {events[0].kind === "call" ? "Samtal, " : events[0].kind === "email" ? "Mejl, " : "Svar, "}
-                      {events[0].text}
-                      {events[0].detail && <span className="text-muted-foreground"> · {events[0].detail}</span>}
                     </p>
                   )}
                 </div>
@@ -796,7 +901,7 @@ export function RingpassView({
                     <span className="mt-0.5">
                       {ev.kind === "call" ? (
                         <Phone className="size-3.5 text-muted-foreground" />
-                      ) : ev.kind === "email" ? (
+                      ) : ev.kind === "email" || ev.kind === "sent" ? (
                         <Mail className="size-3.5 text-muted-foreground" />
                       ) : (
                         <MessageSquareReply className="size-3.5 text-status-green" />

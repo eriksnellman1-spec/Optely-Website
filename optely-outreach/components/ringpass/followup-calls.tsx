@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { CalendarCheck, Handshake, Kanban, Phone, PhoneOff, X } from "lucide-react";
 import { toast } from "sonner";
@@ -25,6 +25,8 @@ import { cn } from "@/lib/utils";
 export type FollowupCall = {
   kind: "partner" | "deal";
   refId: string;
+  /** Affärens bolag (null för partner). */
+  companyId: string | null;
   name: string;
   contactName: string | null;
   phone: string | null;
@@ -60,15 +62,24 @@ export function FollowupCalls({ items }: { items: FollowupCall[] }) {
   );
 }
 
-function FollowupRow({ item, onDone }: { item: FollowupCall; onDone: () => void }) {
+type SaveExtra = { notes?: string; until?: string; next?: string; nextChannel?: NextChannel; nextAt?: string };
+
+/** Typ av samtal i klartext, för ringsessionens kort. */
+export function followupTypeLabel(item: FollowupCall) {
+  return item.kind === "partner"
+    ? `Partneruppföljning${item.title ? ` · ${item.title}` : ""}`
+    : `Affärsuppföljning · ${item.source.replace(/^Pipeline · /, "")}`;
+}
+
+function useFollowupSave(item: FollowupCall, onDone: () => void, baseNotes = "") {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [dialog, setDialog] = useState<FollowupOutcome | null>(null);
-  const SourceIcon = item.kind === "partner" ? Handshake : Kanban;
 
-  function save(outcome: FollowupOutcome, extra: { notes?: string; until?: string; next?: string; nextChannel?: NextChannel; nextAt?: string } = {}) {
+  function save(outcome: FollowupOutcome, extra: SaveExtra = {}) {
+    const notes = [baseNotes.trim(), extra.notes?.trim()].filter(Boolean).join("\n") || undefined;
     start(async () => {
-      const r = await followupCallOutcome({ kind: item.kind, refId: item.refId, outcome, ...extra });
+      const r = await followupCallOutcome({ kind: item.kind, refId: item.refId, outcome, ...extra, notes });
       if (!r.ok) {
         toast.error(r.error);
         return;
@@ -87,6 +98,114 @@ function FollowupRow({ item, onDone }: { item: FollowupCall; onDone: () => void 
   // Partner + Pratade/Möte/Nej sparas direkt; affärer behöver nästa steg eller datum.
   const needsDialog = (o: FollowupOutcome) => o === "not_now" || (item.kind === "deal" && (o === "talked" || o === "meeting"));
   const choose = (o: FollowupOutcome) => (needsDialog(o) ? setDialog(o) : save(o));
+  return { pending, dialog, setDialog, save, choose };
+}
+
+function OutcomeButtons({ pending, choose, big = false }: { pending: boolean; choose: (o: FollowupOutcome) => void; big?: boolean }) {
+  const size = big ? "default" : "sm";
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      <Button size={size} variant="outline" disabled={pending} onClick={() => choose("no_answer")}>
+        <PhoneOff /> Inget svar
+      </Button>
+      <Button size={size} variant="outline" disabled={pending} onClick={() => choose("talked")}>
+        Pratade – fortsätt
+      </Button>
+      <Button size={size} variant="outline" disabled={pending} onClick={() => choose("meeting")}>
+        <CalendarCheck /> Möte bokat
+      </Button>
+      <Button size={size} variant="outline" disabled={pending} onClick={() => choose("not_now")}>
+        Inte nu
+      </Button>
+      <Button size={size} variant="ghost" disabled={pending} onClick={() => choose("no")}>
+        <X /> Nej
+      </Button>
+    </div>
+  );
+}
+
+/** Ringsessionens kort för ett partner- eller affärssamtal. */
+export function FollowupSessionCard({
+  item,
+  lastActivity,
+  onDone,
+  onSkip,
+}: {
+  item: FollowupCall;
+  lastActivity: ReactNode;
+  onDone: () => void;
+  onSkip: () => void;
+}) {
+  const [notes, setNotes] = useState("");
+  const { pending, dialog, setDialog, save, choose } = useFollowupSave(item, onDone, notes);
+  const SourceIcon = item.kind === "partner" ? Handshake : Kanban;
+  return (
+    <div className="rounded-lg border border-border bg-surface">
+      <div className="space-y-4 p-4 sm:p-5">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+              <span className="truncate">{item.name}</span>
+              {item.kind === "deal" && <OfferBadge offer={item.offer} />}
+            </h2>
+            {item.due && (
+              <p className={cn("mt-0.5 font-mono text-xs", item.overdue ? "text-status-yellow" : "text-subtle")}>
+                Planerat {formatDate(item.due)}
+                {item.overdue && " · försenat"}
+              </p>
+            )}
+          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-brand/40 bg-brand/10 px-2 py-1 text-xs font-medium">
+            <SourceIcon className="size-3.5" /> {followupTypeLabel(item)}
+          </span>
+        </div>
+        {lastActivity}
+        {item.context && (
+          <div className="rounded-md border border-status-yellow/40 bg-status-yellow/10 px-3 py-2 text-sm">
+            <div className="mb-0.5 text-xs font-medium text-muted-foreground">Viktigt</div>
+            <p className="whitespace-pre-wrap">{item.context}</p>
+          </div>
+        )}
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-background/40 p-3">
+          <div className="min-w-0">
+            <div className="truncate font-medium">{item.contactName || "Ingen kontaktperson"}</div>
+            {item.title && item.kind === "deal" && <div className="truncate text-xs text-muted-foreground">Nästa steg: {item.title}</div>}
+          </div>
+          {item.phone ? (
+            <Button asChild size="lg" className="font-mono tabular-nums">
+              <a href={`tel:${item.phone.replace(/\s+/g, "")}`}>
+                <Phone /> {item.phone}
+              </a>
+            </Button>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 text-xs text-status-yellow">
+              <PhoneOff className="size-3.5" /> Telefonnummer saknas
+            </span>
+          )}
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="fu-session-notes" className="text-xs text-muted-foreground">
+            Hur gick det? Detaljer och resultat
+          </Label>
+          <Textarea id="fu-session-notes" rows={4} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Vad sa de? Sparas med utfallet." />
+        </div>
+      </div>
+      <div className="border-t border-border p-3">
+        <OutcomeButtons pending={pending} choose={choose} big />
+      </div>
+      <div className="flex justify-end border-t border-border px-3 py-2">
+        <Button variant="ghost" size="sm" className="text-muted-foreground" onClick={onSkip}>
+          Hoppa över
+        </Button>
+      </div>
+      {dialog && <OutcomeDialog item={item} outcome={dialog} pending={pending} onClose={() => setDialog(null)} onSave={(x) => save(dialog, x)} />}
+    </div>
+  );
+}
+
+function FollowupRow({ item, onDone }: { item: FollowupCall; onDone: () => void }) {
+  const { pending, dialog, setDialog, save, choose } = useFollowupSave(item, onDone);
+  const SourceIcon = item.kind === "partner" ? Handshake : Kanban;
 
   return (
     <li className="space-y-2 px-4 py-3">
@@ -117,23 +236,7 @@ function FollowupRow({ item, onDone }: { item: FollowupCall; onDone: () => void 
           </Button>
         )}
       </div>
-      <div className="flex flex-wrap gap-1.5">
-        <Button size="sm" variant="outline" disabled={pending} onClick={() => choose("no_answer")}>
-          <PhoneOff /> Inget svar
-        </Button>
-        <Button size="sm" variant="outline" disabled={pending} onClick={() => choose("talked")}>
-          Pratade – fortsätt
-        </Button>
-        <Button size="sm" variant="outline" disabled={pending} onClick={() => choose("meeting")}>
-          <CalendarCheck /> Möte bokat
-        </Button>
-        <Button size="sm" variant="outline" disabled={pending} onClick={() => choose("not_now")}>
-          Inte nu
-        </Button>
-        <Button size="sm" variant="ghost" disabled={pending} onClick={() => choose("no")}>
-          <X /> Nej
-        </Button>
-      </div>
+      <OutcomeButtons pending={pending} choose={choose} />
       {dialog && <OutcomeDialog item={item} outcome={dialog} pending={pending} onClose={() => setDialog(null)} onSave={(x) => save(dialog, x)} />}
     </li>
   );
