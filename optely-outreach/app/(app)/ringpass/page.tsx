@@ -214,7 +214,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
         </span>
         <Button size="sm" className="ml-auto" asChild>
           <Link href="/ringpass/pass">
-            <Phone /> Starta ringpass
+            <Phone /> Starta ringsession
           </Link>
         </Button>
       </div>
