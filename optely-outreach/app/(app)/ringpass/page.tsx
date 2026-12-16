@@ -135,7 +135,7 @@ export default async function TodayPage({ searchParams }: PageProps<"/ringpass">
               name: f.name ?? "",
               kind: f.kind === "partner" ? ("partnersekvens" as const) : ("uppfoljning" as const),
               detail: f.title,
-              href: "/ringpass/pass#uppfoljning",
+              href: "/ringpass/pass",
             },
           ]
         : [],

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
-import { FollowupCalls, type FollowupCall } from "@/components/ringpass/followup-calls";
+import { type FollowupCall } from "@/components/ringpass/followup-calls";
 import { RingpassView, type QueueItem, type TimelineEvent } from "@/components/ringpass/ringpass-view";
 import { PageHeader } from "@/components/ui/page-header";
 import { startOfTomorrowHelsinki } from "@/lib/format";
@@ -44,6 +44,7 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
           {
             kind: f.kind,
             refId: f.ref_id,
+            companyId: f.company_id,
             name: f.name ?? "",
             contactName: f.contact_name || null,
             phone: f.phone,
@@ -62,7 +63,10 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
   const queue = queueRes.data.filter((q): q is typeof q & { task_id: string; company_id: string } =>
     Boolean(q.task_id && q.company_id),
   );
-  const companyIds = [...new Set(queue.map((q) => q.company_id))];
+  const companyIds = [
+    ...new Set([...queue.map((q) => q.company_id), ...followups.flatMap((f) => (f.companyId ? [f.companyId] : []))]),
+  ];
+  const partnerIds = followups.filter((f) => f.kind === "partner").map((f) => f.refId);
   const none = Promise.resolve({ data: [], error: null });
 
   const startOfToday = new Date(new Date(tomorrow).getTime() - 86_400_000).toISOString();
@@ -73,6 +77,24 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
     .gte("occurred_at", startOfToday)
     .lt("occurred_at", tomorrow);
   if (offer !== "all") todayQuery = todayQuery.eq("offer", offer);
+
+  const [convRes, partnerMailRes] = await Promise.all([
+    companyIds.length
+      ? supabase
+          .from("conversations")
+          .select("company_id, last_out_at, in_subject")
+          .in("company_id", companyIds)
+          .not("last_out_at", "is", null)
+      : Promise.resolve({ data: [] as { company_id: string | null; last_out_at: string | null; in_subject: string | null }[], error: null }),
+    partnerIds.length
+      ? supabase
+          .from("partner_emails")
+          .select("partner_id, direction, subject, occurred_at")
+          .in("partner_id", partnerIds)
+          .order("occurred_at", { ascending: false })
+          .limit(200)
+      : Promise.resolve({ data: [] as { partner_id: string; direction: string; subject: string | null; occurred_at: string }[], error: null }),
+  ]);
 
   const [upcomingRes, scriptsRes, infoRes, callsRes, emailsRes, repliesRes, dealsRes, todayRes] =
     await Promise.all([
@@ -148,6 +170,20 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
   for (const r of repliesRes.data ?? []) {
     push(r.company_id, { at: r.received_at, kind: "reply", text: "Svar", detail: r.body.slice(0, 200) });
   }
+  for (const c of convRes.data ?? []) {
+    if (c.company_id && c.last_out_at) {
+      push(c.company_id, { at: c.last_out_at, kind: "sent", text: c.in_subject ? `Re: ${c.in_subject}` : "Ditt svar", detail: null });
+    }
+  }
+  const partnerTimeline: Record<string, TimelineEvent[]> = {};
+  for (const m of partnerMailRes.data ?? []) {
+    (partnerTimeline[m.partner_id] ??= []).push({
+      at: m.occurred_at,
+      kind: m.direction === "sent" ? "email" : "reply",
+      text: m.subject ?? "(utan ämne)",
+      detail: null,
+    });
+  }
   for (const id of Object.keys(timeline)) {
     timeline[id] = timeline[id].sort((a, b) => b.at.localeCompare(a.at)).slice(0, 6);
   }
@@ -213,9 +249,6 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
         <ArrowLeft className="size-3.5" /> Tillbaka till Idag
       </Link>
       <PauseReminders items={pauses} />
-      <div id="uppfoljning" className="scroll-mt-20">
-        <FollowupCalls items={followups} />
-      </div>
       <RingpassView
         queue={items}
         timeline={timeline}
@@ -223,6 +256,8 @@ export default async function RingpassPage({ searchParams }: PageProps<"/ringpas
         sendInfoTemplate={infoRes.data?.content ?? ""}
         today={today}
         initialTaskId={typeof task === "string" ? task : null}
+        followups={followups}
+        partnerTimeline={partnerTimeline}
       />
     </div>
   );
