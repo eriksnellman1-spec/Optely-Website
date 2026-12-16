@@ -8,6 +8,9 @@ import {
   Building2,
   ChevronDown,
   ChevronsRight,
+  ChevronRight,
+  ListOrdered,
+  Sparkles,
   CalendarClock,
   CalendarCheck,
   Clock,
@@ -155,6 +158,9 @@ export function RingpassView({
   const [nextAction, setNextAction] = useState<Record<string, { text: string; at: string }>>({});
   const [hovered, setHovered] = useState<Outcome | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
+  // Ringsession: ett kort i taget, kön dold. "Visa kö" växlar till listvyn.
+  const [focus, setFocus] = useState(true);
+  const [handled, setHandled] = useState(0);
   const [releasing, startReleasing] = useTransition();
   const [, startTransition] = useTransition();
   const notesRef = useRef<HTMLTextAreaElement>(null);
@@ -190,6 +196,7 @@ export function RingpassView({
       setRemoved((r) => new Set(r).add(item.taskId));
       setSelectedId(following?.taskId ?? null);
       setShowCard(false);
+      setHandled((h) => h + 1);
 
       const own = nextAction[item.taskId];
       const input: OutcomeInput = {
@@ -212,6 +219,7 @@ export function RingpassView({
         });
         if (!result.ok) {
           setSelectedId(item.taskId);
+          setHandled((h) => Math.max(0, h - 1));
           toast.error(result.error);
           return;
         }
@@ -236,6 +244,7 @@ export function RingpassView({
       const following = visible[index + 1] ?? visible[index - 1] ?? null;
       setRemoved((r) => new Set(r).add(item.taskId));
       setSelectedId(following?.taskId ?? null);
+      setHandled((h) => h + 1);
       startTransition(async () => {
         const r = await deferTask(item.taskId, mode);
         setRemoved((prev) => {
@@ -245,6 +254,7 @@ export function RingpassView({
         });
         if (!r.ok) {
           setSelectedId(item.taskId);
+          setHandled((h) => Math.max(0, h - 1));
           toast.error(r.error);
         } else {
           toast(mode === "skip" ? `${item.companyName} ligger sist i kön` : `${item.companyName} flyttad till nästa ringdag`);
@@ -327,7 +337,30 @@ export function RingpassView({
         <span className="ml-auto text-xs text-subtle">
           <span className="font-mono tabular-nums">{visible.length}</span> kvar i kön
         </span>
+        {visible.length > 0 && (
+          <Button variant="ghost" size="sm" className="-my-1 text-muted-foreground" onClick={() => setFocus((f) => !f)}>
+            {focus ? <ListOrdered /> : <Phone />}
+            {focus ? "Visa kön" : "Ett kort i taget"}
+          </Button>
+        )}
       </section>
+      {focus && visible.length > 0 && (
+        <div className="space-y-1.5">
+          <div className="flex items-baseline justify-between text-sm">
+            <span className="font-medium">
+              Samtal <span className="font-mono tabular-nums">{handled + 1}</span> av{" "}
+              <span className="font-mono tabular-nums">{handled + visible.length}</span>
+            </span>
+            <span className="text-xs text-subtle">Välj hur det gick, så kommer nästa kort upp</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
+            <div
+              className="h-full rounded-full bg-brand transition-[width] duration-500"
+              style={{ width: `${(handled / Math.max(1, handled + visible.length)) * 100}%` }}
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 
@@ -337,7 +370,7 @@ export function RingpassView({
         {todoPanel}
         <EmptyState
           icon={Phone}
-          title="Inga samtal kvar i dag"
+          title={handled > 0 ? "Ringsessionen är klar" : "Inga samtal kvar i dag"}
           description="Nya samtal dyker upp när nästa försök är inne, när någon svarar eller när en partner tipsar. Vill du ringa mer i dag kan du släppa in fler nya bolag."
           action={
             <>
@@ -369,9 +402,9 @@ export function RingpassView({
   return (
     <div className="space-y-4">
       {todoPanel}
-      <div className="grid gap-4 lg:grid-cols-[280px_minmax(0,1fr)]">
+      <div className={cn("grid gap-4", focus ? "mx-auto max-w-3xl" : "lg:grid-cols-[280px_minmax(0,1fr)]")}>
         {/* Kö */}
-        <section aria-label="Kö" className={cn(showCard && "max-lg:hidden")}>
+        <section aria-label="Kö" className={cn(focus && "hidden", showCard && "max-lg:hidden")}>
           <div className="mb-2 flex items-center justify-between px-1 text-[11px] font-medium tracking-wide text-subtle uppercase">
             <span>Kö</span>
             <span className="font-mono normal-case">
@@ -434,8 +467,13 @@ export function RingpassView({
         </section>
 
         {/* Kontaktkort */}
-        <section aria-label="Ringkort" className={cn("min-w-0", !showCard && "max-lg:hidden")}>
-          <Button variant="ghost" size="sm" className="mb-2 text-muted-foreground lg:hidden" onClick={() => setShowCard(false)}>
+        <section aria-label="Ringkort" className={cn("min-w-0", !focus && !showCard && "max-lg:hidden")}>
+          <Button
+            variant="ghost"
+            size="sm"
+            className={cn("mb-2 text-muted-foreground lg:hidden", focus && "hidden")}
+            onClick={() => setShowCard(false)}
+          >
             <ArrowLeft /> Till listan
           </Button>
           <div className="rounded-lg border border-border bg-surface">
@@ -486,6 +524,30 @@ export function RingpassView({
                   )}
                 </div>
               </div>
+
+              {focus && (selected.companyNotes || selected.deal?.nextAction || events[0]) && (
+                <div className="space-y-1.5 rounded-md border border-status-yellow/40 bg-status-yellow/10 px-3 py-2 text-sm">
+                  <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+                    <Sparkles className="size-3.5 text-status-yellow" /> Viktigt om kunden
+                  </div>
+                  {selected.companyNotes && <p className="whitespace-pre-wrap">{selected.companyNotes}</p>}
+                  {selected.deal?.nextAction && (
+                    <p>
+                      <span className="text-muted-foreground">Din nästa åtgärd: </span>
+                      {selected.deal.nextAction}
+                      {selected.deal.nextActionAt && ` (${formatDateTime(selected.deal.nextActionAt)})`}
+                    </p>
+                  )}
+                  {events[0] && (
+                    <p>
+                      <span className="text-muted-foreground">Senast {formatRelative(events[0].at)}: </span>
+                      {events[0].kind === "call" ? "Samtal, " : events[0].kind === "email" ? "Mejl, " : "Svar, "}
+                      {events[0].text}
+                      {events[0].detail && <span className="text-muted-foreground"> · {events[0].detail}</span>}
+                    </p>
+                  )}
+                </div>
+              )}
 
               {selected.partnerName && (
                 <div className="flex items-start gap-2 rounded-md border border-status-green/30 bg-status-green/10 px-3 py-2 text-sm">
@@ -566,19 +628,34 @@ export function RingpassView({
               )}
 
               {/* Manus för erbjudandet */}
-              <ScriptBlock
-                scripts={scripts}
-                offer={selected.offer}
-                firstName={selected.firstName}
-                companyName={selected.companyName}
-                className="max-h-[45vh] overflow-y-auto"
-              />
+              {focus ? (
+                <details className="group rounded-md border border-border">
+                  <summary className="flex cursor-pointer list-none items-center gap-1.5 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground">
+                    <ChevronRight className="size-3.5 transition-transform group-open:rotate-90" /> Manus och invändningar
+                  </summary>
+                  <ScriptBlock
+                    scripts={scripts}
+                    offer={selected.offer}
+                    firstName={selected.firstName}
+                    companyName={selected.companyName}
+                    className="max-h-[45vh] overflow-y-auto rounded-none border-0 border-t border-border"
+                  />
+                </details>
+              ) : (
+                <ScriptBlock
+                  scripts={scripts}
+                  offer={selected.offer}
+                  firstName={selected.firstName}
+                  companyName={selected.companyName}
+                  className="max-h-[45vh] overflow-y-auto"
+                />
+              )}
 
               {/* Anteckning + röstmeddelande */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label htmlFor="call-notes" className="text-xs font-medium text-muted-foreground">
-                    Anteckning <Kbd className="ml-1">n</Kbd>
+                    {focus ? "Hur gick det? Detaljer och resultat" : "Anteckning"} <Kbd className="ml-1">n</Kbd>
                   </label>
                   <label className="flex cursor-pointer items-center gap-2 text-xs text-muted-foreground">
                     <input
@@ -593,7 +670,7 @@ export function RingpassView({
                 <Textarea
                   id="call-notes"
                   ref={notesRef}
-                  rows={2}
+                  rows={focus ? 4 : 2}
                   value={notes[selected.taskId] ?? ""}
                   onChange={(e) => setNotes((n) => ({ ...n, [selected.taskId]: e.target.value }))}
                   placeholder="Vad sa de? Sparas med utfallet."
