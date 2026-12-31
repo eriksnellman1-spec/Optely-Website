@@ -7,7 +7,6 @@ import {
   economySeries,
   portfolio,
   portfolioSnapshot,
-  txSummary,
   type HoldingRow,
   type InvestMonthRow,
   type InvoiceRow,
@@ -60,10 +59,10 @@ export async function loadPortfolio(db: Db) {
   return { portfolio: portfolio(holdings, months, txs, today()), transactions: txs, holdings };
 }
 
-/** Saves today's holdings (plus cash) as the portfolio value for a month (overwrites the month). */
+/** Saves the sum of today's holding values as the portfolio value for a month (overwrites the month). */
 export async function logPortfolioMonth(db: Db, month: string, total?: number | null): Promise<number> {
-  const [holdings, txs] = await Promise.all([loadHoldings(db), loadTransactions(db)]);
-  const snap = portfolioSnapshot(holdings, txs, today());
+  const holdings = await loadHoldings(db);
+  const snap = portfolioSnapshot(holdings, [], today());
   const sum = total ?? snap.total;
   must(
     await db
@@ -72,24 +71,6 @@ export async function logPortfolioMonth(db: Db, month: string, total?: number | 
       .select("id"),
   );
   return sum;
-}
-
-/** Updates a holding's value from price × units. Returns the new value. */
-export async function setHoldingPrice(db: Db, holdingId: number, price: number, units: number): Promise<number> {
-  const value = Math.round(price * units * 100) / 100;
-  must(await db.from("admin_holdings").update({ price, value, updated: today() }).eq("id", holdingId).select("id"));
-  return value;
-}
-
-/** Keeps a holding's value in step with its units after a buy/sell is added or removed. */
-export async function resyncHoldingUnits(db: Db, holdingId: number, priceOverride?: number | null) {
-  const { data: h, error } = await db.from("admin_holdings").select("price").eq("id", holdingId).maybeSingle();
-  if (error) throw new Error(error.message);
-  const price = priceOverride ?? h?.price ?? null;
-  if (price === null) return;
-  const txs = await loadTransactions(db);
-  const units = txSummary(txs, today()).perHolding[holdingId]?.units ?? 0;
-  await setHoldingPrice(db, holdingId, price, units);
 }
 
 export async function logEvent(db: Db, source: string, type: string, summary: string, ok = true) {
